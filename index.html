@@ -384,6 +384,10 @@ textarea.form-control{min-height:90px;resize:vertical}
 .ra-tbl table{border-collapse:collapse;font-size:13px;margin-top:2px}.ra-tbl td{border:1px solid #dfe6f0;padding:3px 9px}.ra-tbl td:last-child{font-weight:700}
 .ra-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:12.5px;color:#5d6778}
 .ra-chip{border:1px solid #bdd0e7;background:#fff;color:#07529f;border-radius:99px;padding:5px 11px;font:inherit;font-weight:700;cursor:pointer}
+.ra-head{font-size:12px;color:#5d6778;margin:-2px 0 4px;font-weight:600}
+.ra-unclear{color:#a0561b;background:#fff1e3;border-radius:5px;padding:0 3px;font-size:.92em}
+.ra-sys{margin:4px 0 0;padding-inline-start:4px;list-style:none;font-size:14px;line-height:1.8}
+.ra-sum{background:#f3f8f3;border:1px solid #d6e8d6;border-radius:12px;padding:8px 11px;margin-bottom:8px}
 .cite{display:inline-block;font:inherit;font-size:11.5px;line-height:1.4;padding:1px 7px;margin:1px 2px;border-radius:99px;background:#e1edfc;color:#07529f;border:0;cursor:pointer;font-weight:700}
 .chat-src{margin-top:8px;padding-top:7px;border-top:1px solid #dde3ec;font-size:12px;color:#5d6778}
 .chat-bubble .think{color:#6e7888}
@@ -783,6 +787,7 @@ textarea.form-control{min-height:90px;resize:vertical}
   </div>
 </div>
 
+<script src="rashid.js"></script>
 <script>
 /* ---------- helpers ---------- */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -1156,7 +1161,7 @@ function raHost(){ if(window.claude) return window.claude; try{ if(window.parent
 async function raGetSample(){ if(RA.sample!==undefined) return RA.sample; const c=raHost(); if(!c){RA.sample=null;return null;}
   try{ RA.sample=await Promise.race([c.use('sample'),new Promise(r=>setTimeout(()=>r(null),12000))]); }catch(e){ RA.sample=null; } return RA.sample; }
 function raLoad(){ if(RA.loading) return RA.loading;
-  RA.loading=fetch('corpus.json').then(r=>{if(!r.ok)throw 0;return r.json();}).then(d=>{RA.data=d;RA.ix=buildIndex(d.chunks);}).catch(()=>{RA.loading=null;}); return RA.loading; }
+  RA.loading=fetch('corpus.json').then(r=>{if(!r.ok)throw 0;return r.json();}).then(d=>{RA.data=d;RA.ix=buildIndex(d.chunks);if(window.Rashid)Rashid.load(d);}).catch(()=>{RA.loading=null;}); return RA.loading; }
 function raRender(text,ids){ let out='',inList=false;
   for(let l of raEsc(text).split('\n')){ l=l.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\[م\s*(\d+)\]/g,(m,n)=>{const ci=ids[+n-1];return ci==null?'':'<button class="cite" type="button" data-c="'+ci+'">'+raEsc(raShort(RA.data.chunks[ci]))+'</button>';});
     const li=l.match(/^\s*(?:[-•*]|\d+[.)])\s+(.*)/);
@@ -1168,7 +1173,7 @@ function raBubble(){ const row=document.createElement('div'); row.className='cha
   row.innerHTML='<div class="chat-avatar" aria-hidden="true">👨🏻‍✈️</div><div><div class="chat-bubble ai"><span class="think">أدوّر في الكودات...</span></div><div class="chat-time"></div></div>';
   row.querySelector('.chat-time').textContent=fmtTime(new Date()); $('#chatMessages').appendChild(row); $('#chatScroll').scrollTop=1e6; return row.querySelector('.chat-bubble'); }
 $('#chatMessages').addEventListener('click',e=>{ const b=e.target.closest('.cite'); if(!b||!RA.data) return; const c=RA.data.chunks[+b.dataset.c];
-  openSheet('<h2>'+raEsc(raLabel(c))+'</h2><div class="src-text">'+raEsc(c.b<6?raClean(c.t).replace(/\n\s*(?=\n)/g,'').replace(/\n{2,}/g,'\n'):c.t)+'</div>'+(c.b<6&&raMeasures(c.t).length?'<p style="font-size:13px"><b>أرقام من الرسم:</b> '+raMeasures(c.t).map(raEsc).join('، ')+'</p>':'')+'<p style="font-size:12px;color:#6e7888">النص مستخرج بالتعرف الضوئي (OCR) وقد يكون فيه أخطاء، خصوصاً الأرقام داخل الجداول.</p><button class="primary" onclick="closeSheet()">تم</button>'); });
+  openSheet('<h2>'+raEsc(raLabel(c))+'</h2><div class="src-text">'+(c.b<6?c.t.split('\n').map(l=>l.startsWith('## ')?'<b>'+raEsc(l.slice(3))+'</b>':raEsc(l)).join('\n').replace(/\(رقم غير واضح( [^)]*)?\)/g,'<span class="ra-unclear">(رقم غير واضح$1)</span>'):raEsc(c.t))+'</div>'+(c.m&&c.m.length?'<p style="font-size:13px"><b>أرقام من الرسم:</b> '+c.m.map(raEsc).join('، ')+'</p>':'')+'<p style="font-size:12px;color:#6e7888">النص مستخرج بالتعرف الضوئي (OCR) من كتب الكود 2020، وبعض الأرقام فيه ما انقرت بوضوح. راجع الكتاب الأصلي قبل الاعتماد.</p><button class="primary" onclick="closeSheet()">تم</button>'); });
 const RA_CODE=/رسوم|رخص|خدمة|مستند|ترخيص|اعتماد|موافقة|مقاول|اشتراط|كود|متطلب|مبنى|مباني|مخارج|مخرج|إنارة|انارة|مواد|نظام|شبكة|مرشات|رشاش|مصعد|مصاعد|كم |متى|شروط|مساحة|ارتفاع|عرض|سرداب|مستشف|مخزن|مستودع|تكسي|انذار|إنذار|كاشف|مضخ|خزان|فوهات|درج|ممر/;
 function raPrepared(q){ const hit=preparedAnswers.find(x=>raMatch(x.match,q)); if(!hit) return null;
   if(['المستندات والاشتراطات','المكاتب الهندسية'].includes(hit.action)) return null; if(RA_CODE.test(q)) return null; return hit; }
@@ -1194,6 +1199,8 @@ function raSnip(t,qs){
   return out; }
 function raMark(s,qs){ return raEsc(s).split(/(\s+)/).map(w=>{const k=toks(w)[0]; return k&&k.length>2&&qs.has(k)?'<mark>'+w+'</mark>':w;}).join(''); }
 function raSearchOnly(q,box){
+  if(window.Rashid&&Rashid.R.N){ const a=Rashid.answer(q); if(a.ok){ const hit=preparedAnswers.find(x=>raMatch(x.match,q)&&x.action!=='المستندات والاشتراطات'&&x.action!=='المكاتب الهندسية');
+      box.innerHTML=(hit&&/باب|ابواب|أبواب/.test(q)?'<div class="ra-sum">'+raRender(hit.answer,[])+'</div>':'')+a.html+(a.ask&&a.ask.length?raChips('أسئلة قريبة:',a.ask):''); return; } }
   const qs=new Set(toks(q)), seen=new Set();
   const res=search(RA.ix,q,10), top0=res.length?res[0].s:0;
   const ids=res.filter(x=>x.s>=top0*0.6).map(x=>x.i).filter(ci=>{const c=RA.data.chunks[ci],k=c.b+'_'+c.p; if(seen.has(k)) return false; seen.add(k); return true;});
@@ -1206,7 +1213,7 @@ function raSearchOnly(q,box){
   const top=cand.filter(x=>x.cov>=Math.max(1,maxCov)).sort((a,b)=>b.cov-a.cov||a.o-b.o).slice(0,2).map(x=>x.ci);
   if(top.length){
     html+='<p class="ra-lead">'+(hit?'ومن الكودات، هذي النصوص اللي لها علاقة:':'هذا أقرب اللي لقيته في الكودات عن سؤالك:')+'</p>';
-    html+=top.map(ci=>{const c=RA.data.chunks[ci], ms=c.b<6?raMeasures(c.t):[];
+    html+=top.map(ci=>{const c=RA.data.chunks[ci], ms=(c.m||[]);
       return '<div class="ra-hit"><div class="ra-book">📘 '+raEsc(raLabel(c))+'</div><p>'+raMark(raSnip(c.t,qs),qs)+'</p>'
         +(ms.length?'<div class="ra-ms">أرقام من الرسم بنفس الصفحة: '+ms.map(raEsc).join('، ')+'</div>':'')
         +'<button class="cite ra-more" type="button" data-c="'+ci+'">اقرأ الصفحة كاملة</button></div>';}).join('');
@@ -1239,6 +1246,7 @@ function raUnderstand(q){ const t=q.replace(/[إأآ]/g,'ا');
   for(const a of RA_ACT){ const ws=[...t.matchAll(new RegExp(a.re.source,'g'))].map(m=>m[0].trim()); if(ws.length){act=a; word=ws.find(w=>!a.name.includes(w))||ws[0]; break;} }
   const lic=RA_LIC.test(t), req=RA_REQ.test(t);
   if(!act) return (lic&&!RA_CODE_TOPIC.test(t))?{ask:true}:null;
+  if(!lic&&(!req||(window.Rashid&&Rashid.understand(q,null).cs.length))) return null;
   return {act,word,lic,req}; }
 const RA_CODE_TOPIC=/درج|باب|ابواب|مخرج|انذار|مرشات|رشاش|طفاي|مصعد|خزان|مضخ|ممر|سرداب|تكسي|واجه/;
 function raSvc(p){ const cs=RA.data.chunks.filter(c=>c.b===7&&c.p===p); if(!cs.length) return null;
@@ -1281,7 +1289,7 @@ function raCodeHits(terms,q,n){ const qs=new Set([...toks(terms),...toks(q)].fil
   const res=search(RA.ix,terms+' '+q,40).filter(x=>RA.data.chunks[x.i].b<6).filter(x=>{const c=RA.data.chunks[x.i],k=c.b+'_'+c.p; if(seen.has(k))return false; seen.add(k); return true;});
   const cand=res.slice(0,12).map((x,o)=>{const sn=raSnip(RA.data.chunks[x.i].t,qs); return {ci:x.i,o,sn,cov:(sn.match(/…/g)||[]).length>3?0:new Set(toks(sn).filter(w=>qs.has(w))).size};});
   return cand.filter(x=>x.cov>=2).sort((a,b)=>b.cov-a.cov||a.o-b.o).slice(0,n).map(x=>({ci:x.ci,html:raHitCard(x.ci,qs)})); }
-function raHitCard(ci,qs){ const c=RA.data.chunks[ci], ms=c.b<6?raMeasures(c.t):[];
+function raHitCard(ci,qs){ const c=RA.data.chunks[ci], ms=(c.m||[]);
   return '<div class="ra-hit"><div class="ra-book">📘 '+raEsc(raLabel(c))+'</div><p>'+raMark(raSnip(c.t,qs),qs)+'</p>'
     +(ms.length?'<div class="ra-ms">أرقام من الرسم بنفس الصفحة: '+ms.map(raEsc).join('، ')+'</div>':'')
     +'<button class="cite ra-more" type="button" data-c="'+ci+'">اقرأ الصفحة كاملة</button></div>'; }
