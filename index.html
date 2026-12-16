@@ -362,6 +362,16 @@ textarea.form-control{min-height:90px;resize:vertical}
 .chat-send{width:44px;height:44px;border:0;background:#14b8eb;color:#fff;border-radius:50%;font-size:22px;cursor:pointer}
 .chat-attach{border:0;background:#f1f3f7;color:#0a3771;width:42px;height:42px;border-radius:50%;font-size:21px;cursor:pointer}
 .chat-bubble.ai{white-space:normal}.chat-bubble.ai p{margin:0 0 6px}.chat-bubble.ai ul{margin:0 0 6px;padding-inline-start:18px}.chat-bubble.ai li{margin:2px 0}
+.chat-message.bot>div:last-child{flex:1;min-width:0}
+.chat-bubble.ai{max-width:100%;width:100%;box-sizing:border-box}
+.ra-hit{background:#fff;border:1px solid #dfe6f0;border-radius:14px;padding:10px 12px;margin:8px 0}
+.ra-book{font-weight:700;font-size:12.5px;color:#0a3771;margin-bottom:4px}
+.ra-hit p{margin:0;font-size:14.5px;line-height:1.8}
+.ra-hit mark{background:#ffe9a8;color:inherit;border-radius:4px;padding:0 2px}
+.ra-ms{margin-top:6px;font-size:12.5px;color:#0b6b48;font-weight:600}
+.ra-more{margin-top:6px}
+.ra-lead{font-weight:700;margin:8px 0 2px}
+.ra-note{font-size:11.5px;color:#6e7888;margin-top:6px;line-height:1.6}
 .cite{display:inline-block;font:inherit;font-size:11.5px;line-height:1.4;padding:1px 7px;margin:1px 2px;border-radius:99px;background:#e1edfc;color:#07529f;border:0;cursor:pointer;font-weight:700}
 .chat-src{margin-top:8px;padding-top:7px;border-top:1px solid #dde3ec;font-size:12px;color:#5d6778}
 .chat-bubble .think{color:#6e7888}
@@ -1146,13 +1156,53 @@ function raBubble(){ const row=document.createElement('div'); row.className='cha
   row.innerHTML='<div class="chat-avatar" aria-hidden="true">👨🏻‍✈️</div><div><div class="chat-bubble ai"><span class="think">أدوّر في الكودات...</span></div><div class="chat-time"></div></div>';
   row.querySelector('.chat-time').textContent=fmtTime(new Date()); $('#chatMessages').appendChild(row); $('#chatScroll').scrollTop=1e6; return row.querySelector('.chat-bubble'); }
 $('#chatMessages').addEventListener('click',e=>{ const b=e.target.closest('.cite'); if(!b||!RA.data) return; const c=RA.data.chunks[+b.dataset.c];
-  openSheet('<h2>'+raEsc(raLabel(c))+'</h2><div class="src-text">'+raEsc(c.t)+'</div><p style="font-size:12px;color:#6e7888">النص مستخرج بالتعرف الضوئي (OCR) وقد يكون فيه أخطاء، خصوصاً الأرقام داخل الجداول.</p><button class="primary" onclick="closeSheet()">تم</button>'); });
+  openSheet('<h2>'+raEsc(raLabel(c))+'</h2><div class="src-text">'+raEsc(c.b<6?raClean(c.t).replace(/\n\s*(?=\n)/g,'').replace(/\n{2,}/g,'\n'):c.t)+'</div>'+(c.b<6&&raMeasures(c.t).length?'<p style="font-size:13px"><b>أرقام من الرسم:</b> '+raMeasures(c.t).map(raEsc).join('، ')+'</p>':'')+'<p style="font-size:12px;color:#6e7888">النص مستخرج بالتعرف الضوئي (OCR) وقد يكون فيه أخطاء، خصوصاً الأرقام داخل الجداول.</p><button class="primary" onclick="closeSheet()">تم</button>'); });
 const RA_CODE=/رسوم|رخص|خدمة|مستند|ترخيص|اعتماد|موافقة|مقاول|اشتراط|كود|متطلب|مبنى|مباني|مخارج|مخرج|إنارة|انارة|مواد|نظام|شبكة|مرشات|رشاش|مصعد|مصاعد|كم |متى|شروط|مساحة|ارتفاع|عرض|سرداب|مستشف|مخزن|مستودع|تكسي|انذار|إنذار|كاشف|مضخ|خزان|فوهات|درج|ممر/;
 function raPrepared(q){ const hit=preparedAnswers.find(x=>x.match.test(q)); if(!hit) return null;
   if(['المستندات والاشتراطات','المكاتب الهندسية'].includes(hit.action)) return null; if(RA_CODE.test(q)) return null; return hit; }
-function raSearchOnly(q,box){ const ids=search(RA.ix,q,4).map(x=>x.i);
-  if(!ids.length){ box.textContent='ما لقيت شي في الكودات يطابق سؤالك. جرّب تكتبه بكلمات ثانية.'; return; }
-  box.innerHTML='<p><b>أقرب النصوص من كودات 2020 لسؤالك:</b></p><p style="font-size:12px;color:#6e7888">هذي النسخة تعرض لك نص الكود الأقرب لسؤالك مع الكتاب والصفحة. اضغط على المصدر عشان تقرا النص كامل.</p>'+ids.map(ci=>{const c=RA.data.chunks[ci];return '<p><button class="cite" type="button" data-c="'+ci+'">'+raEsc(raShort(c))+'</button> '+raEsc(c.t.slice(0,260))+'…</p>';}).join(''); }
+/* بدون ذكاء اصطناعي: ننظف نص المسح الضوئي ونطلع الجملة اللي تجاوب السؤال، مع أرقام الرسم إذا موجودة */
+const RA_UNIT={cm:'سم',mm:'مم',m:'م'};
+function raMeasures(t){ const out=[],seen=new Set();
+  for(const m of t.matchAll(/(\d{1,4}(?:[.,]\d+)?)\s*(cm|mm|m)\b\.?\s*(MIN|MAX)?/gi)){ const u=RA_UNIT[m[2].toLowerCase()]; const k=m[1]+u, lab=m[1]+' '+u+(m[3]?(m[3].toUpperCase()==='MIN'?' (حد أدنى)':' (حد أقصى)'):'');
+    if(seen.has(k)){ if(m[3]){ const j=out.findIndex(x=>x.startsWith(m[1]+' '+u)); if(j>=0) out[j]=lab; } continue; } seen.add(k); out.push(lab); if(out.length>=4) break; }
+  return out; }
+function raClean(t){ return t.replace(/[‎‏‪-‮]/g,'')
+  .replace(/(\d{1,4}(?:[.,]\d+)?)\s*(cm|mm)\b\.?\s*(MIN|MAX)?\.?/gi,(m,n,u,x)=>n+' '+RA_UNIT[u.toLowerCase()]+(x?(x.toUpperCase()==='MIN'?' حد أدنى':' حد أقصى'):''))
+  .replace(/\b[A-Za-z]{1,2}\b/g,'…').replace(/[A-Za-z][A-Za-z0-9\/\-\.]*/g,' ')
+  .replace(/[#\?\!\(\)\[\]\{\}\|_=*<>~^؟"©®]+/g,' ')
+  .replace(/(^|\s)(?:[^\s…·•٠]|\S*\/\S*|[-–\d…\.]*-[-–\d…\.]*)(?=\s|$)/g,' ')
+  .replace(/(…\s*)+/g,'… ').replace(/[ \t]+/g,' ')
+  .replace(/…\s*(?=(سم|مم|م|متر|%)(\s|$))/g,'(رقم غير واضح) ').trim(); }
+function raSnip(t,qs){
+  const parts=raClean(t).split(/(?<=[\.؛:])\s+|\s*[•·٠]\s+|\n+|\s+-\s+/).map(s=>s.replace(/\s+/g,' ').trim()).filter(s=>s.length>14&&/[ء-ي]{3}/.test(s));
+  const sc=parts.map((s,i)=>{let n=0;for(const w of toks(s)) if(w.length>2&&qs.has(w)) n++; return {s,i,n};});
+  let best=sc.filter(x=>x.n>0).sort((a,b)=>b.n-a.n||a.i-b.i).slice(0,2).sort((a,b)=>a.i-b.i).map(x=>x.s);
+  if(!best.length) best=[parts[0]||''];
+  let out=best.join(' … '); if(out.length>260) out=out.slice(0,260).replace(/\s\S*$/,'')+'…';
+  return out; }
+function raMark(s,qs){ return raEsc(s).split(/(\s+)/).map(w=>{const k=toks(w)[0]; return k&&k.length>2&&qs.has(k)?'<mark>'+w+'</mark>':w;}).join(''); }
+function raSearchOnly(q,box){
+  const qs=new Set(toks(q)), seen=new Set();
+  const res=search(RA.ix,q,10), top0=res.length?res[0].s:0;
+  const ids=res.filter(x=>x.s>=top0*0.6).map(x=>x.i).filter(ci=>{const c=RA.data.chunks[ci],k=c.b+'_'+c.p; if(seen.has(k)) return false; seen.add(k); return true;});
+  const isCode=RA_CODE.test(q);
+  const hit=preparedAnswers.find(x=>x.match.test(q)&&(!isCode||x.action==='المستندات والاشتراطات'));
+  if(!ids.length&&!hit){ box.textContent='ما لقيت شي في الكودات يطابق سؤالك. جرّب تكتبه بكلمات ثانية، مثل: عرض الدرج، مخارج الطوارئ، نظام الإنذار.'; return; }
+  let html=hit?raRender(hit.answer,[]):'';
+  const cand=ids.slice(0,8).map((ci,o)=>{const sn=raSnip(RA.data.chunks[ci].t,qs); const cov=new Set(toks(sn).filter(w=>w.length>2&&qs.has(w))).size; return {ci,o,cov};});
+  const maxCov=cand.reduce((m,x)=>Math.max(m,x.cov),0);
+  const top=cand.filter(x=>x.cov>=Math.max(1,maxCov)).sort((a,b)=>b.cov-a.cov||a.o-b.o).slice(0,2).map(x=>x.ci);
+  if(top.length){
+    html+='<p class="ra-lead">'+(hit?'ومن الكودات، هذي النصوص اللي لها علاقة:':'هذا أقرب اللي لقيته في الكودات عن سؤالك:')+'</p>';
+    html+=top.map(ci=>{const c=RA.data.chunks[ci], ms=c.b<6?raMeasures(c.t):[];
+      return '<div class="ra-hit"><div class="ra-book">📘 '+raEsc(raLabel(c))+'</div><p>'+raMark(raSnip(c.t,qs),qs)+'</p>'
+        +(ms.length?'<div class="ra-ms">أرقام من الرسم بنفس الصفحة: '+ms.map(raEsc).join('، ')+'</div>':'')
+        +'<button class="cite ra-more" type="button" data-c="'+ci+'">اقرأ الصفحة كاملة</button></div>';}).join('');
+    html+='<p class="ra-note">النص من المسح الضوئي لكتب الكود، وبعض الأرقام فيه ممكن تكون غلط. راجع الكتاب الأصلي قبل الاعتماد.</p>';
+  }
+  box.innerHTML=html;
+  if(hit&&hit.action&&ACTIONS[hit.action]){ const b=document.createElement('button'); b.type='button'; b.className='chat-action'; b.textContent='افتح: '+hit.action; b.addEventListener('click',()=>{closeSalem();ACTIONS[hit.action]();}); box.appendChild(b); }
+}
 async function sendSalemQuestion(q){
   const clean=q.trim(); if(!clean||RA.busy) return; appendChatMessage(clean,'user'); $('#chatSuggestions').hidden=true;
   const prep=raPrepared(clean);
