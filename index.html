@@ -372,6 +372,18 @@ textarea.form-control{min-height:90px;resize:vertical}
 .ra-more{margin-top:6px}
 .ra-lead{font-weight:700;margin:8px 0 2px}
 .ra-note{font-size:11.5px;color:#6e7888;margin-top:6px;line-height:1.6}
+.chat-message.user>div{max-width:84%;display:flex;flex-direction:column;align-items:flex-start}
+.chat-message.user .chat-bubble{max-width:100%;width:auto}
+.ra-understood{background:#eaf4ff;border:1px solid #c9def5;border-radius:12px;padding:9px 11px;margin:0 0 8px;font-size:14.5px;line-height:1.8}
+.ra-tip{background:#fff8e6;border:1px solid #f1dfaa;border-radius:12px;padding:8px 11px;font-size:13.5px;line-height:1.75}
+.ra-svc h4{margin:2px 0 4px;font-size:15.5px;color:#0a2f5f}
+.ra-desc{font-size:13.5px!important;color:#46526a}
+.ra-sec{font-weight:700;font-size:13px;color:#0b6b48;margin:8px 0 2px}
+.ra-svc ul{margin:0;padding-inline-start:18px;font-size:14px;line-height:1.75}
+.ra-facts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ra-facts span{background:#f2f5f9;border-radius:99px;padding:3px 10px;font-size:12.5px;font-weight:600;color:#26324a}
+.ra-tbl table{border-collapse:collapse;font-size:13px;margin-top:2px}.ra-tbl td{border:1px solid #dfe6f0;padding:3px 9px}.ra-tbl td:last-child{font-weight:700}
+.ra-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:12.5px;color:#5d6778}
+.ra-chip{border:1px solid #bdd0e7;background:#fff;color:#07529f;border-radius:99px;padding:5px 11px;font:inherit;font-weight:700;cursor:pointer}
 .cite{display:inline-block;font:inherit;font-size:11.5px;line-height:1.4;padding:1px 7px;margin:1px 2px;border-radius:99px;background:#e1edfc;color:#07529f;border:0;cursor:pointer;font-weight:700}
 .chat-src{margin-top:8px;padding-top:7px;border-top:1px solid #dde3ec;font-size:12px;color:#5d6778}
 .chat-bubble .think{color:#6e7888}
@@ -1158,7 +1170,7 @@ function raBubble(){ const row=document.createElement('div'); row.className='cha
 $('#chatMessages').addEventListener('click',e=>{ const b=e.target.closest('.cite'); if(!b||!RA.data) return; const c=RA.data.chunks[+b.dataset.c];
   openSheet('<h2>'+raEsc(raLabel(c))+'</h2><div class="src-text">'+raEsc(c.b<6?raClean(c.t).replace(/\n\s*(?=\n)/g,'').replace(/\n{2,}/g,'\n'):c.t)+'</div>'+(c.b<6&&raMeasures(c.t).length?'<p style="font-size:13px"><b>أرقام من الرسم:</b> '+raMeasures(c.t).map(raEsc).join('، ')+'</p>':'')+'<p style="font-size:12px;color:#6e7888">النص مستخرج بالتعرف الضوئي (OCR) وقد يكون فيه أخطاء، خصوصاً الأرقام داخل الجداول.</p><button class="primary" onclick="closeSheet()">تم</button>'); });
 const RA_CODE=/رسوم|رخص|خدمة|مستند|ترخيص|اعتماد|موافقة|مقاول|اشتراط|كود|متطلب|مبنى|مباني|مخارج|مخرج|إنارة|انارة|مواد|نظام|شبكة|مرشات|رشاش|مصعد|مصاعد|كم |متى|شروط|مساحة|ارتفاع|عرض|سرداب|مستشف|مخزن|مستودع|تكسي|انذار|إنذار|كاشف|مضخ|خزان|فوهات|درج|ممر/;
-function raPrepared(q){ const hit=preparedAnswers.find(x=>x.match.test(q)); if(!hit) return null;
+function raPrepared(q){ const hit=preparedAnswers.find(x=>raMatch(x.match,q)); if(!hit) return null;
   if(['المستندات والاشتراطات','المكاتب الهندسية'].includes(hit.action)) return null; if(RA_CODE.test(q)) return null; return hit; }
 /* بدون ذكاء اصطناعي: ننظف نص المسح الضوئي ونطلع الجملة اللي تجاوب السؤال، مع أرقام الرسم إذا موجودة */
 const RA_UNIT={cm:'سم',mm:'مم',m:'م'};
@@ -1186,7 +1198,7 @@ function raSearchOnly(q,box){
   const res=search(RA.ix,q,10), top0=res.length?res[0].s:0;
   const ids=res.filter(x=>x.s>=top0*0.6).map(x=>x.i).filter(ci=>{const c=RA.data.chunks[ci],k=c.b+'_'+c.p; if(seen.has(k)) return false; seen.add(k); return true;});
   const isCode=RA_CODE.test(q);
-  const hit=preparedAnswers.find(x=>x.match.test(q)&&(!isCode||x.action==='المستندات والاشتراطات'));
+  const hit=preparedAnswers.find(x=>raMatch(x.match,q)&&(!isCode||x.action==='المستندات والاشتراطات'));
   if(!ids.length&&!hit){ box.textContent='ما لقيت شي في الكودات يطابق سؤالك. جرّب تكتبه بكلمات ثانية، مثل: عرض الدرج، مخارج الطوارئ، نظام الإنذار.'; return; }
   let html=hit?raRender(hit.answer,[]):'';
   const cand=ids.slice(0,8).map((ci,o)=>{const sn=raSnip(RA.data.chunks[ci].t,qs); const cov=new Set(toks(sn).filter(w=>w.length>2&&qs.has(w))).size; return {ci,o,cov};});
@@ -1203,8 +1215,106 @@ function raSearchOnly(q,box){
   box.innerHTML=html;
   if(hit&&hit.action&&ACTIONS[hit.action]){ const b=document.createElement('button'); b.type='button'; b.className='chat-action'; b.textContent='افتح: '+hit.action; b.addEventListener('click',()=>{closeSalem();ACTIONS[hit.action]();}); box.appendChild(b); }
 }
+/* ---------- فهم السؤال قبل الجواب: نوع النشاط + المطلوب (ترخيص/اشتراطات) ---------- */
+const RA_ACT=[
+  {id:'food_truck',name:'مركبة طعام متنقلة',re:/فود ?ترك|عرب[هة] (?:اكل|أكل|طعام)|مرك?ب[هة] (?:اكل|أكل|طعام|متنقل)|عرب[هة] متنقل|كرفان/,svc:[31],code:'مطاعم متنقلة مركبات غاز مسال اسطوانات طهي'},
+  {id:'food',cat:['التجارية'],name:'مطعم',re:/مطعم|مطاعم|كباب|شاورم|مشاوي|مشوي|برجر|برقر|بيتز|فلافل|فول|كافي[هة]|كوفي|قهو[هة]|مقه[يى]|مقاهي|كافتيري|مخبز|مخابز|فرن|افران|أفران|حلويات|مندي|مطبق|فطاير|فطائر|سوشي|مأكولات|ماكولات|وجبات|مطبخ تجاري|مطابخ/,svc:[25,27],code:'مطاعم مطابخ تجارية طهي شفاطات غاز مسال مواقد',note:'المطعم اللي يطبخ على غاز LPG ما يدخل في خدمة المحلات الصغيرة (50 م² وأقل)، لذلك خدمته هي «رخصة إطفاء استغلال وحدة» تحت.'},
+  {id:'shop',cat:['التجارية','الإدارية'],name:'محل تجاري',re:/محل|محلات|بقال[هة]|سوبر ?ماركت|صالون|حلاق|خياط|مغسل[هة]|صيدلي[هة]|بوتيك|معرض|مكتب|مكاتب/,svc:[27,25],code:'محلات تجارية مطفأة وحدات تجارية',note:'إذا مساحة المحل 50 م² أو أقل وما فيه غاز LPG ولا سوائل قابلة للاشتعال وما هو في سرداب، يقدّم على خدمة المحلات الصغيرة (يوم عمل واحد، 10 د.ك).'},
+  {id:'edu',cat:['التعليمية','الرعاية'],name:'منشأة تعليمية أو حضانة',re:/مدرس[هة]|مدارس|معهد|روض[هة]|حضان[هة]|نيرسري|اكاديمي|أكاديمي/,svc:[24,25],code:'التعليمية المدارس رياض الاطفال الحضانات'},
+  {id:'hotel',cat:['السكنية'],name:'فندق أو شقق فندقية',re:/فندق|فنادق|شقق فندقي|منتجع|شاليه/,svc:[24,25],code:'الفنادق السكنية الشقق الفندقية'},
+  {id:'assembly',cat:['التجمعات'],name:'صالة تجمعات',re:/صال[هة] (?:افراح|أفراح)|قاع[هة]|نادي|نوادي|جيم|سينما|مسرح/,svc:[24,25],code:'التجمعات صالات الافراح الاشغال'},
+  {id:'health',cat:['الرعاية'],name:'منشأة صحية',re:/مستشف|عياد[هة]|عيادات|مستوصف|مركز صحي|مختبر طبي/,svc:[24,25],code:'الرعاية الصحية المستشفيات العيادات'},
+  {id:'industry',cat:['الصناعية'],name:'ورشة أو مصنع',re:/ورش[هة]|ورش |مصنع|مصانع|كراج|قراج|منجر[هة]|حداد/,svc:[24,25],code:'الصناعية الحرفية الورش الكراجات'},
+  {id:'store',cat:['المستودعات'],name:'مستودع أو مخزن',re:/مستودع|مخزن|مخازن|باركن|موقف سيارات|مواقف/,svc:[24],code:'المستودعات التخزين مواقف السيارات'},
+  {id:'fuel',name:'محطة وقود',re:/محط[هة] (?:وقود|بنزين)|بنزين[هة]|محطات الوقود/,svc:[51,24],code:'محطات الوقود تعبئة'},
+  {id:'mosque',name:'مسجد',re:/مسجد|مساجد|جامع/,svc:[52],code:'المساجد'},
+  {id:'farm',name:'مزرعة أو اسطبل',re:/مزرع[هة]|اسطبل|إسطبل|جاخور|حظير[هة]/,svc:[53],code:'المزارع الاسطبلات'},
+  {id:'temp',name:'مبنى أو نشاط مؤقت',re:/مؤقت|موقت|خيم[هة]|مخيم|فعالي[هة]|معرض مؤقت/,svc:[26,54],code:'المباني المؤقتة الخيام'},
+  {id:'building',name:'مبنى أو منشأة كاملة',re:/عمار[هة]|برج|مجمع|بناي[هة]|منشأ[هة]|منشا[هة]/,svc:[24,34],code:'استغلال المباني اشتراطات عامة'}
+];
+const RA_LIC=/رخص|ترخيص|رخصة|افتح|أفتح|افتتح|أفتتح|فتح|تجديد|استغلال|اسوي|أسوي|ابي اسوي|ابدأ|موافق/;
+const RA_REQ=/اشتراط|متطلب|شروط|شرط|يحتاج|احتاج|أحتاج|لازم|المطلوب|مستند|اوراق|أوراق|رسوم|كم ي/;
+function raUnderstand(q){ const t=q.replace(/[إأآ]/g,'ا');
+  let act=null,word='';
+  for(const a of RA_ACT){ const ws=[...t.matchAll(new RegExp(a.re.source,'g'))].map(m=>m[0].trim()); if(ws.length){act=a; word=ws.find(w=>!a.name.includes(w))||ws[0]; break;} }
+  const lic=RA_LIC.test(t), req=RA_REQ.test(t);
+  if(!act) return (lic&&!RA_CODE_TOPIC.test(t))?{ask:true}:null;
+  return {act,word,lic,req}; }
+const RA_CODE_TOPIC=/درج|باب|ابواب|مخرج|انذار|مرشات|رشاش|طفاي|مصعد|خزان|مضخ|ممر|سرداب|تكسي|واجه/;
+function raSvc(p){ const cs=RA.data.chunks.filter(c=>c.b===7&&c.p===p); if(!cs.length) return null;
+  const lines=cs.map(c=>c.t).join('\n').split('\n'); const S={docs:[],cond:[],proc:[],fees:[],rows:[]}; let cur=null;
+  for(let l of lines){ l=l.trim(); if(!l) continue;
+    if(l.startsWith('|')){ if(!/^\|[-\s|]+\|$/.test(l)) S.rows.push(l.split('|').slice(1,-1).map(x=>x.trim())); continue; }
+    let m;
+    if((m=l.match(/^الخدمة:\s*(.+)/))){ if(!S.name) S.name=m[1].replace(/\s*\(تكملة\)/,''); cur=null; continue; }
+    if((m=l.match(/^وصف الخدمة:\s*(.+)/))){ S.desc=m[1]; cur='desc'; continue; }
+    if(/^المستندات والمتطلبات/.test(l)){cur='docs';continue;}
+    if(/^الشروط/.test(l)){cur='cond';continue;}
+    if(/^إجراءات تقديم الخدمة/.test(l)){cur='proc';continue;}
+    if((m=l.match(/^للمنشآت الجديدة.*/))){ S.docs.push('**'+m[0].replace(/:$/,'')+':**'); continue; }
+    if((m=l.match(/^الوقت المستغرق:\s*(.+)/))){S.time=m[1];cur=null;continue;}
+    if((m=l.match(/^الرسوم:\s*(.*)/))){S.fee=m[1];cur=null;continue;}
+    if((m=l.match(/^قنوات تقديم الخدمة:\s*(.+)/))){S.where=m[1];cur=null;continue;}
+    if(/^(مكان|أوقات|ملاحظات|نوع الخدمة|دليل خدمات)/.test(l)){cur=null;continue;}
+    if(cur==='desc'){ S.desc+=' '+l; continue; }
+    if(cur&&/^\d+[-.]/.test(l)) S[cur].push(l.replace(/^\d+[-.]\s*/,''));
+    else if(cur&&S[cur].length) S[cur][S[cur].length-1]+=' '+l; }
+  return S; }
+function raSvcHtml(S,p,a){ const li=a=>'<ul>'+a.map(x=>'<li>'+raEsc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')+'</li>').join('')+'</ul>';
+  let desc=S.desc||'';
+  if(a&&desc.length>160){ const head=desc.split(':')[0], parts=desc.slice(head.length+1).split(/\s[-–]\s/);
+    const hit=parts.find(x=>a.re.test(x.replace(/[إأآ]/g,'ا')))||parts.find(x=>(a.cat||[]).some(c=>x.includes(c)));
+    desc=hit?head+': … '+hit.trim():desc.slice(0,160).replace(/\s\S*$/,'')+'…'; }
+  else if(desc.length>220) desc=desc.slice(0,220).replace(/\s\S*$/,'')+'…';
+  const keep=x=>!a||!a.cat||!/(?:لوحدات|للوحدات|للمنشآت)[:\s]/.test(x)||a.cat.some(c=>x.includes(c));
+  S={...S,docs:S.docs.filter(keep),cond:S.cond.filter(keep)};
+  let h='<div class="ra-hit ra-svc"><div class="ra-book">📗 دليل خدمات قوة الإطفاء العام 2023، صفحة '+p+'</div><h4>'+raEsc(S.name)+'</h4>';
+  if(desc) h+='<p class="ra-desc">'+raEsc(desc)+'</p>';
+  if(S.cond.length) h+='<div class="ra-sec">الشروط</div>'+li(S.cond);
+  if(S.docs.length) h+='<div class="ra-sec">المستندات المطلوبة</div>'+li(S.docs);
+  if(S.proc.length) h+='<div class="ra-sec">الخطوات</div>'+li(S.proc);
+  const facts=[]; if(S.time) facts.push('<span>⏱ المدة: '+raEsc(S.time)+'</span>'); if(S.fee) facts.push('<span>💳 الرسوم: '+raEsc(S.fee)+'</span>'); if(S.where) facts.push('<span>🌐 '+raEsc(S.where.replace(/^عن طريق\s*/,''))+'</span>');
+  if(facts.length) h+='<div class="ra-facts">'+facts.join('')+'</div>';
+  if(S.rows.length>1){ const [hd,...rs]=S.rows.map(r=>r.slice()); const L=hd.length-1; if(/^\d+م2$/.test(hd[1]||'')) hd[1]='حتى '+hd[1]; if(L>2&&/^\d+م2$/.test(hd[L])) hd[L]='أكثر من '+hd[L]; h+='<div class="ra-sec">الرسوم حسب المساحة</div><div class="ra-tbl"><table>'+hd.slice(1).map((c,i)=>'<tr><td>'+raEsc(c)+'</td><td>'+raEsc((rs[0]||[])[i+1]||'')+'</td></tr>').join('')+'</table></div>'; }
+  return h+'</div>'; }
+function raCodeHits(terms,q,n){ const qs=new Set([...toks(terms),...toks(q)].filter(w=>w.length>2)); const seen=new Set();
+  const res=search(RA.ix,terms+' '+q,40).filter(x=>RA.data.chunks[x.i].b<6).filter(x=>{const c=RA.data.chunks[x.i],k=c.b+'_'+c.p; if(seen.has(k))return false; seen.add(k); return true;});
+  const cand=res.slice(0,12).map((x,o)=>{const sn=raSnip(RA.data.chunks[x.i].t,qs); return {ci:x.i,o,sn,cov:(sn.match(/…/g)||[]).length>3?0:new Set(toks(sn).filter(w=>qs.has(w))).size};});
+  return cand.filter(x=>x.cov>=2).sort((a,b)=>b.cov-a.cov||a.o-b.o).slice(0,n).map(x=>({ci:x.ci,html:raHitCard(x.ci,qs)})); }
+function raHitCard(ci,qs){ const c=RA.data.chunks[ci], ms=c.b<6?raMeasures(c.t):[];
+  return '<div class="ra-hit"><div class="ra-book">📘 '+raEsc(raLabel(c))+'</div><p>'+raMark(raSnip(c.t,qs),qs)+'</p>'
+    +(ms.length?'<div class="ra-ms">أرقام من الرسم بنفس الصفحة: '+ms.map(raEsc).join('، ')+'</div>':'')
+    +'<button class="cite ra-more" type="button" data-c="'+ci+'">اقرأ الصفحة كاملة</button></div>'; }
+const raChips=(lead,list)=>'<div class="ra-chips"><span>'+lead+'</span>'+list.map(x=>'<button type="button" class="ra-chip" data-q="'+raEsc(x)+'">'+raEsc(x)+'</button>').join('')+'</div>';
+function raIntentAnswer(u,q,box){
+  if(u.ask){ box.innerHTML='<p>تبي <b>ترخيص إطفاء</b>، بس لأي نشاط؟ الترخيص والمستندات تختلف حسب النشاط.</p>'+raChips('اختر:',['ترخيص مطعم','ترخيص محل صغير','ترخيص حضانة','ترخيص مستودع','ترخيص مركبة طعام متنقلة','ترخيص مبنى كامل']); return; }
+  const a=u.act, w=u.word, what=(!w||a.name.includes(w)||/مطاعم/.test(w))?a.name:(a.id==='food'?(/كافي|كوفي|قهو|مقه|مقاهي|مخبز|مخابز|فرن|افران|حلويات/.test(w)?w:'مطعم '+w):a.name+' ('+w+')');
+  const want=(u.lic||!u.req)?'تبي تعرف شلون <b>تطلع رخصة إطفاء</b> لـ <b>'+raEsc(what)+'</b>، وشنو يحتاج من اشتراطات.':'تبي تعرف <b>اشتراطات '+raEsc(what)+'</b> في الكود.';
+  let h='<div class="ra-understood">🧭 فهمت إنك '+want+'</div>';
+  if(a.note) h+='<p class="ra-tip">💡 '+raEsc(a.note)+'</p>';
+  const showSvc=u.lic||!u.req;
+  const svcs=(showSvc?a.svc:[]).map(p=>({p,S:raSvc(p)})).filter(x=>x.S);
+  if(svcs.length){ h+='<p class="ra-lead">١. الرخصة من دليل الخدمات:</p>'+raSvcHtml(svcs[0].S,svcs[0].p,a);
+    if(svcs[1]) h+=raChips('خدمة ثانية ممكن تناسبك:',['شروط ومستندات «'+svcs[1].S.name+'»']); }
+  const hits=raCodeHits(a.code,q,3);
+  if(hits.length){ h+='<p class="ra-lead">'+(svcs.length?'٢. ':'')+'أهم اشتراطات الكود لهالنشاط:</p>'+hits.map(x=>x.html).join('')
+    +'<p class="ra-note">نص الكود من المسح الضوئي، وبعض الأرقام فيه ممكن تكون غلط. راجع الكتاب الأصلي قبل الاعتماد.</p>'; }
+  h+=raChips('مو هذا قصدك؟',showSvc?['اشتراطات '+a.name+' في الكود','ترخيص نشاط ثاني']:['ترخيص '+a.name,'نشاط ثاني']);
+  box.innerHTML=h; }
+function raSvcByName(q){ const m=q.match(/«(.+?)»/); if(!m) return null; const c=RA.data.chunks.find(c=>c.b===7&&c.t.includes('الخدمة: '+m[1])); return c?c.p:null; }
+$('#chatMessages').addEventListener('click',e=>{ const b=e.target.closest('.ra-chip'); if(b) sendSalemQuestion(b.dataset.q); });
+function raSvcOnly(p,box){ const S=raSvc(p); box.innerHTML=S?raSvcHtml(S,p,null):'ما لقيت الخدمة.'; }
+function raMatch(re,q){ const w=q.trim().split(/\s+/), R=new RegExp('^(?:'+re.source+')');
+  for(let i=0;i<w.length;i++){ const rest=w.slice(i).join(' '); for(const p of ['','و','ب','ف','ال','وال','بال','لل','ل']){ if(p&&!rest.startsWith(p)) continue; if(R.test(rest.slice(p.length))) return true; } } return false; }
 async function sendSalemQuestion(q){
   const clean=q.trim(); if(!clean||RA.busy) return; appendChatMessage(clean,'user'); $('#chatSuggestions').hidden=true;
+  const svcAsk=/«.+?»/.test(clean), und=svcAsk?null:raUnderstand(clean);
+  if(svcAsk||und){ RA.busy=true; const box=raBubble();
+    try{ await raLoad(); if(!RA.ix){ box.textContent='ما قدرت أحمّل الكودات الحين. تأكد من الإنترنت وحاول مرة ثانية.'; return; }
+      if(svcAsk){ const p=raSvcByName(clean); if(p){ raSvcOnly(p,box); return; } }
+      if(und) raIntentAnswer(und,clean,box); else raSearchOnly(clean,box); }
+    catch(e){ box.textContent='صار خطأ وما كملت الإجابة. حاول مرة ثانية.'; }
+    finally{ RA.busy=false; } return; }
   const prep=raPrepared(clean);
   if(prep){ const typing=document.createElement('div'); typing.className='chat-message bot'; typing.innerHTML='<div class="chat-avatar">👨🏻‍✈️</div><div class="chat-bubble typing"><span></span><span></span><span></span></div>';
     $('#chatMessages').appendChild(typing); $('#chatScroll').scrollTop=1e6; setTimeout(()=>{ typing.remove(); appendChatMessage(prep.answer,'bot',prep.action); },700); return; }
