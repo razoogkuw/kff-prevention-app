@@ -155,7 +155,7 @@ svg{display:block}
  </div>
  <div class="pf">
   <button class="av" id="avBtn" aria-label="ستوري اليوم"><span><img src="media/logo.png" alt="شعار قطاع الوقاية"></span></button>
-  <div class="st"><div><b id="nPosts">0</b><span>منشور</span></div><div><b id="nFol">12.4K</b><span>متابع</span></div><div><b>38</b><span>يتابع</span></div></div>
+  <div class="st"><div><b id="nPosts">0</b><span>منشور</span></div><div><b id="nFol">25K</b><span>متابع</span></div><div><b>38</b><span>يتابع</span></div></div>
  </div>
  <div class="bio">
   <div class="nm">قطاع الوقاية | قوة الإطفاء العام</div>
@@ -267,7 +267,7 @@ render();
 
 /* متابعة ومشاركة */
 let fol=store.get('fol',false); const fo=$('#fo');
-function syncFo(){ fo.textContent=fol?'تتابع':'متابعة'; fo.classList.toggle('on',fol); $('#nFol').textContent=fol?'12.4K':'12.4K'; }
+function syncFo(){ fo.textContent=fol?'تتابع':'متابعة'; fo.classList.toggle('on',fol); $('#nFol').textContent=fol?'25K':'25K'; }
 fo.onclick=()=>{ fol=!fol; store.set('fol',fol); syncFo(); }; syncFo();
 $('#msg').onclick=()=>{ location.href=APP; };
 $('#share').onclick=async()=>{ const u=location.href; try{ await navigator.clipboard.writeText(u); $('#share').textContent='تم النسخ ✓'; }catch(e){ $('#share').textContent='انسخ الرابط من المتصفح'; } setTimeout(()=>$('#share').textContent='مشاركة',1800); };
