@@ -177,6 +177,16 @@ textarea.form-control{min-height:90px;resize:vertical}
 .type{border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:14px 10px;text-align:center;cursor:pointer;font-size:13px;font-weight:700;color:var(--text);transition:.15s}
 .type i{display:block;font-style:normal;font-size:26px;margin-bottom:6px}
 .type.sel{border-color:var(--red);background:#fdf0f2;color:#a3192b}
+.emerg{background:#fdf0f2;border:1px solid #f4c7cf;color:#a3192b;border-radius:14px;padding:10px 12px;font-size:12px;line-height:1.7;margin-top:12px}
+.emerg a{color:#a3192b;font-weight:700}
+.wz-hint{font-size:13px;font-weight:700;color:var(--text);margin:12px 0 0}
+.vgroup-head{display:flex;align-items:center;gap:8px;margin-top:12px;font-weight:700;font-size:14px;color:var(--text)}
+.vgroup-head i{font-style:normal;font-size:22px}
+.vgroup-head button{margin-inline-start:auto;border:0;background:#eef2f7;color:var(--navy);border-radius:10px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer}
+.vchoice{display:block;width:100%;text-align:right;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:12px;margin-top:8px;font-size:13px;font-weight:700;color:var(--text);cursor:pointer;line-height:1.6}
+.vchoice.sel{border-color:var(--red);background:#fdf0f2;color:#a3192b}
+.vwhy{display:none;margin-top:8px;background:#fff8e8;border:1px solid #f6dfa6;border-radius:12px;padding:8px 10px;font-size:12px;font-weight:500;color:#6b4e00;line-height:1.7}
+.vchoice.sel .vwhy{display:block}
 .map{position:relative;height:170px;border-radius:16px;overflow:hidden;margin-top:12px;background:
  linear-gradient(90deg,transparent 46%,#fff 46% 50%,transparent 50%),linear-gradient(0deg,transparent 58%,#fff 58% 62%,transparent 62%),
  linear-gradient(30deg,transparent 70%,#f7e7b5 70% 73%,transparent 73%),
@@ -454,14 +464,10 @@ textarea.form-control{min-height:90px;resize:vertical}
           <div class="wz-label"><span id="wzName">١. نوع البلاغ</span><span id="wzNum">1 / 4</span></div>
 
           <div class="wz active" data-step="1">
-            <div class="types" id="types">
-              <div class="type" data-v="مخرج طوارئ مغلق"><i>🚪</i>مخرج طوارئ مغلق</div>
-              <div class="type" data-v="طفاية حريق مفقودة أو منتهية"><i>🧯</i>طفاية مفقودة أو منتهية</div>
-              <div class="type" data-v="نظام إنذار معطل"><i>🔔</i>نظام إنذار معطل</div>
-              <div class="type" data-v="تخزين مواد قابلة للاشتعال"><i>🛢️</i>تخزين مواد خطرة</div>
-              <div class="type" data-v="توصيلات كهربائية عشوائية"><i>⚡</i>توصيلات كهربائية</div>
-              <div class="type" data-v="بلاغ آخر"><i>⋯</i>أخرى</div>
-            </div>
+            <div class="emerg">🚨 فيه حريق أو ريحة غاز قوية الحين؟ اتصل <a href="tel:112">112</a> فوراً. البلاغ هنا للملاحظات الوقائية اللي تحتاج متابعة.</div>
+            <p class="wz-hint" id="vHint">اختر نوع البلاغ</p>
+            <div class="types" id="types"></div>
+            <div id="vChoices" hidden></div>
           </div>
 
           <div class="wz" data-step="2">
@@ -478,8 +484,8 @@ textarea.form-control{min-height:90px;resize:vertical}
             <label class="upload-box" style="margin-top:12px">📷<br><b>أرفق صور البلاغ</b><br><small>حتى 3 صور، تبقى على جهازك في النسخة التجريبية</small><input type="file" id="vFiles" accept="image/*" multiple hidden></label>
             <div class="photos" id="photos"></div>
             <div class="form-grid" style="margin-top:12px">
-              <label class="form-label">وصف البلاغ</label>
-              <textarea class="form-control" id="vDesc" placeholder="اكتب وصفاً مختصراً لما شاهدته"></textarea>
+              <label class="form-label">وصف البلاغ (اختياري)</label>
+              <textarea class="form-control" id="vDesc" placeholder="اختياري: أي تفاصيل تساعد فريق التفتيش"></textarea>
             </div>
             <div class="toggle-row" style="margin-top:6px"><div>بلاغ بدون إظهار الهوية<small>لا تظهر بياناتك لصاحب المنشأة</small></div><button class="sw on" id="anonSw" type="button" aria-label="إخفاء الهوية"></button></div>
           </div>
@@ -750,7 +756,7 @@ const h=new Date().getHours();$('#greet').textContent=(h<12?'صباح الخير
 /* ---------- state ---------- */
 const STEPS=['تم الاستلام','قيد التحقق','التفتيش الميداني','تم اتخاذ الإجراء'];
 const state={
-  reports:[{id:'BL-2026-0412',type:'تخزين مواد قابلة للاشتعال',place:'الفروانية · مستودع تجاري',date:new Date(Date.now()-9*864e5),st:3,log:[]}],
+  reports:[{id:'BL-2026-0412',group:'التخزين والمواد القابلة للاشتعال',type:'بنزين أو تنر أو أصباغ مخزنة في مكان مو مخصص',place:'الفروانية · مستودع تجاري',date:new Date(Date.now()-9*864e5),st:3,log:[]}],
   tickets:[],
   notifs:[
     {i:'📄',t:'تحديث اشتراطات أنظمة الإنذار',s:'تمت إضافة التحديث لمكتبة المستندات',time:'أمس',unread:true,go:()=>{closeSheet();openPage('pgDocs')}},
@@ -800,7 +806,7 @@ $('#bellBtn').addEventListener('click',openNotifs);
 /* ---------- daily content (Instagram plan) ---------- */
 const WEEK=[
   {d:'الأحد',k:'توعية وقائية',t:'نصيحة الأسبوع للوقاية من الحريق',l:['افصل الأجهزة غير المستخدمة','لا تترك الطبخ بدون مراقبة','احفظ رقم الطوارئ 112'],c:'نصيحة الأسبوع: أغلب حرائق المنازل تبدأ من المطبخ. خلك قريب من الطباخ دائماً. #قطاع_الوقاية'},
-  {d:'الاثنين',k:'خدمات القطاع',t:'كيف تقدم بلاغ وقائي؟',l:['افتح خدمة البلاغات','حدد النوع والموقع','أرفق الصور وأرسل'],c:'بلاغك يوصل لفريق التفتيش مباشرة، وتقدر تتابع حالته من التطبيق. #خدمات_الوقاية'},
+  {d:'الاثنين',k:'خدمات القطاع',t:'كيف تقدم بلاغ وقائي؟',l:['افتح خدمة البلاغات','اختر نوع البلاغ والبند اللي شفته','حدد الموقع وأرفق الصور وأرسل'],c:'بلاغك يوصل لفريق التفتيش مباشرة، وتقدر تتابع حالته من التطبيق. #خدمات_الوقاية'},
   {d:'الثلاثاء',k:'نشاطات القطاع',t:'من الميدان: جولة تفتيشية',l:['فحص مخارج الطوارئ','التأكد من أنظمة الإنذار','مراجعة طفايات الحريق'],c:'فرق التفتيش في جولة ميدانية للتأكد من التزام المنشآت باشتراطات السلامة. #نفتش_اليوم_لحماية_الغد'},
   {d:'الأربعاء',k:'اشتراطات السلامة',t:'مخرج الطوارئ لازم يكون مفتوح',l:['لا تخزن أغراض أمام المخرج','لوحة الخروج مضاءة دائماً','الباب ينفتح باتجاه الخروج'],c:'اشتراط اليوم مبسط: مخرج الطوارئ المغلق ممكن يكلف أرواح. #اشتراطات_الوقاية'},
   {d:'الخميس',k:'معلومة وقائية',t:'كاشف الدخان ينقذ الأرواح',l:['ركّبه في الممرات وغرف النوم','اختبره كل شهر','غيّر البطارية سنوياً'],c:'معلومة الخميس: كاشف الدخان يعطيك دقائق ثمينة للخروج. #معلومة_وقائية'},
@@ -818,11 +824,56 @@ function openIG(){ window.open(IG_URL,'_blank','noopener'); }
 
 /* ---------- violations wizard ---------- */
 const WZ_NAMES=['١. نوع البلاغ','٢. الموقع','٣. الصور والوصف','٤. المراجعة والإرسال'];
-let wz=1; const draft={type:'',gov:'',place:'',located:false,photos:[],desc:'',anon:true};
+let wz=1; const draft={group:'',type:'',gov:'',place:'',located:false,photos:[],desc:'',anon:true};
+const VGROUPS=[
+  {k:'exits',i:'🚪',n:'مخارج الطوارئ والهروب',c:[
+    ['باب مخرج الطوارئ مقفول أو مربوط بسلسلة','وقت الحريق الناس ما تقدر تطلع بسرعة، وكل ثانية تفرق.'],
+    ['ممر أو درج الهروب مسدود بأغراض','الأغراض تبطّئ الإخلاء وتسكّر الطريق على الناس وعلى رجال الإطفاء.'],
+    ['باب درج الطوارئ مثبّت مفتوح بشي','باب الدرج يسكّر عشان يمنع الدخان. إذا انثبت مفتوح يمتلي الدرج دخان.'],
+    ['لوحة «مخرج» مطفية أو مو موجودة','في الدخان أو انقطاع الكهرباء، اللوحة المضيئة هي اللي تدل الناس على الطريق.'],
+    ['إنارة الطوارئ ما تشتغل','إذا انقطعت الكهرباء وقت الحريق، الدرج والممرات تصير ظلام.']]},
+  {k:'equip',i:'🧯',n:'معدات الإطفاء والإنذار',c:[
+    ['طفاية حريق مفقودة أو منتهية الصلاحية','أول دقيقة من الحريق أهم وقت، والطفاية الصالحة توقفه وهو صغير.'],
+    ['صندوق خرطوم الحريق مقفول أو مسدود','لازم أي أحد يقدر يوصل له بسرعة أول ما يشوف النار.'],
+    ['جهاز إنذار الحريق مطفي أو يطلع عطل','الإنذار ينبّه الناس بدري عشان يطلعون قبل لا ينتشر الدخان.'],
+    ['زر إنذار الحريق مكسور أو مغطى','الزر اليدوي يخلي أي شخص يشغّل الإنذار أول ما يشوف الحريق.'],
+    ['رشاش المياه بالسقف مغطى أو مصبوغ أو عليه أغراض','الرشاش لازم توصله الحرارة ويرش المية بحرية، وأي غطا يعطّله.']]},
+  {k:'elec',i:'⚡',n:'الكهرباء والغاز',c:[
+    ['توصيلات كهربائية عشوائية أو أسلاك مكشوفة','الأسلاك المكشوفة والتوصيلات العشوائية من أكثر أسباب الحرائق.'],
+    ['مشتركات (فيش) موصولة ببعض أو محمّلة زيادة','الحمل الزايد يسخّن الأسلاك لين تولّع.'],
+    ['غرفة أو لوحة الكهرباء مستخدمة كمخزن','أي شرارة من اللوحة توصل للأغراض المخزنة وتولّع بسرعة.'],
+    ['أسطوانات غاز داخل مبنى أو سرداب أو جنب مصدر حرارة','تسرب الغاز في مكان مسكّر ممكن يسبب انفجار.']]},
+  {k:'store',i:'🛢️',n:'التخزين والمواد القابلة للاشتعال',c:[
+    ['بنزين أو تنر أو أصباغ مخزنة في مكان مو مخصص','هالمواد تولّع من أقل شرارة وتخلي الحريق ينتشر بسرعة.'],
+    ['تخزين في السرداب أو تحت الدرج','الحريق تحت يقطع طريق الهروب على كل اللي فوق.'],
+    ['بضاعة مكدسة لين السقف','التكديس العالي يغطي الرشاشات ويخلي النار توصل للسقف بسرعة.'],
+    ['كراتين ومخلفات متراكمة داخل المبنى','الكراتين والورق وقود جاهز لأي شرارة أو عقب سيجارة.']]},
+  {k:'use',i:'🏢',n:'استخدام المكان والسكن',c:[
+    ['ناس ساكنين داخل محل أو مستودع','المكان مو مصمم للنوم، وما فيه مخارج ولا إنذار يكفي للساكنين.'],
+    ['شقة أو مكان مقسّم بقواطع وغرف زيادة','القواطع تسد طرق الهروب وتزيد عدد الناس فوق طاقة المكان.'],
+    ['زحمة ناس فوق طاقة المكان (قاعة، مطعم، صالة)','الزحمة تبطّئ الخروج وقت الطوارئ وممكن تسبب تدافع.'],
+    ['طبخ داخل غرف السكن أو المستودع','الطبخ في مكان مو مجهز له من أكثر أسباب الحرائق في السكن.']]},
+  {k:'outside',i:'🚒',n:'محيط المبنى وطرق سيارات الإطفاء',c:[
+    ['سيارات أو حواجز تسد طريق سيارات الإطفاء','كل دقيقة تأخير في وصول الإطفاء يكبر فيها الحريق.'],
+    ['فوهة حريق (هيدرنت) مسدودة أو مغطاة','رجال الإطفاء يحتاجون المية منها أول ما يوصلون.'],
+    ['وصلة سيارة الإطفاء على جدار المبنى مسدودة','منها تضخ سيارة الإطفاء المية لأنظمة المبنى.'],
+    ['مخلفات أو مواد قابلة للاشتعال لاصقة بالمبنى','النار تنتقل منها لواجهة المبنى بسرعة.']]}
+];
+function renderVGroups(){ $('#types').innerHTML=VGROUPS.map(g=>`<div class="type${draft.group===g.n?' sel':''}" data-g="${g.k}"><i>${g.i}</i>${esc(g.n)}</div>`).join('');
+  $$('#types .type').forEach(el=>el.addEventListener('click',()=>openVGroup(el.dataset.g))); }
+function openVGroup(k){ const g=VGROUPS.find(x=>x.k===k); if(!g) return;
+  if(draft.group!==g.n){ draft.group=g.n; draft.type=''; }
+  $('#types').hidden=true; $('#vHint').textContent='اختر البند اللي شفته بالضبط'; const box=$('#vChoices'); box.hidden=false;
+  box.innerHTML=`<div class="vgroup-head"><i>${g.i}</i><span>${esc(g.n)}</span><button type="button" id="vGroupBack">تغيير نوع البلاغ</button></div>`+g.c.map(([t,w],n)=>`<button type="button" class="vchoice${draft.type===t?' sel':''}" data-n="${n}">${esc(t)}<span class="vwhy">💡 ليش هذا خطر؟ ${esc(w)}</span></button>`).join('');
+  $('#vGroupBack').addEventListener('click',showVGroups);
+  $$('#vChoices .vchoice').forEach(el=>el.addEventListener('click',()=>{ $$('#vChoices .vchoice').forEach(x=>x.classList.remove('sel')); el.classList.add('sel'); draft.type=g.c[+el.dataset.n][0]; validate(); }));
+  validate(); }
+function showVGroups(){ $('#vChoices').hidden=true; $('#types').hidden=false; $('#vHint').textContent='اختر نوع البلاغ'; renderVGroups(); }
+function pickVChoice(k,n){ openVGroup(k); const el=$$('#vChoices .vchoice')[n]; if(el) el.click(); }
+renderVGroups();
 function openViol(){ openPage('pgViol'); vTab('new'); }
 function vTab(t){ $$('[data-vtab]').forEach(b=>b.classList.toggle('active',b.dataset.vtab===t)); $('#vnew').classList.toggle('active',t==='new'); $('#vmine').classList.toggle('active',t==='mine'); if(t==='mine')renderVList(); }
 $$('[data-vtab]').forEach(b=>b.addEventListener('click',()=>vTab(b.dataset.vtab)));
-$$('.type').forEach(el=>el.addEventListener('click',()=>{ $$('.type').forEach(x=>x.classList.remove('sel')); el.classList.add('sel'); draft.type=el.dataset.v; validate(); }));
 $('#locBtn').addEventListener('click',()=>{ $('#map').classList.add('on'); draft.located=true; $('#locBtn').textContent='✓ تم تحديد الموقع'; if(!$('#vGov').value){$('#vGov').value='حولي';} validate(); });
 ['vGov','vPlace','vDesc'].forEach(id=>$('#'+id).addEventListener('input',validate));
 $('#anonSw').addEventListener('click',e=>{e.target.classList.toggle('on'); draft.anon=e.target.classList.contains('on');});
@@ -839,14 +890,14 @@ function showStep(n){
   $('#wzName').textContent=WZ_NAMES[n-1]; $('#wzNum').textContent=n+' / 4';
   $('#wzBack').style.visibility=n===1?'hidden':'visible';
   $('#wzNext').textContent=n===4?'إرسال البلاغ':'التالي';
-  if(n===4){ $('#review').innerHTML=[['النوع',draft.type],['المحافظة',draft.gov],['الموقع',draft.place||(draft.located?'الموقع الحالي (GPS)':'-')],['الصور',draft.photos.length?draft.photos.length+' صورة':'بدون صور'],['الهوية',draft.anon?'مخفية':'ظاهرة']].map(([a,b])=>`<div><span>${a}</span><b>${esc(b)}</b></div>`).join(''); }
+  if(n===4){ $('#review').innerHTML=[['نوع البلاغ',draft.group],['البند',draft.type],['الوصف',draft.desc||'بدون وصف'],['المحافظة',draft.gov],['الموقع',draft.place||(draft.located?'الموقع الحالي (GPS)':'-')],['الصور',draft.photos.length?draft.photos.length+' صورة':'بدون صور'],['الهوية',draft.anon?'مخفية':'ظاهرة']].map(([a,b])=>`<div><span>${a}</span><b>${esc(b)}</b></div>`).join(''); }
   validate();
 }
 $('#wzBack').addEventListener('click',()=>showStep(Math.max(1,wz-1)));
 $('#wzNext').addEventListener('click',()=>{ if(wz<4){showStep(wz+1);return} submitReport(); });
 function submitReport(){
   const id='BL-2026-'+String(1048+(++state.seq)).padStart(4,'0');
-  const r={id,type:draft.type,place:(draft.gov?draft.gov+' · ':'')+(draft.place||'الموقع الحالي'),date:new Date(),st:0,photos:draft.photos.length,log:[new Date()]};
+  const r={id,group:draft.group,type:draft.type,desc:draft.desc,place:(draft.gov?draft.gov+' · ':'')+(draft.place||'الموقع الحالي'),date:new Date(),st:0,photos:draft.photos.length,log:[new Date()]};
   state.reports.unshift(r); updateBadges();
   $('#wzCard').style.display='none'; $('#vDone').style.display='block'; $('#vTicket').textContent=id;
   setTimeout(()=>advance(r,1,'تم التحقق من بلاغك','البلاغ '+id+' قيد التحقق من المختصين'),6000);
@@ -854,20 +905,20 @@ function submitReport(){
 }
 function advance(r,st,t,s){ r.st=st; r.log[st]=new Date(); updateBadges(); renderVList(); renderReq(); notify({i:st===2?'🚒':'🔎',t,s,go:()=>{closeSheet();reportSheet(r.id)}}); }
 function resetWizard(){
-  Object.assign(draft,{type:'',gov:'',place:'',located:false,photos:[],desc:'',anon:true});
-  $$('.type').forEach(x=>x.classList.remove('sel')); $('#map').classList.remove('on'); $('#locBtn').textContent='📍 تحديد موقعي الحالي';
+  Object.assign(draft,{group:'',type:'',gov:'',place:'',located:false,photos:[],desc:'',anon:true});
+  showVGroups(); $('#map').classList.remove('on'); $('#locBtn').textContent='📍 تحديد موقعي الحالي';
   $('#vGov').value=''; $('#vPlace').value=''; $('#vDesc').value=''; $('#photos').innerHTML=''; $('#anonSw').classList.add('on');
   $('#vDone').style.display='none'; $('#wzCard').style.display='block'; showStep(1);
 }
 const stClass=st=>st>=3?'green':st===2?'blue':'';
 function reportCard(r){
-  return `<div class="tx" onclick="reportSheet('${r.id}')"><div class="tx-top"><span class="tx-title">${esc(r.type)}</span><span class="status ${stClass(r.st)}">${STEPS[r.st]}</span></div><div class="tx-meta">${r.id} · ${esc(r.place)} · ${fmtDate(r.date)}</div><div class="steps">${STEPS.map((s,i)=>`<div class="step ${i<r.st||r.st===3?'done':i===r.st?'done now':''}">${s}</div>`).join('')}</div></div>`;
+  return `<div class="tx" onclick="reportSheet('${r.id}')"><div class="tx-top"><span class="tx-title">${esc(r.type)}</span><span class="status ${stClass(r.st)}">${STEPS[r.st]}</span></div><div class="tx-meta">${r.group?esc(r.group)+' · ':''}${r.id} · ${esc(r.place)} · ${fmtDate(r.date)}</div><div class="steps">${STEPS.map((s,i)=>`<div class="step ${i<r.st||r.st===3?'done':i===r.st?'done now':''}">${s}</div>`).join('')}</div></div>`;
 }
 function renderVList(){ $('#vList').innerHTML=state.reports.length?state.reports.map(reportCard).join(''):'<div class="office-card"><p>ما عندك بلاغات للحين.</p></div>'; }
 function reportSheet(id){
   const r=state.reports.find(x=>x.id===id); if(!r)return;
   const notes=['استلمنا البلاغ وسجلناه','يراجع المختص تفاصيل البلاغ والصور','تم تكليف فريق التفتيش بزيارة الموقع','تمت الزيارة واتخاذ الإجراء اللازم بحق المنشأة'];
-  openSheet(`<h2>${esc(r.type)}</h2><p style="margin:0 0 10px">${r.id} · ${esc(r.place)}</p><div class="tl">${STEPS.map((s,i)=>`<div class="tl-i ${i<r.st||r.st===3?'done':i===r.st?'now':''}"><b>${s}</b><small>${i<=r.st?notes[i]+(r.log[i]?' · '+fmtTime(r.log[i]):''):'بانتظار التحديث'}</small></div>`).join('')}</div><button class="primary" onclick="closeSheet()">تم</button>`);
+  openSheet(`<h2>${esc(r.type)}</h2><p style="margin:0 0 10px">${r.group?esc(r.group)+' · ':''}${r.id} · ${esc(r.place)}</p>${r.desc?`<div class="field">${esc(r.desc)}</div>`:''}<div class="tl">${STEPS.map((s,i)=>`<div class="tl-i ${i<r.st||r.st===3?'done':i===r.st?'now':''}"><b>${s}</b><small>${i<=r.st?notes[i]+(r.log[i]?' · '+fmtTime(r.log[i]):''):'بانتظار التحديث'}</small></div>`).join('')}</div><button class="primary" onclick="closeSheet()">تم</button>`);
 }
 
 /* ---------- engineering offices (original + linked) ---------- */
@@ -1015,7 +1066,7 @@ const preparedAnswers=[
   {match:/زيت|قلاية|مقلاة/,answer:'حريق الزيت لا تطفيه بالماء أبداً، الماء يخلي النار تنتشر.\n• طفّ مصدر الحرارة إذا تقدر بأمان.\n• غطِّ القدر بغطاء أو بطانية حريق.\n• إذا كبرت النار اطلع واتصل 112.',action:'سلامة منزلك'},
   {match:/طفاي|طفاية/,answer:'طريقة استخدام الطفاية باختصار:\n١. اسحب مسمار الأمان.\n٢. وجّه الفوهة لقاعدة النار، مو للهب.\n٣. اضغط المقبض.\n٤. حرّك يمين ويسار.\nوتأكد إن تاريخ الطفاية ساري والمؤشر في المنطقة الخضراء.',action:'سلامة منزلك'},
   {match:/112|طوارئ|حريق الحين|في حريق|حريق$/,answer:'إذا فيه حريق الحين: اطلع من المكان فوراً، سكّر الأبواب وراك، واتصل على 112. لا تستخدم المصعد، وانتظر فرق الإطفاء في مكان آمن.'},
-  {match:/بلاغ|مخالف|خطر|مغلق/,answer:'تقدر تقدم البلاغ من خدمة «البلاغات»:\n١. اختر نوع البلاغ.\n٢. حدد الموقع أو استخدم موقعك الحالي.\n٣. أرفق الصور واكتب وصفاً مختصراً.\n٤. راجع وأرسل، ويوصلك رقم البلاغ وإشعار مع كل تحديث.',action:'البلاغات'},
+  {match:/بلاغ|مخالف|خطر|مغلق/,answer:'تقدر تقدم البلاغ من خدمة «البلاغات»:\n١. اختر نوع البلاغ وبعدها البند اللي شفته بالضبط، ويطلع لك ليش هو خطر.\n٢. حدد الموقع أو استخدم موقعك الحالي.\n٣. أرفق الصور واكتب وصفاً مختصراً.\n٤. راجع وأرسل، ويوصلك رقم البلاغ وإشعار مع كل تحديث.',action:'البلاغات'},
   {match:/منزل|بيت|البيت|أهلي|اطفال|أطفال/,answer:'أهم 3 خطوات لسلامة منزلك:\n• كاشف دخان في الممر وقرب غرف النوم.\n• طفاية حريق صالحة قرب المطبخ.\n• خطة خروج ونقطة تجمع يعرفها الكل.\nجرّب تقييم «سلامة منزلك» وتعرف نسبتك في دقيقة.',action:'سلامة منزلك'},
   {match:/باب|أبواب|ابواب|مخارج الطوارئ|مخرج الطوارئ|مخرج طوارئ/,answer:'حسب كود «المتطلبات المعمارية وسبل الهروب» 2020:\n• صافي عرض درفة الباب لا يقل عن 85 سم ولا يزيد عن 1.2 م.\n• ارتفاع الباب لا يقل عن 2 م.\n• عتبة الباب لا تزيد عن 1.2 سم.\n• أبواب مخارج الطوارئ تبقى مغلقة بصورة دائمة وفيها رداد يغلقها تلقائياً.\nللتفاصيل الكاملة ارجع للكتاب في مكتبة المستندات.',action:'المستندات والاشتراطات'},
   {match:/مبنى|مباني|اشتراط|كود|إنذار|انذار|رش|دخان|مصعد|مصاعد|غاز/,answer:'تختلف الاشتراطات حسب نوع المبنى واستخدامه. كودات قوة الإطفاء العام 2020 فيها ستة كتب: المتطلبات المعمارية وسبل الهروب، أنظمة مكافحة الحريق، أنظمة الإنذار وإنارة الطوارئ، المواد الخطرة، الخدمات الهندسية (المصاعد)، والدليل الموحد حسب نوع المبنى. كلها في مكتبة المستندات.',action:'المستندات والاشتراطات'},
@@ -1131,7 +1182,7 @@ showStep(1); renderDocs(); renderOffices(); updateBadges(); renderDay(today);
   const scr=(location.hash||'').slice(1);
   if(!scr){ startIntro(); return; }
   $('#splash').classList.add('hide','gone');
-  const pick=()=>{ openViol(); const t=$('.type[data-v="مخرج طوارئ مغلق"]')||$('.type'); t.click(); };
+  const pick=()=>{ openViol(); pickVChoice('exits',0); };
   const loc=()=>{ $('#wzNext').click(); $('#locBtn').click(); $('#vPlace').value='مجمع تجاري - الدور الأرضي'; validate(); };
   const send=()=>{ $('#wzNext').click(); $('#vDesc').value='باب مخرج الطوارئ مقفول بسلسلة'; validate(); $('#wzNext').click(); $('#wzNext').click(); };
   const go={
