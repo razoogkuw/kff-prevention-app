@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>التقرير الرسمي المختصر · الهوية الرقمية لقطاع الوقاية</title>
+<meta name="theme-color" content="#0a2346">
+<link rel="icon" href="../instagram/media/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: an official A4-style report, one paper column on a navy desk. Numbered sections, tables for figures. */
+:root{--desk:#e9edf3;--paper:#fff;--ink:#16223a;--mute:#5b6880;--line:#d9e0ea;--navy:#0a2346;--fire:#c8232a;--exit:#138a52;--soft:#f1f5fa;
+ --fd:"Alexandria","IBM Plex Sans Arabic",Tahoma,sans-serif;--fb:"IBM Plex Sans Arabic",Tahoma,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--desk:#060f1e;--paper:#0f1f3a;--ink:#e9eef7;--mute:#9aa8c0;--line:#24385c;--soft:#13284a;color-scheme:dark}}
+:root[data-theme="dark"]{--desk:#060f1e;--paper:#0f1f3a;--ink:#e9eef7;--mute:#9aa8c0;--line:#24385c;--soft:#13284a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:var(--ink);font:16.5px/1.9 var(--fb);-webkit-font-smoothing:antialiased;
+ padding:calc(24px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+.bar{max-width:860px;margin:0 auto 14px;display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.bar a{color:var(--mute);font:600 14px var(--fd);text-decoration:none}
+.toc-btn{font:600 14px var(--fd);background:var(--paper);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:7px 14px;cursor:pointer}
+article{max-width:860px;margin:0 auto;background:var(--paper);border-radius:6px;box-shadow:0 10px 40px rgba(10,35,70,.12);padding:clamp(24px,6vw,64px)}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:3px solid var(--navy);padding-bottom:18px}
+.head .org{font:600 14px/1.7 var(--fd);color:var(--mute)}
+.head .org b{display:block;color:var(--ink);font-size:16px}
+.head img{width:78px;height:78px}
+.title{text-align:center;margin:34px 0 26px}
+.title small{font:700 14px var(--fd);color:var(--fire);letter-spacing:.4px}
+.title h1{font:800 clamp(26px,4.6vw,36px)/1.45 var(--fd);margin:8px 0 6px;text-wrap:balance}
+.title p{margin:0;color:var(--mute)}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 30px}
+.meta div{background:var(--soft);border-radius:10px;padding:10px 14px;font-size:14px}
+.meta b{display:block;font:700 13px var(--fd);color:var(--mute)}
+@media (max-width:600px){.meta{grid-template-columns:1fr}}
+h2{font:800 22px/1.5 var(--fd);margin:38px 0 10px;padding-top:6px;color:var(--navy);display:flex;gap:12px;align-items:baseline;text-wrap:balance}
+:root[data-theme="dark"] h2{color:#9cc0ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) h2{color:#9cc0ff}}
+h2 span{font:800 15px var(--fd);color:#fff;background:var(--fire);border-radius:8px;padding:0 9px;flex:none}
+h3{font:700 17.5px var(--fd);margin:22px 0 6px}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 14px;padding-inline-start:22px}
+li{margin:4px 0}
+.sum{background:var(--soft);border-right:4px solid var(--navy);border-radius:8px;padding:16px 20px;margin:0 0 8px}
+.sum p:last-child{margin:0}
+.tw{overflow-x:auto;margin:8px 0 16px}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:right;vertical-align:top}
+th{background:var(--soft);font:700 14px var(--fd)}
+td.n{white-space:nowrap;font-weight:700}
+tr.tot td{background:var(--soft);font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 16px}
+.kpis div{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpis b{display:block;font:800 26px/1.2 var(--fd);color:var(--fire)}
+.kpis span{font-size:14px;color:var(--mute)}
+@media (max-width:600px){.kpis{grid-template-columns:1fr}}
+.src{font-size:13.5px;color:var(--mute)}
+.rec{counter-reset:r;list-style:none;padding:0}
+.rec li{counter-increment:r;display:grid;grid-template-columns:34px 1fr;gap:10px;margin:10px 0}
+.rec li::before{content:counter(r);width:30px;height:30px;border-radius:50%;background:var(--exit);color:#fff;display:grid;place-items:center;font:700 14px var(--fd)}
+.team{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px 14px;font-size:15px}
+@media (max-width:600px){.team{grid-template-columns:1fr 1fr}}
+.foot{margin-top:40px;border-top:1px solid var(--line);padding-top:14px;font-size:13px;color:var(--mute);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+#toc{position:fixed;inset:0;z-index:20;background:rgba(6,15,30,.5);display:none}
+#toc.show{display:block}
+#toc nav{position:absolute;top:0;bottom:0;right:0;width:min(330px,90%);background:var(--paper);padding:calc(20px + env(safe-area-inset-top,0px)) 20px 20px;overflow:auto}
+#toc a{display:block;color:var(--ink);text-decoration:none;padding:7px 10px;border-radius:8px;font:600 15px var(--fd)}
+#toc a:hover{background:var(--soft)}
+@media print{body{background:#fff;padding:0}.bar,#toc{display:none}article{box-shadow:none;max-width:none;padding:0}h2{break-after:avoid}table,.kpis{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="bar"><a href="../links/">← روابط المشروع</a><button class="toc-btn" id="tocB" type="button">المحتويات</button></div>
+<article>
+ <div class="head"><div class="org"><b>قوة الإطفاء العام</b>قطاع الوقاية<br>دورة التأسيس للملازمين · فريق رقم 1</div><img src="../instagram/media/logo.png" alt="شعار قطاع الوقاية"></div>
+ <div class="title"><small>تقرير رسمي مختصر</small><h1>مشروع الهوية الرقمية لقطاع الوقاية</h1><p>تعزيز الحضور الإعلامي للقطاع عبر حساب انستقرام رسمي وتطبيق «قطاع الوقاية»</p></div>
+ <div class="meta"><div><b>المرفوع إلى</b>رئيس قوة الإطفاء العام</div><div><b>بتكليف من</b>العقيد/ سلطان العويهان</div><div><b>التاريخ</b>ديسمبر 2026</div></div>
+
+ <h2 id="r1"><span>1</span>الملخص التنفيذي</h2>
+ <div class="sum">
+  <p>أظهر استبيان أجراه فريق المشروع على 97 مشاركاً أن <b>9.2% فقط</b> يعرفون قطاع الوقاية ودوره، وأن <b>67%</b> يرون حضوره الإعلامي ضعيفاً أو ضعيفاً جداً، رغم أن القطاع يقدّم <b>59 خدمة من أصل 75 (79%)</b> في دليل خدمات قوة الإطفاء العام.</p>
+  <p>يقترح الفريق معالجة ذلك على مرحلتين: <b>حساب انستقرام رسمي</b> يديره القطاع بنفسه خلال 6 أشهر وبتكلفة إدارة داخلية، ثم <b>تطبيق «قطاع الوقاية»</b> خلال سنة يجمع البلاغات والكودات ودليل المكاتب الهندسية والمساعد الذكي، بتكلفة <b>10,361 د.ك</b>. ويبقى تطوير الموقع الإلكتروني إضافة اختيارية بعد التطبيق.</p>
+  <p>المستهدف بعد 6 أشهر: رفع نسبة من يعرفون القطاع من 9% إلى 40%، و25 ألف متابع، ووصول شهري نحو 350 ألف شخص.</p>
+ </div>
+
+ <h2 id="r2"><span>2</span>المقدمة والتكليف</h2>
+ <p>كُلّف فريق رقم 1 من دورة تأسيس الملازمين في قطاع الوقاية من العقيد/ سلطان العويهان بإعداد مشروع يبرز قطاع الوقاية ودوره للمجتمع. يعرض هذا التقرير المشكلة كما قاسها الفريق، والحل المقترح بمرحلتيه، وطريقة إدارته وتكلفته، وما يوصي به الفريق.</p>
+ <p>ويعمل قطاع الوقاية قبل وقوع الحريق: يراجع مخططات المشاريع قبل التنفيذ، ويعتمد معدات الحريق ويرخّص مقاوليها، ويفتش على المنشآت للتأكد من التزامها باشتراطات السلامة، ويقود التوعية الوقائية. ولأن عمله يمنع الحادث، لا يراه الناس.</p>
+
+ <h2 id="r3"><span>3</span>المشكلة بالأرقام</h2>
+ <p>صمّم الفريق «استبيان قياس الوعي بقطاع الوقاية» وشارك فيه 97 شخصاً. أبرز نتائجه:</p>
+ <div class="kpis"><div><b>9.2%</b><span>يعرفون القطاع ودوره (9 من 97)</span></div><div><b>67%</b><span>يرون الحضور الإعلامي ضعيفاً أو ضعيفاً جداً</span></div><div><b>57.7%</b><span>يرون أن القطاع يحتاج مزيداً من التوعية</span></div></div>
+ <div class="tw"><table>
+  <tr><th>السؤال</th><th>أبرز الإجابات</th></tr>
+  <tr><td>هل سبق أن سمعت عن قطاع الوقاية؟</td><td>لم أسمع عنه 45.4% · سمعت ولا أعرف تفاصيله 45.4% · أعرفه 9.2%</td></tr>
+  <tr><td>ما الدور الرئيسي للقطاع؟</td><td>التفتيش والرقابة 44.3% · إنقاذ الأشخاص 28.9% · لا أعرف 17.5%</td></tr>
+  <tr><td>كيف تقيّم الحضور الإعلامي للقطاع؟</td><td>ضعيف 41.2% · ضعيف جداً 25.8% · لا أعرف 19.6%</td></tr>
+  <tr><td>من أين تعرفت على القطاع؟</td><td>الأهل أو الأصدقاء 29.9% · مصدر آخر 26.8% · الحملات والفعاليات 21.6% · لا أملك معلومات 13.4%</td></tr>
+  <tr><td>هل شاهدت حملات أو محتوى توعوي للقطاع؟</td><td>نادراً 44.3% · أبداً 27.8% · لا أتذكر 23.7%</td></tr>
+  <tr><td>أي محتوى توعوي يهمك أكثر؟</td><td>السلامة في المنزل 32% · السلامة في المنشآت 27.8% · الحملات والبرامج 25.8%</td></tr>
+ </table></div>
+ <p>وتصل المعلومة عن القطاع من الأهل والأصدقاء أكثر مما تصل من الحملات، بينما لا تتجاوز وسائل التواصل والتلفزيون والصحف مجتمعة عُشر المشاركين.</p>
+ <h3>حجم دور القطاع في خدمات قوة الإطفاء العام</h3>
+ <p>بحسب دليل خدمات قوة الإطفاء العام (يناير 2023)، يقدّم قطاع الوقاية 59 خدمة من أصل 75، موزعة على 5 أبواب من 9:</p>
+ <div class="tw"><table><tr><th>الباب</th><th>عدد الخدمات</th></tr>
+  <tr><td>المخططات والمشاريع</td><td class="n">25</td></tr><tr><td>اعتماد المعدات وترخيص مقاولي الإطفاء</td><td class="n">17</td></tr><tr><td>التراخيص</td><td class="n">8</td></tr><tr><td>موافقات الإطفاء</td><td class="n">6</td></tr><tr><td>مخالفات الاشتراطات الوقائية</td><td class="n">3</td></tr><tr class="tot"><td>المجموع</td><td class="n">59 من 75 (79%)</td></tr></table></div>
+ <h3>الحضور الحالي على انستقرام</h3>
+ <p>لا يملك القطاع حساباً خاصاً، ويظهر داخل حساب قوة الإطفاء العام (@kff_kw: نحو 136 ألف متابع و17.4 ألف منشور)، وله فيه «هايلايت» واحد، دون مكان ثابت لخدماته واشتراطاته. وبحسب تحليل الفريق لمنشورات الحساب: مكافحة 42%، علاقات عامة 33%، <b>وقاية 15%</b>، تنمية بشرية 10%.</p>
+
+ <h2 id="r4"><span>4</span>المشكلة وأسبابها وآثارها</h2>
+ <p><b>المشكلة:</b> ضعف الحضور الإعلامي للقطاع، وعدم وضوح حملاته التوعوية للجمهور.</p>
+ <h3>الأسباب</h3>
+ <ul><li>ضعف التعريف بقطاع الوقاية ودوره.</li><li>قلة إبراز إنجازات القطاع إعلامياً.</li><li>صعوبة التواصل المباشر وإبراز الحملات التوعوية ورسائلها.</li></ul>
+ <h3>الآثار</h3>
+ <ul><li>تعريض الأرواح والممتلكات للخطر بسبب ضعف الوعي الوقائي.</li><li>جهل الناس بقوانين واشتراطات الإطفاء.</li><li>عدم وضوح اختصاصات القطاع، فلا يعرف المراجع لمن يتوجه.</li></ul>
+
+ <h2 id="r5"><span>5</span>الحل المقترح</h2>
+ <p>تعزيز التواجد الإعلامي لقطاع الوقاية من خلال منصات رقمية تابعة للقطاع، تبرز دوره ومبادراته وإنجازاته، بما يعزز حضوره المؤسسي ويرسّخ الوعي الوقائي لدى المجتمع. ويُنفذ على مرحلتين:</p>
+ <div class="tw"><table><tr><th>المرحلة</th><th>المدة</th><th>المخرج</th></tr>
+  <tr><td>الأولى: حساب انستقرام رسمي</td><td class="n">6 أشهر</td><td>حساب يديره القطاع بنفسه بمحتوى يومي ثابت</td></tr>
+  <tr><td>قياس</td><td class="n">نهاية الشهر 6</td><td>إعادة الاستبيان نفسه لقياس التغيير قبل بدء التطبيق</td></tr>
+  <tr><td>الثانية: تطبيق «قطاع الوقاية»</td><td class="n">سنة</td><td>بلاغات، كودات، دليل المكاتب الهندسية، ومساعد ذكي</td></tr>
+  <tr><td>إضافة اختيارية</td><td class="n">بعد التطبيق</td><td>تطوير موقع القطاع الإلكتروني الحالي</td></tr></table></div>
+
+ <h2 id="r6"><span>6</span>المرحلة الأولى: حساب انستقرام</h2>
+ <h3>لماذا انستقرام؟</h3>
+ <p>يستخدم انستقرام في الكويت نحو <b>3.43 مليون</b> شخص (72.4% من السكان)، و40.3% منهم بين 25 و34 سنة. والوصول إلى 10% فقط من المستخدمين يعني نحو 343 ألف شخص، مقابل 9% فقط يعرفون القطاع اليوم.</p>
+ <p>والنموذج قائم داخل وزارة الداخلية: قطاع شؤون المرور والعمليات يدير حسابه الرسمي (@traffic_kw، نحو 192 ألف متابع) وخط واتساب للملاحظات، وينشر إحصائيات حملاته الأسبوعية وإجراءات خدماته، فصار المواطن والمقيم يعرف مرجعه الرسمي ويتفاعل معه مباشرة.</p>
+ <h3>جدول المحتوى الأسبوعي</h3>
+ <div class="tw"><table><tr><th>اليوم</th><th>الموضوع</th><th>المحتوى</th><th>الجمهور</th></tr>
+  <tr><td>الأحد</td><td>توعية وقائية</td><td>نصيحة الأسبوع ومعلومة سلامة</td><td>أفراد المجتمع</td></tr>
+  <tr><td>الاثنين</td><td>خدمات القطاع</td><td>شرح خدمة واحدة خطوة بخطوة مع رابطها</td><td>أصحاب المحلات والمراجعون</td></tr>
+  <tr><td>الثلاثاء</td><td>نشاطات القطاع</td><td>جولات تفتيشية وحملات (ريلز)</td><td>أفراد المجتمع</td></tr>
+  <tr><td>الأربعاء</td><td>اشتراطات السلامة</td><td>تبسيط اشتراط من الكود بأمثلة من الواقع</td><td>المكاتب الهندسية والملاك</td></tr>
+  <tr><td>الخميس</td><td>معلومة وقائية</td><td>معلومة من الكود: الإنذار، المخارج، الطفايات</td><td>الأسر وأصحاب المنازل</td></tr>
+  <tr><td>الجمعة</td><td>تفاعل وشخصية تاريخية</td><td>سؤال صح أو خطأ، واستذكار رائد من رواد الإطفاء</td><td>الجميع</td></tr>
+  <tr><td>السبت</td><td>فيديو قصير</td><td>ريلز من الميدان في أقل من دقيقة</td><td>الجميع</td></tr></table></div>
+ <h3>خطة الأشهر الستة</h3>
+ <ul><li><b>الشهر 1 (التأسيس):</b> الهوية البصرية، و12 منشوراً جاهزاً يوم الإطلاق.</li><li><b>الشهران 2 و3 (بناء الحضور):</b> انتظام النشر اليومي، وريلز ميدانية من جولات التفتيش، وتعريف بأقسام القطاع.</li><li><b>الأشهر 4 إلى 6 (التفاعل والقياس):</b> أسئلة وأجوبة مع الجمهور، وحملات موسمية، وإعادة الاستبيان نفسه لقياس التغيير.</li></ul>
+ <h3>المستهدفات المقترحة بعد 6 أشهر</h3>
+ <div class="kpis"><div><b>9% ← 40%</b><span>نسبة من يعرفون القطاع (بإعادة الاستبيان)</span></div><div><b>25 ألف</b><span>متابع للحساب</span></div><div><b>350 ألف</b><span>وصول شهري (نحو 10% من المستخدمين)</span></div></div>
+ <p class="src">الأرقام مستهدفات مقترحة، وتُراجع بعد أول 3 أشهر حسب إحصائيات الحساب.</p>
+
+ <h2 id="r7"><span>7</span>المرحلة الثانية: تطبيق «قطاع الوقاية»</h2>
+ <p>تطبيق واحد يجعل المجتمع شريكاً في السلامة، ويجمع خدمات القطاع للجمهور. أعدّ الفريق نموذجاً عاملاً منه يمكن تجربته من صفحة المشروع. أبرز خدماته:</p>
+ <ul>
+  <li><b>البلاغات:</b> بلاغ عن مخالفة وقائية (مثل مخرج طوارئ مغلق أو طفاية مفقودة) في أقل من دقيقة: نوع المخالفة، والموقع والرقم الآلي للعنوان، وحتى 3 صور، مع إخفاء هوية المبلّغ عن صاحب المنشأة.</li>
+  <li><b>تتبع البلاغ:</b> 4 مراحل (الاستلام، التحقق، التفتيش الميداني، الإجراء) وإشعار مع كل تحديث.</li>
+  <li><b>كودات 2020:</b> الكتب الستة في مكان واحد مع البحث، إضافة إلى التعاميم والنماذج.</li>
+  <li><b>النقيب راشد:</b> مساعد ذكي يجيب من كودات 2020 واللائحة التنفيذية ودليل الخدمات، ويذكر الكتاب والصفحة أو رقم المادة.</li>
+  <li><b>المكاتب الهندسية:</b> قائمة المكاتب المعتمدة ونصائح الاعتماد، توعيةً قبل البناء أو الترميم.</li>
+  <li><b>سلامة منزلك:</b> تقييم تفاعلي من 8 بنود بنسبة فورية ونصيحة مباشرة، استجابةً لأعلى اهتمام في الاستبيان (32%).</li>
+  <li><b>فيديوهات توعوية للجميع:</b> مكتبة فيديوهات مسجّلة لكل موضوع، تعرضها المدارس والجهات على جمهورها دون الحاجة إلى محاضر في كل جهة.</li>
+  <li><b>محتوى انستقرام داخل التطبيق:</b> منشور اليوم وجدول الأسبوع كاملاً.</li>
+ </ul>
+
+ <h2 id="r8"><span>8</span>الموقع الإلكتروني (إضافة اختيارية)</h2>
+ <p>فحص الفريق موقع قوة الإطفاء العام وبوابة الخدمات العامة في أكتوبر 2026، ورصد ما يلي:</p>
+ <ul><li>لا يعمل بشكل مناسب على الهاتف الذكي، فيظهر بحجم الكمبيوتر مصغّراً.</li><li>صفحة القطاع بلا رابط خاص، فلا تُشارك ولا تظهر في محركات البحث.</li><li>كل الخدمات في قائمة واحدة من ثلاثة عشر رابطاً للأفراد والمكاتب والمقاولين معاً، دون تصنيف أو بحث.</li><li>تقنية قديمة (مكتبات من سنة 2011)، وأغلب الصور (38 من 57) بلا وصف لقارئات الشاشة.</li></ul>
+ <p>ويقترح الفريق صفحة للقطاع تتكيّف مع الهاتف، وتصنّف الخدمات حسب المستفيد (الأفراد وأصحاب المنشآت، المكاتب الهندسية، المقاولون والوكلاء) مع البحث، ولكل خدمة رابط خاص يعرض مستنداتها وخطواتها ومدتها ورسومها، إضافة إلى التعريف بالقطاع والأسئلة الشائعة ومراكز الوقاية في المحافظات. والنموذج متاح للتجربة من صفحة المشروع.</p>
+
+ <h2 id="r9"><span>9</span>الإدارة والتشغيل</h2>
+ <p>يتولى المشروع <b>قسم الإعلام والتوعية والإنتاج الوقائي</b>، تحت الإشراف والأمر المباشر من <b>آمر قطاع الوقاية</b>، ويدير القسم حساب انستقرام ثم التطبيق، بالتنسيق مع إدارة العلاقات العامة والإعلام المركزي بقوة الإطفاء العام.</p>
+ <div class="tw"><table><tr><th>الوظيفة</th><th>المهام</th></tr>
+  <tr><td>رئيس القسم</td><td>الإشراف واعتماد المحتوى قبل النشر</td></tr>
+  <tr><td>مسؤول المحتوى والنشر</td><td>خطة المحتوى الأسبوعية والنشر اليومي</td></tr>
+  <tr><td>مصوّر ومونتير</td><td>تصوير الجولات وإنتاج الريلز</td></tr>
+  <tr><td>منسق ميداني</td><td>التنسيق مع فرق التفتيش والإدارات الفنية</td></tr>
+  <tr><td>مسؤول البلاغات والتطبيق</td><td>متابعة البلاغات وتحويلها للتفتيش، وتحديث محتوى التطبيق</td></tr>
+  <tr><td>مسؤول التواصل</td><td>الرد على الجمهور والتقرير الشهري بالأرقام</td></tr></table></div>
+
+ <h2 id="r10"><span>10</span>التكلفة</h2>
+ <div class="tw"><table><tr><th>البند</th><th>المبلغ</th></tr>
+  <tr><td>المرحلة الأولى: حساب انستقرام</td><td class="n">إدارة داخلية</td></tr>
+  <tr><td>المرحلة الثانية: التطبيق</td><td class="n">10,361 د.ك</td></tr>
+  <tr><td>إضافة اختيارية: الموقع الإلكتروني</td><td class="n">10,499 د.ك</td></tr>
+  <tr class="tot"><td>التطبيق والموقع معاً</td><td class="n">15,777 د.ك</td></tr></table></div>
+ <p>التعاقد على التطبيق والموقع معاً يوفر <b>5,083 د.ك</b> (15,777 د.ك بدلاً من 20,860 د.ك منفصلين).</p>
+ <p class="src">العروض مقدمة من شركة Centrix Plus. وحسب عرض السعر، لا تشمل المبالغ تكاليف التشغيل: اشتراك الذكاء الاصطناعي، والاستضافة، وبوابات الرسائل والإشعارات.</p>
+
+ <h2 id="r11"><span>11</span>التوصيات</h2>
+ <ol class="rec">
+  <li>اعتماد إنشاء حساب انستقرام رسمي لقطاع الوقاية، وإسناد إدارته إلى قسم الإعلام والتوعية والإنتاج الوقائي تحت أمر آمر القطاع.</li>
+  <li>اعتماد جدول المحتوى الأسبوعي، والتنسيق مع فرق التفتيش لتصوير الجولات الميدانية.</li>
+  <li>إعادة استبيان قياس الوعي في نهاية الشهر السادس، وربط قرار المرحلة الثانية بنتائجه.</li>
+  <li>اعتماد تطوير تطبيق «قطاع الوقاية» في المرحلة الثانية، والنظر في التعاقد على التطبيق والموقع معاً لتحقيق التوفير.</li>
+  <li>تقديم تقرير شهري بالأرقام والمستهدفات إلى آمر قطاع الوقاية.</li>
+ </ol>
+
+ <h2 id="r12"><span>12</span>الخاتمة</h2>
+ <p>قطاع الوقاية من أهم قطاعات قوة الإطفاء العام، وأغلب خدمات القوة تمر من خلاله، لكن تسعة من كل عشرة أشخاص لا يعرفون دوره. ويقدّم هذا المشروع طريقاً عملياً منخفض التكلفة في بدايته: حساب يديره القطاع بنفسه يصل إلى الناس حيث هم، ثم تطبيق يجعلهم شركاء في السلامة. والنتيجة المرجوّة صورة مؤسسية أوضح، وتواصل مباشر مع المستفيدين، ووعي وقائي يحدّ من الحوادث.</p>
+
+ <h3>فريق العمل (فريق رقم 1)</h3>
+ <div class="team"><span>ملازم/ عمر الوهيب</span><span>ملازم/ عبدالرحمن الخليفي</span><span>ملازم/ عبدالرحمن العيدان</span><span>ملازم/ عبدالرزاق العبدالرزاق</span><span>ملازم/ حمد الملا</span><span>ملازم/ فواز البصيري</span></div>
+
+ <h3>المصادر</h3>
+ <ul class="src">
+  <li>استبيان قياس الوعي بقطاع الوقاية، فريق المشروع، 97 مشاركاً.</li>
+  <li>دليل خدمات قوة الإطفاء العام، قطاع تنمية الموارد البشرية، يناير 2023 (تصنيف الأبواب من فريق المشروع).</li>
+  <li>NapoleonCat، إحصائيات مستخدمي انستقرام في الكويت، سبتمبر 2026.</li>
+  <li>تحليل فريق المشروع لمنشورات حساب قوة الإطفاء العام على انستقرام (@kff_kw)، نوفمبر 2026.</li>
+  <li>فحص فريق المشروع لموقع قوة الإطفاء العام وبوابة الخدمات العامة، أكتوبر 2026.</li>
+  <li>اللائحة التنفيذية لقانون قوة الإطفاء العام (2020)، وكودات اشتراطات السلامة والوقاية من الحريق 2020.</li>
+  <li>عرض سعر شركة Centrix Plus للتطبيق والموقع الإلكتروني.</li>
+ </ul>
+ <div class="foot"><span>قطاع الوقاية · قوة الإطفاء العام</span><span>كل روابط المشروع: razoogkuw.github.io/kff-prevention-app/links</span></div>
+</article>
+<div id="toc"><nav aria-label="المحتويات"></nav></div>
+<script>
+const toc=document.getElementById('toc'), nav=toc.querySelector('nav');
+nav.innerHTML='<b style="display:block;font:700 16px var(--fd);margin:0 10px 10px">المحتويات</b>'+[...document.querySelectorAll('h2[id]')].map(h=>`<a href="#${h.id}">${h.textContent.replace(/^\d+/,m=>m+'. ')}</a>`).join('');
+document.getElementById('tocB').onclick=()=>toc.classList.add('show');
+toc.addEventListener('click',e=>{ if(e.target===toc||e.target.tagName==='A') toc.classList.remove('show'); });
+addEventListener('keydown',e=>{ if(e.key==='Escape') toc.classList.remove('show'); });
+</script>
+</body>
+</html>
