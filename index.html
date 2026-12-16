@@ -1384,6 +1384,7 @@ showStep(1); renderDocs(); renderOffices(); updateBadges(); renderDay(today);
   const send=()=>{ $('#wzNext').click(); $('#vDesc').value='باب مخرج الطوارئ مقفول بسلسلة'; validate(); $('#wzNext').click(); $('#wzNext').click(); };
   const go={
     home:()=>{},
+    viol:()=>openViol(),
     report1:pick,
     report2:()=>{ pick(); loc(); },
     report3:()=>{ pick(); loc(); send(); },
