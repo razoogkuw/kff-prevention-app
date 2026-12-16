@@ -59,6 +59,17 @@ const CONCEPTS=[
  C('generator','مصدر الطاقة الاحتياطي',/مولد|جنريتر|جنيريتر|كهربا[ء]? (ال)?طواري|ups|بطاري/,'المولد مصدر الطاقة الاحتياطي',/مولد|مصدر (ال)?(طاقه|تيار)[^ ]* ?(ال)?احتياطي/,[2,4]),
  C('occload','عدد الأشخاص (الحمل الإشغالي)',/عدد (ال)?اشخاص|كم شخص|طاق[هه] (ال)?استيعاب|حمل اشغالي|الحمل الاشغالي/,'عدد الأشخاص الحمل الإشغالي',/اشخاص|اشغال/,[0]),
  C('compart','قطاعات الحريق والفصل',/قطاع (ال)?حريق|قطاعات|فصل|جدار (ال)?حريق|جدران (ال)?حريق/,'قطاعات الحريق الفصل الجدران',/قطاع|فصل|جدار|جدران/,[0]),
+ C('r_staff','شؤون أعضاء قوة الإطفاء (اللائحة)',/(^| )(ال)?(رتب[هه]?|رتب|ترقي[هه]?|ترقيات|تظلم|جزاء|جزاءات|تاديب|تحقيق|راتب|رواتب|علاو[هه]|اقدمي[هه]|استقال[هه]|مستقيل|موقوف)( |$)|ضباط (ال)?صف|محظورات|واجبات (ال)?عضو|ايقاف عن العمل|مكافا/,'أعضاء قوة الإطفاء الترقية التظلم الجزاءات التأديبية',/./,[8]),
+ C('r_officer','مسؤول السلامة في المبنى (اللائحة)',/مسوول (ال)?سلام[هه]|ضابط (ال)?سلام[هه]|موظف (مختص|سلام[هه])|خمسمي[هه] شخص|500 شخص/,'تعيين موظفا متخصصا السلامة جمهورا خمسمائة شخص',/./,[8]),
+ C('r_smoking','التدخين (اللائحة)',/تدخين|يدخن|سجاير|شيش[هه]/,'التدخين أماكن خاصة للتدخين',/تدخين/,[8,3]),
+ C('r_licdisplay','الاحتفاظ برخصة الإطفاء (اللائحة)',/(احط|اعلق|اعرض|احفظ|مكان) (ال)?(رخص|ترخيص)|(الرخص[هه]|الترخيص) وين/,'الاحتفاظ بترخيص قوة الإطفاء في مكان بارز',/ترخيص/,[8]),
+ C('r_maint','عقد صيانة معدات الإطفاء (اللائحة)',/عقد (ال)?صيان|شرك[هه] صيان|صيان[هه] (ل)?(ال)?معدات|فحص دوري/,'يتعاقد مع جهة مرخصة لصيانة معدات الإطفاء الفحص الدوري',/صيان|فحص/,[8]),
+ C('r_ads','الإعلانات المضاءة (اللائحة)',/اعلان|اعلانات|لافت[هه]|نيون/,'الإعلانات المضاءة مفتاح قاطع للتيار',/اعلان/,[8]),
+ C('r_inspect','التفتيش والكشف (اللائحة)',/تفتيش|مفتش|يفتشون|يكشف|كشف (ال)?اطفاء|يدخلون|الضبطي[هه]|ضبط قضايي|محضر/,'الكشف التفتيش مفتش الضبط القضائي',/كشف|تفتيش|مفتش|ضبط/,[8]),
+ C('r_workers','إسكان العمال والطاقة الاستيعابية (اللائحة)',/(اسكن|اسكان|سكن|تسكين) (ال)?عمال|طاق[هه] (ال)?استيعابي/,'إسكان العمال أماكن غير مرخصة للسكن الطاقة الاستيعابية',/./,[8]),
+ C('r_contractor','اعتماد وترخيص الوكلاء والمقاولين (اللائحة)',/مقاول|وكيل|وكاله|وكالات|اعتماد (ال)?(معدات|مقاول|منتج|شرك)|تصنيف|استيراد|استورد|مختبر|جه[هه] (ال)?فحص|مصنع وطني|غير معتمد/,'مقاولي الإطفاء الوكيل اعتماد معدات الإطفاء ترخيص تصنيف',/./,[8]),
+ C('r_scope','نطاق تطبيق اشتراطات السلامة (اللائحة)',/تنطبق|ينطبق|تشمل|يشمل|مستثن|معفي|اللايح[هه]|القانون/,'اشتراطات السلامة والوقاية من الحريق ويستثنى',/./,[8]),
+ C('r_storage','التخزين والعوائق والنفايات (اللائحة)',/عوايق|يعيق|اعاق[هه]|نفايات|مخلفات|تعطيل (ال)?معدات|اتلاف/,'يحظر التخزين العوائق النفايات تعطيل معدات الإطفاء',/./,[8]),
  C('parking','مواقف السيارات',/موقف سيارات تحت|^$/,'مواقف السيارات',/مواقف/,[0,1])
 ];
 const OCC=[
@@ -90,7 +101,7 @@ const ATTR=[
  {id:'count',lab:'عدد',q:/عدد|كم (واحد|حبه|طفاي|مخرج|مضخ|كاشف|درج)|كم مخرج|مخرجين/,cue:/عدد|مخرجين|اثنين|واحد|لكل/,num:1},
  {id:'area',lab:'المساحة في',q:/مساح[هه]|متر مربع|م2/,cue:/مساح|م2|مربع/,num:1},
  {id:'period',lab:'كل كم يكون فحص',q:/كل كم|دوري|فحص|تنفحص|ينفحص|صيان[هه]/,cue:/دوري|سنوي|شهري|كل (سنه|شهر|سته|ثلاث)|فحص|صيان/},
- {id:'duration',lab:'مدة',q:/مد[هه]|كم ساع[هه]|كم دقيق[هه]|وقت|كل كم|فتر[هه]|يشتغل كم|تشغيل/,cue:/دقيق|ساع|مد[هه]|فتر/,num:1},
+ {id:'duration',lab:'مدة',q:/مد[هه]|كم ساع[هه]|كم دقيق[هه]|وقت|كل كم|فتر[هه]|يشتغل كم|تشغيل/,cue:/دقيق|ساع|مد[هه]|فتر|يوم|ايام|خلال|شهر|سنه|سنوات/,num:1},
  {id:'capacity',lab:'سعة',q:/سع[هه]|حجم|لتر|كمي[هه]|جالون|كم ماي/,cue:/سع[هه]|لتر|حجم|كمي/,num:1},
  {id:'pressure',lab:'ضغط',q:/ضغط|بار/,cue:/ضغط|بار/,num:1},
  {id:'location',lab:'مكان',q:/وين|مكان|موقع|اركب|احط|اثبت|تركيب|يتركب|يركب/,cue:/مكان|موقع|تركيب|يركب|تثبيت|يوضع|توضع|تركب/},
@@ -127,14 +138,17 @@ function understand(q,prev){ const n=' '+norm(q)+' ';
   const drop=new Set(); const pairs=[['fflift','elevator'],['firedoor','exitdoor'],['gastank','lpg'],['heatdet','smokedet'],['travel','exits'],['exitdoor','exits'],['exitsign','exits'],['spiral','stairs'],['handrail','stairs'],['callpoint','alarm'],['sound','alarm'],['panel','alarm'],['press','smoke'],['emlight','exits'],['kitchen','lpg'],['fflift','access'],['firedoor','rating'],['exitsign','emlight'],['tank','gastank']];
   const ids=new Set(concepts.map(c=>c.id)); for(const [a,b] of pairs) if(ids.has(a)&&ids.has(b)) drop.add(b);
   let cs=concepts.filter(c=>!drop.has(c.id)).slice(0,2);
-  const occ=OCC.find(o=>o.q.test(n))||null;
+  const regOnly=cs.length&&cs.every(c=>c.id.startsWith('r_'));
+  let occ=OCC.find(o=>o.q.test(n))||null;
+  if(regOnly&&occ&&occ.id!=='house') occ=null;
   const attrs=ATTR.filter(a=>a.q.test(n)); let attr=attrs[0]||null;
   if(attr&&attr.id==='how'&&attrs[1]) attr=attrs[1];
   const dir=MIN.test(n)?'min':MAX.test(n)?'max':null;
   let inherited=false;
   const wc=n.trim().split(' ').length;
   if(!cs.length&&prev&&prev.cs.length&&(occ||attr)&&(wc<=2||(/^ ?(و|طيب|زين|اوكي|بعد|ونفس)/.test(n)&&wc<=6))){ cs=prev.cs; inherited=true; }
-  return {q,n,cs,occ,attr,dir,inherited}; }
+  const words={}; for(const c of cs){ const m=n.match(c.q); if(m) words[c.id]=m[0].trim(); }
+  return {q,n,cs,occ,attr,dir,inherited,words}; }
 
 function bm(s,qt){ let sc=0; for(const [w,wt] of qt){ const f=s.tf.get(w); if(!f) continue; const d=R.df.get(w)||1; sc+=wt*Math.log(1+(R.N-d+.5)/(d+.5))*(f*2.2)/(f+1.2*(.25+.75*s.len/R.avg)); } return sc; }
 function rank(u){
@@ -144,7 +158,7 @@ function rank(u){
   const qt=new Map(); for(const w of [...u.cs.flatMap(c=>toks(c.terms)),...(u.occ?toks(u.occ.label):[])]) qt.set(w,0.5); for(const w of toks(u.q)) qt.set(w,1); for(const [re,add] of EXPAND) if(re.test(u.n)) for(const w of toks(add)) qt.set(w,1);
   const out=[];
   for(const s of R.S){
-    let cm=0,hm=0; for(const c of u.cs){ if(c.core.test(s.n)) cm++; else if(c.core.test(s.hn)) hm++; }
+    let cm=0,hm=0; for(const c of u.cs){ if(c.core.source==='.'&&!c.books.includes(s.b)) continue; if(c.core.test(s.n)) cm++; else if(c.core.test(s.hn)) hm++; }
     if(u.cs.length&&!cm&&!hm) continue;
     if(FORM.test(s.t)) continue;
     let sc=bm(s,qt); if(sc<=0&&!cm) continue;
@@ -162,6 +176,7 @@ function rank(u){
     if(RULE.test(s.n)) sc+=1; else sc-=2;
     if(s.len<5) sc-=1.5;
     if(s.b===7) sc-=3; // دليل الخدمات له مسار ثاني
+    if(s.b===8&&!u.cs.some(c=>c.books.includes(8))) sc-=2;
     out.push({s,sc});
   }
   out.sort((a,b)=>b.sc-a.sc);
@@ -173,8 +188,8 @@ function rank(u){
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 function mark(t,u){ const keys=new Set([...u.cs.flatMap(c=>toks(c.terms)),...(u.attr?toks(u.attr.lab):[])].filter(w=>w.length>2));
   return esc(t).split(/(\s+)/).map(w=>{const k=toks(w)[0]; return k&&keys.has(k)?'<mark>'+w+'</mark>':w;}).join('').replace(/\(رقم غير واضح( [^)]*)?\)/g,'<span class="ra-unclear">(رقم غير واضح$1)</span>'); }
-function label(c){ const d=R.data; return c.b===6?'مرجع التكسيات الخارجية':d.books[c.b]+'، صفحة '+c.p; }
-function phrase(u){ const c=u.cs.map(c=>c.label).join(' و'); let a='';
+function label(c){ const d=R.data; return c.b===6?'مرجع التكسيات الخارجية':c.b===8?'اللائحة التنفيذية لقانون قوة الإطفاء (2020)، '+c.s:d.books[c.b]+'، صفحة '+c.p; }
+function phrase(u){ const c=u.cs.map(c=>c.id==='r_staff'&&u.words&&u.words[c.id]?u.words[c.id].replace(/ه$/,'ة'):c.label.replace(' (اللائحة)','')).join(' و'); let a='';
   if(u.attr){ a=u.attr.lab; if(u.attr.num&&u.dir) a=(u.dir==='min'?'أقل ':'أقصى ')+a; }
   const what=u.attr?(u.attr.id==='allowed'?'هل «'+c+'» مسموح':u.attr.id==='when'?'متى يلزم «'+c+'»':a+' '+c):'اشتراطات '+c;
   return what+(u.occ?' في '+u.occ.label:''); }
@@ -211,17 +226,18 @@ function answer(q){
   R.last=u;
   if(!pick.length&&!pre) return {ok:false,u,none:true};
   let h=pre||'<div class="ra-understood">🧭 فهمت سؤالك: تبي تعرف <b>'+esc(phrase(u))+'</b>'+(u.inherited?' (كمّلت على سؤالك اللي قبل)':'')+'.</div>';
-  if(pick.length) h+='<p class="ra-lead">'+(pre?'وبشكل عام، هذا اللي يقوله الكود:':'هذا اللي يقوله الكود:')+'</p>'+cards(pick,u);
+  const src=pick.length&&pick[0].s.b===8?'اللي تقوله اللائحة التنفيذية':'اللي يقوله الكود';
+  if(pick.length) h+='<p class="ra-lead">'+(pre?'وبشكل عام، هذا '+src+':':'هذا '+src+':')+'</p>'+cards(pick,u);
   if(pick.some(x=>/رقم غير واضح/.test(x.s.t))) h+='<p class="ra-tip">💡 بعض الأرقام ما انقرت من المسح الضوئي. افتح «اقرأ الصفحة كاملة» وشوف أرقام الرسم، أو ارجع للكتاب الأصلي.</p>';
-  h+='<p class="ra-note">النص من المسح الضوئي لكتب الكود 2020. راجع الكتاب الأصلي قبل الاعتماد.</p>';
+  h+='<p class="ra-note">النص من المسح الضوئي '+(pick.length&&pick.every(x=>x.s.b===8)?'للائحة التنفيذية':'لكتب الكود 2020')+'. راجع الأصل قبل الاعتماد.</p>';
   const sig=x=>{const v=understand(x,null); return v.cs.map(c=>c.id).join()+'|'+(v.attr?v.attr.id:'')+'|'+(v.occ?v.occ.id:'');}, me=sig(q);
   const ask=[...new Set(u.cs.flatMap(c=>c.ask))].filter(x=>sig(x)!==me).slice(0,3);
   return {ok:true,u,pick,html:h,ask}; }
-function houseHtml(what){ return '<div class="ra-understood">🧭 فهمت سؤالك عن <b>'+(what?esc(what)+' في ':'')+'السكن الخاص (البيوت)</b>.</div><p>الدليل الموحد للكودات ما فيه جدول اشتراطات للسكن الخاص؛ جداوله للمباني الاستثمارية والتجارية والتعليمية والصحية وغيرها. للبيت ننصح بـ:</p><ul><li>كاشف دخان في الممر وقرب غرف النوم.</li><li>طفاية حريق صالحة قرب المطبخ.</li><li>خطة خروج يعرفها كل أهل البيت.</li></ul><p class="ra-note">إذا البيت فيه نشاط ثاني (حضانة مثلاً) تنطبق اشتراطات هالنشاط.</p>'; }
+function houseHtml(what){ return '<div class="ra-understood">🧭 فهمت سؤالك عن <b>'+(what?esc(what)+' في ':'')+'السكن الخاص (البيوت)</b>.</div><p>اللائحة التنفيذية تستثني مباني السكن الخاص من اشتراطات التصميم والإنشاء، والدليل الموحد ما فيه جدول لها؛ جداوله للمباني الاستثمارية والتجارية والتعليمية والصحية وغيرها. للبيت ننصح بـ:</p><ul><li>كاشف دخان في الممر وقرب غرف النوم.</li><li>طفاية حريق صالحة قرب المطبخ.</li><li>خطة خروج يعرفها كل أهل البيت.</li></ul><p class="ra-note">📜 اللائحة التنفيذية، مادة 57: اشتراطات السلامة تنطبق على تصميم وإنشاء المباني «ويستثنى من ذلك مباني السكن الخاص». وإذا البيت فيه نشاط ثاني (حضانة مثلاً) تنطبق اشتراطات هالنشاط.</p>'; }
 function cards(pick,u){ let h=''; const pages=new Set();
   for(const x of pick){ const s=x.s, c=R.data.chunks[s.ci];
     const first=!pages.has(s.ci); pages.add(s.ci);
-    h+='<div class="ra-hit"><div class="ra-book">📘 '+esc(label(c))+'</div>'+(s.h?'<div class="ra-head">'+esc(s.h)+'</div>':'')+'<p>'+mark(s.t,u)+'</p>'
+    h+='<div class="ra-hit"><div class="ra-book">'+(c.b===8?'📜 ':'📘 ')+esc(label(c))+'</div>'+(s.h&&!(s.b===8&&!s.h.includes('—'))?'<div class="ra-head">'+esc(s.b===8?s.h.split('— ')[1]:s.h)+'</div>':'')+'<p>'+mark(s.t,u)+'</p>'
       +(first&&u.attr&&u.attr.num&&c.m&&c.m.length?'<div class="ra-ms">أرقام من الرسم بنفس الصفحة: '+c.m.map(esc).join('، ')+'</div>':'')
       +(first?'<button class="cite ra-more" type="button" data-c="'+s.ci+'">اقرأ الصفحة كاملة</button>':'')+'</div>'; }
   return h; }

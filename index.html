@@ -718,7 +718,7 @@ textarea.form-control{min-height:90px;resize:vertical}
       <button type="button" class="chat-attach" id="chatAttach" aria-label="إرفاق">📎</button>
       <input type="file" id="chatFile" hidden accept="image/*,.pdf">
     </form>
-    <p class="chat-demo"><span id="aiNote">يجاوب من كودات 2020 الستة كاملة ودليل خدمات قطاع الوقاية، ويذكر المصدر والصفحة. راجع الكتاب الأصلي قبل الاعتماد الرسمي.</span></p>
+    <p class="chat-demo"><span id="aiNote">يجاوب من كودات 2020 الستة كاملة واللائحة التنفيذية ودليل خدمات قطاع الوقاية، ويذكر المصدر والصفحة. راجع الكتاب الأصلي قبل الاعتماد الرسمي.</span></p>
   </section>
 
   <!-- ============ ENGINEERING OFFICES (original) ============ -->
@@ -1155,8 +1155,8 @@ function search(ix,query,k=10,extra=[]){const qs=[...new Set([...toks(query),...
 const RA={data:null,ix:null,loading:null,sample:undefined,off:false,busy:false,turns:[]};
 const RA_SHORT=['ك01','ك02','ك03','ك04','ك05','ك06','','دليل الخدمات'];
 const raEsc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-const raLabel=c=>c.b===6?'مرجع التكسيات الخارجية'+(c.s?' — '+c.s:''):RA.data.books[c.b]+'، صفحة '+c.p;
-const raShort=c=>c.b===6?'مرجع التكسيات':RA_SHORT[c.b]+' ص'+c.p;
+const raLabel=c=>c.b===8?'اللائحة التنفيذية لقانون قوة الإطفاء (2020)، '+c.s:c.b===6?'مرجع التكسيات الخارجية'+(c.s?' — '+c.s:''):RA.data.books[c.b]+'، صفحة '+c.p;
+const raShort=c=>c.b===8?'اللائحة '+c.s:c.b===6?'مرجع التكسيات':RA_SHORT[c.b]+' ص'+c.p;
 function raHost(){ if(window.claude) return window.claude; try{ if(window.parent!==window&&window.parent.claude) return window.parent.claude; }catch(e){} return null; }
 async function raGetSample(){ if(RA.sample!==undefined) return RA.sample; const c=raHost(); if(!c){RA.sample=null;return null;}
   try{ RA.sample=await Promise.race([c.use('sample'),new Promise(r=>setTimeout(()=>r(null),12000))]); }catch(e){ RA.sample=null; } return RA.sample; }
@@ -1245,8 +1245,9 @@ function raUnderstand(q){ const t=q.replace(/[إأآ]/g,'ا');
   let act=null,word='';
   for(const a of RA_ACT){ const ws=[...t.matchAll(new RegExp(a.re.source,'g'))].map(m=>m[0].trim()); if(ws.length){act=a; word=ws.find(w=>!a.name.includes(w))||ws[0]; break;} }
   const lic=RA_LIC.test(t), req=RA_REQ.test(t);
-  if(!act) return (lic&&!RA_CODE_TOPIC.test(t))?{ask:true}:null;
+  if(!act){ if(window.Rashid&&Rashid.understand(q,null).cs.length) return null; return (lic&&!RA_CODE_TOPIC.test(t))?{ask:true}:null; }
   if(!lic&&(!req||(window.Rashid&&Rashid.understand(q,null).cs.length))) return null;
+  if(window.Rashid&&Rashid.understand(q,null).cs.length&&!/ارخص|افتح|افتتح|اطلع رخص|استخرج|تجديد|اجدد|ابي رخص|ترخيص (جديد|مطعم|محل)/.test(t)) return null;
   return {act,word,lic,req}; }
 const RA_CODE_TOPIC=/درج|باب|ابواب|مخرج|انذار|مرشات|رشاش|طفاي|مصعد|خزان|مضخ|ممر|سرداب|تكسي|واجه/;
 function raSvc(p){ const cs=RA.data.chunks.filter(c=>c.b===7&&c.p===p); if(!cs.length) return null;
@@ -1304,6 +1305,7 @@ function raIntentAnswer(u,q,box){
   const svcs=(showSvc?a.svc:[]).map(p=>({p,S:raSvc(p)})).filter(x=>x.S);
   if(svcs.length){ h+='<p class="ra-lead">١. الرخصة من دليل الخدمات:</p>'+raSvcHtml(svcs[0].S,svcs[0].p,a);
     if(svcs[1]) h+=raChips('خدمة ثانية ممكن تناسبك:',['شروط ومستندات «'+svcs[1].S.name+'»']); }
+  if(showSvc){ const a59=RA.data.chunks.findIndex(c=>c.b===8&&c.s==='مادة 59'); if(a59>=0) h+='<div class="ra-hit"><div class="ra-book">📜 اللائحة التنفيذية لقانون قوة الإطفاء (2020)، مادة 59</div><p>يجب الاحتفاظ بترخيص قوة الإطفاء في مكان بارز مع نسخة من المخططات المعتمدة، ليطلع عليه أعضاء قوة الإطفاء عند التفتيش.</p><button class="cite ra-more" type="button" data-c="'+a59+'">اقرأ المادة</button></div>'; }
   const hits=raCodeHits(a.code,q,3);
   if(hits.length){ h+='<p class="ra-lead">'+(svcs.length?'٢. ':'')+'أهم اشتراطات الكود لهالنشاط:</p>'+hits.map(x=>x.html).join('')
     +'<p class="ra-note">نص الكود من المسح الضوئي، وبعض الأرقام فيه ممكن تكون غلط. راجع الكتاب الأصلي قبل الاعتماد.</p>'; }
@@ -1339,7 +1341,7 @@ async function sendSalemQuestion(q){
     const ids=search(RA.ix,clean+' '+prev,12,terms).map(x=>x.i);
     if(!ids.length){ box.textContent='ما لقيت شي في الكودات يطابق سؤالك. جرّب تكتبه بكلمات ثانية.'; return; }
     const ex=ids.map((ci,n)=>'[م'+(n+1)+'] ('+raLabel(RA.data.chunks[ci])+')\n'+RA.data.chunks[ci].t).join('\n\n---\n\n');
-    const prompt='أنت "النقيب راشد AI"، المساعد الذكي لقطاع الوقاية في قوة الإطفاء العام بالكويت. تجاوب فقط من المقتطفات التالية من كتب اشتراطات السلامة والوقاية من الحريق (2020) ومرجع التكسيات ودليل خدمات قوة الإطفاء العام (يناير 2023) لخدمات قطاع الوقاية: المستندات والإجراءات والرسوم والمدة ومكان التقديم. المقتطفات مستخرجة بالتعرف الضوئي وفيها أخطاء إملائية وأرقام قد تكون مقلوبة أو غلط.\n\nالقواعد:\n- جاوب بعربي واضح وبسيط قريب من اللهجة الكويتية المهذبة، مختصر، وابدأ بالجواب مباشرة.\n- كل معلومة تذكرها لازم تكون موجودة في المقتطفات، وحط بعدها رقم المقتطف هكذا [م3]. لا تضيف أي معلومة من معرفتك العامة.\n- إذا الجواب مو موجود في المقتطفات أو ناقص، قل بوضوح: "ما لقيت هذا في الكودات" واذكر أقرب شي لقيته.\n- إذا رقم في المقتطف يبدو مشوه من الـ OCR، اذكره ونبّه إنه يحتاج تأكيد من الكتاب الأصلي.\n- استخدم نقاط قصيرة إذا فيه أكثر من شرط. بدون عناوين. لا تتجاوز 180 كلمة إلا إذا السؤال يحتاج.\n\n'+(hist?'سياق المحادثة السابقة:\n'+hist+'\n\n':'')+'المقتطفات:\n\n'+ex+'\n\nالسؤال: '+clean;
+    const prompt='أنت "النقيب راشد AI"، المساعد الذكي لقطاع الوقاية في قوة الإطفاء العام بالكويت. تجاوب فقط من المقتطفات التالية من كتب اشتراطات السلامة والوقاية من الحريق (2020) ومرجع التكسيات ودليل خدمات قوة الإطفاء العام (يناير 2023) واللائحة التنفيذية لقانون قوة الإطفاء (2020) لخدمات قطاع الوقاية: المستندات والإجراءات والرسوم والمدة ومكان التقديم. المقتطفات مستخرجة بالتعرف الضوئي وفيها أخطاء إملائية وأرقام قد تكون مقلوبة أو غلط.\n\nالقواعد:\n- جاوب بعربي واضح وبسيط قريب من اللهجة الكويتية المهذبة، مختصر، وابدأ بالجواب مباشرة.\n- كل معلومة تذكرها لازم تكون موجودة في المقتطفات، وحط بعدها رقم المقتطف هكذا [م3]. لا تضيف أي معلومة من معرفتك العامة.\n- إذا الجواب مو موجود في المقتطفات أو ناقص، قل بوضوح: "ما لقيت هذا في الكودات" واذكر أقرب شي لقيته.\n- إذا رقم في المقتطف يبدو مشوه من الـ OCR، اذكره ونبّه إنه يحتاج تأكيد من الكتاب الأصلي.\n- استخدم نقاط قصيرة إذا فيه أكثر من شرط. بدون عناوين. لا تتجاوز 180 كلمة إلا إذا السؤال يحتاج.\n\n'+(hist?'سياق المحادثة السابقة:\n'+hist+'\n\n':'')+'المقتطفات:\n\n'+ex+'\n\nالسؤال: '+clean;
     box.innerHTML='<span class="think">أكتب الإجابة...</span>';
     const r=await sample(prompt,{cache:false,onText:({text})=>{ box.innerHTML=raRender(text,ids); sc.scrollTop=1e6; }});
     const used=[...new Set([...r.text.matchAll(/\[م\s*(\d+)\]/g)].map(m=>ids[+m[1]-1]).filter(x=>x!=null))];
