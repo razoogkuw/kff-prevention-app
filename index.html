@@ -439,8 +439,8 @@ textarea.form-control{min-height:90px;resize:vertical}
         <h3>المكاتب الهندسية</h3><p>المكاتب المعتمدة، المستندات، ونصائح الاعتماد</p>
       </div>
       <div class="card green" onclick="openPage('pgLecture')">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-5 9 5-9 5-9-5z"/><path d="M7 11.5V16c0 1.5 2.2 3 5 3s5-1.5 5-3v-4.5"/><path d="M21 9v6"/></svg></div>
-        <h3>توعية المدارس</h3><p>فيديوهات توعوية مسجّلة تعرضها المدرسة لطلابها</p>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg></div>
+        <h3>الفيديوهات التوعوية</h3><p>فيديوهات توعوية للكل: الأسرة والأطفال ومكان العمل والمدارس</p>
       </div>
       <div class="card salem" onclick="openSalem()">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="6" width="16" height="13" rx="4"/><path d="M12 3v3M8 12h.01M16 12h.01M9 16h6M7 20v-1M17 20v-1"/></svg></div>
@@ -593,13 +593,13 @@ textarea.form-control{min-height:90px;resize:vertical}
   <section class="office-page" id="pgLecture">
     <header class="office-head green">
       <div class="office-top"><button class="back" onclick="closePage('pgLecture')" aria-label="رجوع">‹</button><span>قطاع الوقاية</span></div>
-      <h2>توعية المدارس</h2>
-      <p>فيديوهات توعوية مسجّلة مسبقاً، لكل موضوع فيديو خاص. المدرسة تختار الفيديو وتعرضه على طلابها.</p>
+      <h2>الفيديوهات التوعوية</h2>
+      <p>فيديوهات توعوية مسجّلة مسبقاً، لكل موضوع فيديو خاص. أي أحد يقدر يطلبها ويعرضها على أهله أو موظفينه أو طلابه.</p>
     </header>
     <div class="office-body">
-      <div class="chips" id="vidStage" style="flex-wrap:wrap"><button class="chip active" type="button" data-st="all">كل المراحل</button><button class="chip" type="button" data-st="ابتدائي">ابتدائي</button><button class="chip" type="button" data-st="متوسط">متوسط</button><button class="chip" type="button" data-st="ثانوي">ثانوي</button></div>
+      <div class="chips" id="vidStage" style="flex-wrap:wrap"><button class="chip active" type="button" data-st="all">الكل</button><button class="chip" type="button" data-st="الأسرة">الأسرة</button><button class="chip" type="button" data-st="الأطفال">الأطفال</button><button class="chip" type="button" data-st="مكان العمل">مكان العمل</button><button class="chip" type="button" data-st="المدارس">المدارس</button></div>
       <div id="vidList"></div>
-      <div class="office-card"><h3>كيف تشتغل؟</h3><p>١. المدرسة تختار الموضوع والمرحلة.<br>٢. تطلب الفيديو من التطبيق.<br>٣. يوصلها رابط الفيديو وتعرضه في الطابور أو الفصل.<br>بدون حاجة لمحاضر في كل مدرسة، فيخف الضغط على العلاقات العامة.</p></div>
+      <div class="office-card"><h3>كيف تشتغل؟</h3><p>١. اختر الفئة والموضوع.<br>٢. اطلب الفيديو من التطبيق.<br>٣. يوصلك رابط الفيديو وتعرضه في البيت أو الدوام أو المدرسة.<br>بدون حاجة لمحاضر في كل مكان، فيخف الضغط على العلاقات العامة.</p></div>
     </div>
   </section>
 
@@ -654,7 +654,7 @@ textarea.form-control{min-height:90px;resize:vertical}
         <a class="li ig" href="https://kff-prevention-instagram.leafy-coot-6962.chatgpt.site" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"><i>◎</i><span>تابعنا على انستقرام</span></a>
         <div class="li" onclick="openPage('pgAware')"><i>📅</i><span>التوعية وجدول المحتوى</span></div>
         <div class="li" onclick="openPage('pgSafety')"><i>🏠</i><span>سلامة منزلك</span></div>
-        <div class="li" onclick="openPage('pgLecture')"><i>🎓</i><span>توعية المدارس</span></div>
+        <div class="li" onclick="openPage('pgLecture')"><i>🎬</i><span>الفيديوهات التوعوية</span></div>
         <div class="li" onclick="openPage('pgDocs')"><i>📄</i><span>المستندات والاشتراطات</span></div>
         <div class="li" onclick="openPage('pgContact')"><i>❓</i><span>الأسئلة الشائعة والتواصل</span></div>
       </div>
@@ -1048,22 +1048,24 @@ function shareScore(){ const p=Math.round(state.safety.size/CK.length*100); toas
 
 /* ---------- school awareness videos ---------- */
 const VIDS=[
-  {t:'الإخلاء وخطة الطوارئ',st:['ابتدائي','متوسط','ثانوي'],d:'كيف نطلع من الفصل بهدوء، ووين نقطة التجمع.',c:'#c62f43'},
-  {t:'رقم الطوارئ 112',st:['ابتدائي'],d:'متى نتصل، وش نقول، وليش ما نلعب بالرقم.',c:'#d58a0c'},
-  {t:'السلامة في المنزل',st:['ابتدائي','متوسط'],d:'المطبخ، الشواحن، وكاشف الدخان في البيت.',c:'#23946a'},
-  {t:'استخدام طفاية الحريق',st:['متوسط','ثانوي'],d:'أنواع الطفايات وطريقة الاستخدام الصحيحة.',c:'#0b3c78'},
-  {t:'مخاطر الكهرباء',st:['متوسط','ثانوي'],d:'التحميل الزائد، التوصيلات، والأجهزة التالفة.',c:'#6a45c2'},
-  {t:'السلامة في المختبر المدرسي',st:['ثانوي'],d:'المواد الكيميائية، وأدوات الوقاية الشخصية.',c:'#8a5304'}
+  {t:'الإخلاء وخطة الطوارئ',st:['الأسرة','مكان العمل','المدارس'],d:'كيف نطلع بهدوء من البيت أو الدوام أو المدرسة، ووين نقطة التجمع.',c:'#c62f43'},
+  {t:'رقم الطوارئ 112',st:['الأطفال','الأسرة'],d:'متى نتصل، وش نقول، وليش ما نلعب بالرقم.',c:'#d58a0c'},
+  {t:'السلامة في المنزل',st:['الأسرة','الأطفال'],d:'المطبخ، الشواحن، وكاشف الدخان في البيت.',c:'#23946a'},
+  {t:'استخدام طفاية الحريق',st:['الأسرة','مكان العمل','المدارس'],d:'أنواع الطفايات وطريقة الاستخدام الصحيحة.',c:'#0b3c78'},
+  {t:'مخاطر الكهرباء',st:['الأسرة','مكان العمل'],d:'التحميل الزائد، التوصيلات، والأجهزة التالفة.',c:'#6a45c2'},
+  {t:'السلامة في المخيمات والشاليهات',st:['الأسرة'],d:'الدفايات والشوي والغاز داخل الخيمة.',c:'#a5521c'},
+  {t:'السلامة في مكان العمل',st:['مكان العمل'],d:'المخارج والتخزين ولوحات الكهرباء في المحل والمكتب.',c:'#1c6fa9'},
+  {t:'السلامة في المختبر المدرسي',st:['المدارس'],d:'المواد الكيميائية، وأدوات الوقاية الشخصية.',c:'#8a5304'}
 ];
 let vidSt='all';
 function renderVids(){ $('#vidList').innerHTML=VIDS.map((v,i)=>({v,i})).filter(x=>vidSt==='all'||x.v.st.includes(vidSt)).map(({v,i})=>`<div class="office-card" style="display:flex;gap:13px;align-items:center;padding:13px"><div style="flex:none;width:86px;height:64px;border-radius:12px;background:linear-gradient(140deg,${v.c},#05265b);display:grid;place-items:center;color:#fff;font-size:22px">▶</div><div style="flex:1;min-width:0"><b style="display:block;font-size:14.5px">${esc(v.t)}</b><small style="color:var(--muted);font-size:12px;line-height:1.5;display:block">${esc(v.d)}</small><span class="code-tag">${v.st.join(' · ')}</span></div><button class="chip" style="flex:none" onclick="reqVid(${i})">اطلب</button></div>`).join(''); }
 $$('#vidStage .chip').forEach(c=>c.addEventListener('click',()=>{ $$('#vidStage .chip').forEach(x=>x.classList.remove('active')); c.classList.add('active'); vidSt=c.dataset.st; renderVids(); }));
 renderVids();
-function reqVid(i){ const v=VIDS[i]; openSheet(`<h2>${esc(v.t)}</h2><p>فيديو توعوي مسجّل · ${v.st.join(' · ')}</p><div class="form-grid"><div class="form-label">اسم المدرسة</div><input class="form-control" id="vSchool" placeholder="مثال: مدرسة الشويخ المتوسطة بنين"><div class="form-label">المحافظة</div><select class="form-control" id="vSGov"><option value="">اختر المحافظة</option><option>العاصمة</option><option>حولي</option><option>الفروانية</option><option>الأحمدي</option><option>الجهراء</option><option>مبارك الكبير</option></select><button class="primary" onclick="sendVid(${i})">اطلب الفيديو</button></div>`); }
-function sendVid(i){ const sch=($('#vSchool').value||'').trim(); if(sch.length<3||!$('#vSGov').value){ toast('أكمل البيانات','اكتب اسم المدرسة واختر المحافظة'); return; }
+function reqVid(i){ const v=VIDS[i]; openSheet(`<h2>${esc(v.t)}</h2><p>فيديو توعوي مسجّل · ${v.st.join(' · ')}</p><div class="form-grid"><div class="form-label">الجهة أو الاسم</div><input class="form-control" id="vSchool" placeholder="مثال: مدرسة، شركة، ديوانية، أو اسمك"><div class="form-label">المحافظة</div><select class="form-control" id="vSGov"><option value="">اختر المحافظة</option><option>العاصمة</option><option>حولي</option><option>الفروانية</option><option>الأحمدي</option><option>الجهراء</option><option>مبارك الكبير</option></select><button class="primary" onclick="sendVid(${i})">اطلب الفيديو</button></div>`); }
+function sendVid(i){ const sch=($('#vSchool').value||'').trim(); if(sch.length<3||!$('#vSGov').value){ toast('أكمل البيانات','اكتب اسم الجهة أو اسمك واختر المحافظة'); return; }
   const v=VIDS[i], id='TW-2026-'+String(212+(++state.seq)).padStart(4,'0');
   state.tickets.unshift({id,type:'فيديو توعوي',subj:sch+' · '+v.t,date:new Date(),st:1}); updateBadges();
-  openSheet(`<div class="success"><div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>تم الطلب</h2><div class="ticket">${id}</div><p>رابط فيديو «${esc(v.t)}» يوصل للمدرسة، وتقدر تعرضه على الطلاب مباشرة.</p><button class="primary" onclick="closeSheet()">تم</button></div>`); }
+  openSheet(`<div class="success"><div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>تم الطلب</h2><div class="ticket">${id}</div><p>رابط فيديو «${esc(v.t)}» يوصلك، وتقدر تعرضه على اللي تبيهم مباشرة.</p><button class="primary" onclick="closeSheet()">تم</button></div>`); }
 
 /* ---------- requests tab ---------- */
 let reqK='all';
@@ -1085,9 +1087,9 @@ function aboutSheet(){ openSheet('<h2>عن قطاع الوقاية</h2><p>قطا
 const salemPage=$('#salemPage');
 function openSalem(){ closeAllPages(); setNav('salem'); salemPage.classList.add('show'); raLoad(); raGetSample(); const sc=$('#chatScroll'); sc.scrollTop=sc.scrollHeight; }
 function closeSalem(){ salemPage.classList.remove('show'); setNav('home'); }
-const ACTIONS={'البلاغات':openViol,'توعية المدارس':()=>openPage('pgLecture'),'المستندات والاشتراطات':()=>openPage('pgDocs'),'المكاتب الهندسية':openOffice,'سلامة منزلك':()=>openPage('pgSafety'),'جدول المحتوى':()=>openPage('pgAware')};
+const ACTIONS={'البلاغات':openViol,'الفيديوهات التوعوية':()=>openPage('pgLecture'),'المستندات والاشتراطات':()=>openPage('pgDocs'),'المكاتب الهندسية':openOffice,'سلامة منزلك':()=>openPage('pgSafety'),'جدول المحتوى':()=>openPage('pgAware')};
 const preparedAnswers=[
-  {match:/محاضر|مدرس|مدارس|طلاب|توعية|زيارة/,answer:'في خدمة «توعية المدارس» فيه فيديوهات توعوية مسجّلة، لكل موضوع فيديو: الإخلاء، رقم الطوارئ 112، السلامة في المنزل، الطفاية وغيرها. المدرسة تختار الفيديو حسب المرحلة وتعرضه على طلابها.',action:'توعية المدارس'},
+  {match:/محاضر|مدرس|مدارس|طلاب|توعية|زيارة/,answer:'في خدمة «الفيديوهات التوعوية» فيه فيديوهات مسجّلة للكل، لكل موضوع فيديو: الإخلاء، رقم الطوارئ 112، السلامة في المنزل والمخيمات ومكان العمل، الطفاية وغيرها. اختر الفئة (الأسرة، الأطفال، مكان العمل، المدارس) واطلب الفيديو وتعرضه على اللي تبيهم.',action:'الفيديوهات التوعوية'},
   {match:/زيت|قلاية|مقلاة/,answer:'حريق الزيت لا تطفيه بالماء أبداً، الماء يخلي النار تنتشر.\n• طفّ مصدر الحرارة إذا تقدر بأمان.\n• غطِّ القدر بغطاء أو بطانية حريق.\n• إذا كبرت النار اطلع واتصل 112.',action:'سلامة منزلك'},
   {match:/طفاي|طفاية/,answer:'طريقة استخدام الطفاية باختصار:\n١. اسحب مسمار الأمان.\n٢. وجّه الفوهة لقاعدة النار، مو للهب.\n٣. اضغط المقبض.\n٤. حرّك يمين ويسار.\nوتأكد إن تاريخ الطفاية ساري والمؤشر في المنطقة الخضراء.',action:'سلامة منزلك'},
   {match:/112|طوارئ|حريق الحين|في حريق|حريق$/,answer:'إذا فيه حريق الحين: اطلع من المكان فوراً، سكّر الأبواب وراك، واتصل على 112. لا تستخدم المصعد، وانتظر فرق الإطفاء في مكان آمن.'},
