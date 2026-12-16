@@ -56,6 +56,15 @@ body{display:flex;align-items:center;justify-content:center;min-height:100dvh}
 .welcome small{font-size:14px;color:#d9e6f4}
 .welcome strong{display:block;font-size:23px;margin:6px 0 4px}
 .welcome span{font-size:15px;color:#eef4fb}
+.paci-card{margin:14px 16px 0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 4px 14px rgba(5,38,91,.06)}
+.paci-card h3{margin:0 0 4px;font-size:15px;color:var(--text)}
+.paci-card p{margin:0 0 10px;font-size:12px;color:var(--muted)}
+.paci-row{display:flex;gap:8px}
+.paci-row input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px;direction:ltr;text-align:center;letter-spacing:1px;background:#f8fafc;color:var(--text)}
+.paci-row button{border:0;border-radius:12px;background:var(--navy);color:#fff;font-weight:700;font-size:14px;padding:0 16px;cursor:pointer}
+.paci-res{margin-top:10px;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:700;text-align:center}
+.paci-res.ok{background:#e8f7f0;color:#1d7a55}.paci-res.bad{background:#fdf0f2;color:#a3192b}.paci-res.none{background:#f2f4f7;color:var(--muted);font-weight:500;font-size:13px}
+.paci-demo{margin-top:8px;font-size:11px;color:#8a93a1;line-height:1.6}
 .report-cta{position:relative;margin-top:16px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:15px;background:#fff;color:var(--red);font-weight:700;font-size:16px;padding:13px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.15)}
 .report-cta .dot{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(217,52,73,.6);animation:pulse 1.8s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(217,52,73,0)}100%{box-shadow:0 0 0 0 rgba(217,52,73,0)}}
@@ -391,6 +400,14 @@ textarea.form-control{min-height:90px;resize:vertical}
       <button class="report-cta" onclick="openViol()"><span class="dot"></span>قدّم بلاغ وقائي</button>
     </section>
 
+    <section class="paci-card" aria-label="استعلام رخصة الإطفاء">
+      <h3>🔎 استعلام عن رخصة الإطفاء</h3>
+      <p>اكتب الرقم الآلي للمنشأة، تلقاه على لوحة العنوان عند مدخل المبنى.</p>
+      <form class="paci-row" id="paciForm"><input id="paciInput" inputmode="numeric" maxlength="10" placeholder="الرقم الآلي" aria-label="الرقم الآلي للمنشأة"><button type="submit">استعلام</button></form>
+      <div class="paci-res" id="paciRes" hidden></div>
+      <div class="paci-demo">نسخة تجريبية: النتائج من بيانات تجريبية مو حقيقية. جرّب 10000001 أو 10000002.</div>
+    </section>
+
     <div class="section-title">محتوى اليوم على انستقرام <a onclick="openPage('pgAware')">جدول الأسبوع</a></div>
     <div class="ig-card" onclick="openPage('pgAware')">
       <div class="ig-in">
@@ -475,6 +492,8 @@ textarea.form-control{min-height:90px;resize:vertical}
             <div class="form-grid" style="margin-top:12px">
               <label class="form-label">المحافظة</label>
               <select class="form-control" id="vGov"><option value="">اختر المحافظة</option><option>العاصمة</option><option>حولي</option><option>الفروانية</option><option>مبارك الكبير</option><option>الأحمدي</option><option>الجهراء</option></select>
+              <label class="form-label">الرقم الآلي للمكان</label>
+              <input class="form-control" id="vPaci" inputmode="numeric" maxlength="10" placeholder="تلقاه على لوحة العنوان عند مدخل المبنى" style="direction:ltr;text-align:right">
               <label class="form-label">وصف الموقع</label>
               <input class="form-control" id="vPlace" placeholder="مثال: مجمع تجاري، الدور الأرضي، بجانب المواقف">
             </div>
@@ -756,7 +775,7 @@ const h=new Date().getHours();$('#greet').textContent=(h<12?'صباح الخير
 /* ---------- state ---------- */
 const STEPS=['تم الاستلام','قيد التحقق','التفتيش الميداني','تم اتخاذ الإجراء'];
 const state={
-  reports:[{id:'BL-2026-0412',group:'التخزين والمواد القابلة للاشتعال',type:'بنزين أو تنر أو أصباغ مخزنة في مكان مو مخصص',place:'الفروانية · مستودع تجاري',date:new Date(Date.now()-9*864e5),st:3,log:[]}],
+  reports:[{id:'BL-2026-0412',paci:'10000002',group:'التخزين والمواد القابلة للاشتعال',type:'بنزين أو تنر أو أصباغ مخزنة في مكان مو مخصص',place:'الفروانية · مستودع تجاري',date:new Date(Date.now()-9*864e5),st:3,log:[]}],
   tickets:[],
   notifs:[
     {i:'📄',t:'تحديث اشتراطات أنظمة الإنذار',s:'تمت إضافة التحديث لمكتبة المستندات',time:'أمس',unread:true,go:()=>{closeSheet();openPage('pgDocs')}},
@@ -824,7 +843,13 @@ function openIG(){ window.open(IG_URL,'_blank','noopener'); }
 
 /* ---------- violations wizard ---------- */
 const WZ_NAMES=['١. نوع البلاغ','٢. الموقع','٣. الصور والوصف','٤. المراجعة والإرسال'];
-let wz=1; const draft={group:'',type:'',gov:'',place:'',located:false,photos:[],desc:'',anon:true};
+const PACI_DEMO={'10000001':true,'10000002':false,'10000003':true,'10000004':false};
+const paciNorm=v=>String(v).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'');
+$('#paciForm').addEventListener('submit',e=>{ e.preventDefault(); const n=paciNorm($('#paciInput').value); const r=$('#paciRes'); r.hidden=false;
+  if(n.length<6){ r.className='paci-res none'; r.textContent='اكتب الرقم الآلي كامل.'; return; }
+  if(!(n in PACI_DEMO)){ r.className='paci-res none'; r.textContent='ما لقينا هالرقم في البيانات التجريبية.'; return; }
+  r.className='paci-res '+(PACI_DEMO[n]?'ok':'bad'); r.textContent=PACI_DEMO[n]?'✓ رخصة الإطفاء فعالة':'✕ رخصة الإطفاء منتهية'; });
+let wz=1; const draft={paci:'',group:'',type:'',gov:'',place:'',located:false,photos:[],desc:'',anon:true};
 const VGROUPS=[
   {k:'exits',i:'🚪',n:'مخارج الطوارئ والهروب',c:[
     ['باب مخرج الطوارئ مقفول أو مربوط بسلسلة','وقت الحريق الناس ما تقدر تطلع بسرعة، وكل ثانية تفرق.'],
@@ -875,13 +900,13 @@ function openViol(){ openPage('pgViol'); vTab('new'); }
 function vTab(t){ $$('[data-vtab]').forEach(b=>b.classList.toggle('active',b.dataset.vtab===t)); $('#vnew').classList.toggle('active',t==='new'); $('#vmine').classList.toggle('active',t==='mine'); if(t==='mine')renderVList(); }
 $$('[data-vtab]').forEach(b=>b.addEventListener('click',()=>vTab(b.dataset.vtab)));
 $('#locBtn').addEventListener('click',()=>{ $('#map').classList.add('on'); draft.located=true; $('#locBtn').textContent='✓ تم تحديد الموقع'; if(!$('#vGov').value){$('#vGov').value='حولي';} validate(); });
-['vGov','vPlace','vDesc'].forEach(id=>$('#'+id).addEventListener('input',validate));
+['vGov','vPaci','vPlace','vDesc'].forEach(id=>$('#'+id).addEventListener('input',validate));
 $('#anonSw').addEventListener('click',e=>{e.target.classList.toggle('on'); draft.anon=e.target.classList.contains('on');});
 $('#vFiles').addEventListener('change',e=>{ [...e.target.files].slice(0,3-draft.photos.length).forEach(f=>{ const r=new FileReader(); r.onload=()=>{draft.photos.push(r.result); drawPhotos();}; r.readAsDataURL(f); }); e.target.value=''; });
 function drawPhotos(){ $('#photos').innerHTML=draft.photos.map(p=>`<div style="background-image:url('${p}')"></div>`).join(''); }
 function validate(){
-  draft.gov=$('#vGov').value; draft.place=$('#vPlace').value.trim(); draft.desc=$('#vDesc').value.trim();
-  const ok= wz===1?!!draft.type : wz===2?(!!draft.gov&&(draft.located||draft.place.length>2)) : true;
+  draft.gov=$('#vGov').value; draft.paci=paciNorm($('#vPaci').value); draft.place=$('#vPlace').value.trim(); draft.desc=$('#vDesc').value.trim();
+  const ok= wz===1?!!draft.type : wz===2?(!!draft.gov&&draft.paci.length>=6&&(draft.located||draft.place.length>2)) : true;
   $('#wzNext').disabled=!ok;
 }
 function showStep(n){
@@ -890,14 +915,14 @@ function showStep(n){
   $('#wzName').textContent=WZ_NAMES[n-1]; $('#wzNum').textContent=n+' / 4';
   $('#wzBack').style.visibility=n===1?'hidden':'visible';
   $('#wzNext').textContent=n===4?'إرسال البلاغ':'التالي';
-  if(n===4){ $('#review').innerHTML=[['نوع البلاغ',draft.group],['البند',draft.type],['الوصف',draft.desc||'بدون وصف'],['المحافظة',draft.gov],['الموقع',draft.place||(draft.located?'الموقع الحالي (GPS)':'-')],['الصور',draft.photos.length?draft.photos.length+' صورة':'بدون صور'],['الهوية',draft.anon?'مخفية':'ظاهرة']].map(([a,b])=>`<div><span>${a}</span><b>${esc(b)}</b></div>`).join(''); }
+  if(n===4){ $('#review').innerHTML=[['نوع البلاغ',draft.group],['البند',draft.type],['الوصف',draft.desc||'بدون وصف'],['الرقم الآلي',draft.paci],['المحافظة',draft.gov],['الموقع',draft.place||(draft.located?'الموقع الحالي (GPS)':'-')],['الصور',draft.photos.length?draft.photos.length+' صورة':'بدون صور'],['الهوية',draft.anon?'مخفية':'ظاهرة']].map(([a,b])=>`<div><span>${a}</span><b>${esc(b)}</b></div>`).join(''); }
   validate();
 }
 $('#wzBack').addEventListener('click',()=>showStep(Math.max(1,wz-1)));
 $('#wzNext').addEventListener('click',()=>{ if(wz<4){showStep(wz+1);return} submitReport(); });
 function submitReport(){
   const id='BL-2026-'+String(1048+(++state.seq)).padStart(4,'0');
-  const r={id,group:draft.group,type:draft.type,desc:draft.desc,place:(draft.gov?draft.gov+' · ':'')+(draft.place||'الموقع الحالي'),date:new Date(),st:0,photos:draft.photos.length,log:[new Date()]};
+  const r={id,paci:draft.paci,group:draft.group,type:draft.type,desc:draft.desc,place:(draft.gov?draft.gov+' · ':'')+(draft.place||'الموقع الحالي'),date:new Date(),st:0,photos:draft.photos.length,log:[new Date()]};
   state.reports.unshift(r); updateBadges();
   $('#wzCard').style.display='none'; $('#vDone').style.display='block'; $('#vTicket').textContent=id;
   setTimeout(()=>advance(r,1,'تم التحقق من بلاغك','البلاغ '+id+' قيد التحقق من المختصين'),6000);
@@ -905,20 +930,20 @@ function submitReport(){
 }
 function advance(r,st,t,s){ r.st=st; r.log[st]=new Date(); updateBadges(); renderVList(); renderReq(); notify({i:st===2?'🚒':'🔎',t,s,go:()=>{closeSheet();reportSheet(r.id)}}); }
 function resetWizard(){
-  Object.assign(draft,{group:'',type:'',gov:'',place:'',located:false,photos:[],desc:'',anon:true});
+  Object.assign(draft,{paci:'',group:'',type:'',gov:'',place:'',located:false,photos:[],desc:'',anon:true});
   showVGroups(); $('#map').classList.remove('on'); $('#locBtn').textContent='📍 تحديد موقعي الحالي';
-  $('#vGov').value=''; $('#vPlace').value=''; $('#vDesc').value=''; $('#photos').innerHTML=''; $('#anonSw').classList.add('on');
+  $('#vGov').value=''; $('#vPaci').value=''; $('#vPlace').value=''; $('#vDesc').value=''; $('#photos').innerHTML=''; $('#anonSw').classList.add('on');
   $('#vDone').style.display='none'; $('#wzCard').style.display='block'; showStep(1);
 }
 const stClass=st=>st>=3?'green':st===2?'blue':'';
 function reportCard(r){
-  return `<div class="tx" onclick="reportSheet('${r.id}')"><div class="tx-top"><span class="tx-title">${esc(r.type)}</span><span class="status ${stClass(r.st)}">${STEPS[r.st]}</span></div><div class="tx-meta">${r.group?esc(r.group)+' · ':''}${r.id} · ${esc(r.place)} · ${fmtDate(r.date)}</div><div class="steps">${STEPS.map((s,i)=>`<div class="step ${i<r.st||r.st===3?'done':i===r.st?'done now':''}">${s}</div>`).join('')}</div></div>`;
+  return `<div class="tx" onclick="reportSheet('${r.id}')"><div class="tx-top"><span class="tx-title">${esc(r.type)}</span><span class="status ${stClass(r.st)}">${STEPS[r.st]}</span></div><div class="tx-meta">${r.group?esc(r.group)+' · ':''}${r.id}${r.paci?' · الرقم الآلي '+esc(r.paci):''} · ${esc(r.place)} · ${fmtDate(r.date)}</div><div class="steps">${STEPS.map((s,i)=>`<div class="step ${i<r.st||r.st===3?'done':i===r.st?'done now':''}">${s}</div>`).join('')}</div></div>`;
 }
 function renderVList(){ $('#vList').innerHTML=state.reports.length?state.reports.map(reportCard).join(''):'<div class="office-card"><p>ما عندك بلاغات للحين.</p></div>'; }
 function reportSheet(id){
   const r=state.reports.find(x=>x.id===id); if(!r)return;
   const notes=['استلمنا البلاغ وسجلناه','يراجع المختص تفاصيل البلاغ والصور','تم تكليف فريق التفتيش بزيارة الموقع','تمت الزيارة واتخاذ الإجراء اللازم بحق المنشأة'];
-  openSheet(`<h2>${esc(r.type)}</h2><p style="margin:0 0 10px">${r.group?esc(r.group)+' · ':''}${r.id} · ${esc(r.place)}</p>${r.desc?`<div class="field">${esc(r.desc)}</div>`:''}<div class="tl">${STEPS.map((s,i)=>`<div class="tl-i ${i<r.st||r.st===3?'done':i===r.st?'now':''}"><b>${s}</b><small>${i<=r.st?notes[i]+(r.log[i]?' · '+fmtTime(r.log[i]):''):'بانتظار التحديث'}</small></div>`).join('')}</div><button class="primary" onclick="closeSheet()">تم</button>`);
+  openSheet(`<h2>${esc(r.type)}</h2><p style="margin:0 0 10px">${r.group?esc(r.group)+' · ':''}${r.id}${r.paci?' · الرقم الآلي '+esc(r.paci):''} · ${esc(r.place)}</p>${r.desc?`<div class="field">${esc(r.desc)}</div>`:''}<div class="tl">${STEPS.map((s,i)=>`<div class="tl-i ${i<r.st||r.st===3?'done':i===r.st?'now':''}"><b>${s}</b><small>${i<=r.st?notes[i]+(r.log[i]?' · '+fmtTime(r.log[i]):''):'بانتظار التحديث'}</small></div>`).join('')}</div><button class="primary" onclick="closeSheet()">تم</button>`);
 }
 
 /* ---------- engineering offices (original + linked) ---------- */
@@ -1183,7 +1208,7 @@ showStep(1); renderDocs(); renderOffices(); updateBadges(); renderDay(today);
   if(!scr){ startIntro(); return; }
   $('#splash').classList.add('hide','gone');
   const pick=()=>{ openViol(); pickVChoice('exits',0); };
-  const loc=()=>{ $('#wzNext').click(); $('#locBtn').click(); $('#vPlace').value='مجمع تجاري - الدور الأرضي'; validate(); };
+  const loc=()=>{ $('#wzNext').click(); $('#locBtn').click(); $('#vPaci').value='10000001'; $('#vPlace').value='مجمع تجاري - الدور الأرضي'; validate(); };
   const send=()=>{ $('#wzNext').click(); $('#vDesc').value='باب مخرج الطوارئ مقفول بسلسلة'; validate(); $('#wzNext').click(); $('#wzNext').click(); };
   const go={
     home:()=>{},
