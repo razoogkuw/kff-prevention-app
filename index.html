@@ -701,15 +701,15 @@ textarea.form-control{min-height:90px;resize:vertical}
     </header>
     <div class="chat-scroll" id="chatScroll" role="log" aria-live="polite">
       <div id="chatMessages"><div class="chat-message bot"><div class="chat-avatar" aria-hidden="true">👨🏻‍✈️</div><div><div class="chat-bubble">مرحباً بك،
-أنا النقيب راشد، مساعدك في قطاع الوقاية. أقدر أساعدك في البلاغات، اشتراطات المباني، شهادة السلامة، سلامة المنزل، والرسوم والإجراءات.</div><div class="chat-time">الآن</div></div></div></div>
+أنا النقيب راشد، مساعدك في قطاع الوقاية. اسألني بكلامك العادي: ترخيص محلك أو مطعمك، تقديم بلاغ، سلامة بيتك، أو أي سؤال عن كود الحريق واللائحة التنفيذية.</div><div class="chat-time">الآن</div></div></div></div>
       <a class="nb-link" href="https://notebooklm.google.com/notebook/80498d5b-6dd5-44e0-b3e5-e6513ae605bf?utm_source=nlmm_share" target="_blank" rel="noopener"><span>📘</span><div><b>معجم الوقاية: اسأل من الكودات</b><small>NotebookLM · يجاوب من كتب كودات 2020</small></div><em>↗</em></a>
       <div class="chat-suggestions" id="chatSuggestions"><h3>💡 اقتراحات لك</h3><div class="suggestions-grid">
+        <button type="button" data-question="ابي ارخص مطعم">🍽️ ترخيص مطعم</button>
+        <button type="button" data-question="ابي أجدد رخصة الإطفاء لمحلي">🏪 تجديد رخصة محلي</button>
         <button type="button" data-question="كيف أقدم بلاغ؟">🚨 تقديم بلاغ</button>
-        <button type="button" data-question="مواصفات أبواب مخارج الطوارئ">🚪 أبواب الطوارئ</button>
-        <button type="button" data-question="متطلبات شهادة السلامة">📄 شهادة السلامة</button>
-        <button type="button" data-question="كيف أحمي منزلي من الحريق؟">🏠 سلامة المنزل</button>
-        <button type="button" data-question="متى تكون مرشات المياه التلقائية مطلوبة في المستشفيات؟">💧 مرشات المستشفيات</button>
-        <button type="button" data-question="شنو المطلوب في الملف الفني للمصاعد عند تقديمه للإطفاء؟">🛗 ملف المصاعد</button>
+        <button type="button" data-question="كيف أحمي منزلي من الحريق؟">🏠 سلامة البيت</button>
+        <button type="button" data-question="شلون أستخدم الطفاية؟">🧯 استخدام الطفاية</button>
+        <button type="button" data-question="شلون أطفي حريق الزيت؟">🍳 حريق الزيت بالمطبخ</button>
       </div></div>
     </div>
     <form class="chat-compose" id="chatForm">
@@ -1298,7 +1298,7 @@ const raChips=(lead,list)=>'<div class="ra-chips"><span>'+lead+'</span>'+list.ma
 function raIntentAnswer(u,q,box){
   if(u.ask){ box.innerHTML='<p>تبي <b>ترخيص إطفاء</b>، بس لأي نشاط؟ الترخيص والمستندات تختلف حسب النشاط.</p>'+raChips('اختر:',['ترخيص مطعم','ترخيص محل صغير','ترخيص حضانة','ترخيص مستودع','ترخيص مركبة طعام متنقلة','ترخيص مبنى كامل']); return; }
   const a=u.act, w=u.word, what=(!w||a.name.includes(w)||/مطاعم/.test(w))?a.name:(a.id==='food'?(/كافي|كوفي|قهو|مقه|مقاهي|مخبز|مخابز|فرن|افران|حلويات/.test(w)?w:'مطعم '+w):a.name+' ('+w+')');
-  const want=(u.lic||!u.req)?'تبي تعرف شلون <b>تطلع رخصة إطفاء</b> لـ <b>'+raEsc(what)+'</b>، وشنو يحتاج من اشتراطات.':'تبي تعرف <b>اشتراطات '+raEsc(what)+'</b> في الكود.';
+  const want=(u.lic||!u.req)?'تبي تعرف شلون <b>'+(/جدد|تجديد/.test(q)?'تجدد رخصة الإطفاء':'تطلع رخصة إطفاء')+'</b> لـ <b>'+raEsc(what)+'</b>، وشنو يحتاج من اشتراطات.':'تبي تعرف <b>اشتراطات '+raEsc(what)+'</b> في الكود.';
   let h='<div class="ra-understood">🧭 فهمت إنك '+want+'</div>';
   if(a.note) h+='<p class="ra-tip">💡 '+raEsc(a.note)+'</p>';
   const showSvc=u.lic||!u.req;
