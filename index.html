@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <title>تطبيق قطاع الوقاية</title>
-<meta name="claude:search" content="نموذج تطبيق جوال بالعربي لخدمات الوقاية من الحريق: بلاغات، طلبات، توعية، مستندات ومكاتب هندسية، ومساعد محادثة يجاوب من نصوص كودات الحريق ويذكر الكتاب والصفحة. يظهر كشاشة جوال بواجهة زرقاء داكنة وشريط تبويبات سفلي، مثل تطبيقات الخدمات الحكومية.">
+<meta name="claude:search" content="نموذج تطبيق جوال بالعربي لخدمات الوقاية من الحريق: بلاغات، طلبات، توعية، مستندات ومقاولين معتمدين، ومساعد محادثة يجاوب من نصوص كودات الحريق ويذكر الكتاب والصفحة. يظهر كشاشة جوال بواجهة زرقاء داكنة وشريط تبويبات سفلي، مثل تطبيقات الخدمات الحكومية.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -462,7 +462,7 @@ textarea.form-control{min-height:90px;resize:vertical}
       </div>
       <div class="card blue" onclick="openOffice()">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5M8 9h2M14 9h2M8 12h2M14 12h2"/></svg></div>
-        <h3>المكاتب الهندسية</h3><p>المكاتب المعتمدة، المستندات، ونصائح الاعتماد</p>
+        <h3>المقاولين المعتمدين</h3><p>المقاولين المعتمدين، المستندات، ونصائح الاعتماد</p>
       </div>
       <div class="card green" onclick="openPage('pgLecture')">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg></div>
@@ -477,7 +477,7 @@ textarea.form-control{min-height:90px;resize:vertical}
     <div class="section-title">سلامة منزلك</div>
     <div class="hs-card" onclick="openPage('pgSafety')">
       <div class="ring" id="hsRing"><i id="hsPct">0%</i></div>
-      <div><b>قيّم سلامة منزلك في دقيقة</b><span>8 أسئلة سريعة تعطيك تقييماً ونصائح عملية</span></div>
+      <div><b>قيّم سلامة منزلك في دقيقة</b><span>9 أسئلة سريعة تعطيك تقييماً ونصائح عملية</span></div>
     </div>
 
     <section class="notice" onclick="openNotifs()">
@@ -725,20 +725,20 @@ textarea.form-control{min-height:90px;resize:vertical}
   <section class="office-page" id="officePage">
     <header class="office-head">
       <div class="office-top"><button class="back" onclick="closeOffice()" aria-label="رجوع">‹</button><span>قوة الإطفاء العام</span></div>
-      <h2>المكاتب الهندسية</h2>
-      <p>قبل ما تبني أو ترمم: اعرف المكاتب المعتمدة، والمستندات، وكيف يعتمد مخططك من أول مرة.</p>
+      <h2>المقاولين المعتمدين</h2>
+      <p>قبل ما تركّب أو تصين أنظمة الحريق: اعرف المقاولين المعتمدين لدى قوة الإطفاء العام، والكود والمستندات، ونصائح الاعتماد.</p>
     </header>
     <div class="office-body">
       <div class="office-actions">
-        <button class="office-action active" data-office-tab="offices"><i>🏢</i>المكاتب المعتمدة</button>
+        <button class="office-action active" data-office-tab="offices"><i>🏢</i>المقاولين المعتمدين</button>
         <button class="office-action" data-office-tab="codes"><i>📖</i>الكود والمستندات</button>
         <button class="office-action" data-office-tab="tips"><i>✓</i>نصائح الاعتماد</button>
       </div>
       <div class="office-panel active" id="officesPanel">
-        <div class="office-card"><h3>ابحث عن مكتب هندسي معتمد</h3><div class="searchbox"><input id="offSearch" placeholder="ابحث بالمحافظة أو التخصص"></div>
-          <div class="chips" id="offChips" style="margin-top:10px"><button class="chip active" data-c="all">الكل</button><button class="chip" data-c="design">تصميم</button><button class="chip" data-c="super">إشراف</button><button class="chip" data-c="sys">أنظمة إطفاء وإنذار</button></div></div>
+        <div class="office-card"><h3>ابحث عن مقاول معتمد</h3><div class="searchbox"><input id="offSearch" placeholder="ابحث بالمحافظة أو التخصص"></div>
+          <div class="chips" id="offChips" style="margin-top:10px"><button class="chip active" data-c="all">الكل</button><button class="chip" data-c="inst">تركيب</button><button class="chip" data-c="maint">صيانة</button><button class="chip" data-c="ext">طفايات ومعدات</button></div></div>
         <div id="offList"></div>
-        <p class="demo-tag">أسماء توضيحية، وتُربط بقائمة المكاتب المعتمدة الرسمية لدى قوة الإطفاء العام.</p>
+        <p class="demo-tag">أسماء توضيحية، وتُربط بقائمة المقاولين المعتمدين الرسمية لدى قوة الإطفاء العام.</p>
       </div>
       <div class="office-panel" id="codesPanel">
         <div class="office-card"><h3>كودات قوة الإطفاء العام 2020</h3><p>صمّم من البداية حسب الكود. ابحث في الكتب الستة:</p><div class="searchbox" style="margin-top:10px"><input id="codeSearch" placeholder="ابحث: مخارج، إنذار، مصاعد..."><button onclick="filterCodes()">بحث</button></div></div>
@@ -982,12 +982,12 @@ function filterCodes(){ const q=$('#codeSearch').value.trim().toLowerCase(); $$(
 $('#codeSearch').addEventListener('input',filterCodes);
 $$('#codeList .code-item').forEach(el=>el.addEventListener('click',()=>openSheet(`<h2>${el.querySelector('b').textContent}</h2><p>${el.querySelector('small').textContent}</p><div class="field">${el.querySelector('.code-tag').textContent} · كود قوة الإطفاء العام. يُعرض الكتاب كاملاً عند الربط بالنظام.</div><button class="primary" onclick="closeSheet();openPage('pgDocs')">افتح في مكتبة المستندات</button>`)));
 const OFFICES=[
-  {n:'المكتب الهندسي (أ)',c:'design',t:'تصميم معماري وإنشائي',g:'حولي'},
-  {n:'المكتب الهندسي (ب)',c:'super',t:'إشراف على التنفيذ',g:'العاصمة'},
-  {n:'المكتب الهندسي (ج)',c:'design',t:'تصميم مباني تجارية',g:'الفروانية'},
-  {n:'المكتب الهندسي (د)',c:'sys',t:'تصميم أنظمة الإنذار والإطفاء',g:'الأحمدي'},
-  {n:'المكتب الهندسي (هـ)',c:'super',t:'إشراف وتدقيق وقائي',g:'الجهراء'},
-  {n:'المكتب الهندسي (و)',c:'sys',t:'أنظمة إطفاء ورش آلي',g:'مبارك الكبير'}
+  {n:'المقاول (أ)',c:'inst',t:'تركيب أنظمة الإنذار',g:'حولي'},
+  {n:'المقاول (ب)',c:'maint',t:'صيانة أنظمة الإطفاء والإنذار',g:'العاصمة'},
+  {n:'المقاول (ج)',c:'inst',t:'تركيب شبكات الرش الآلي',g:'الفروانية'},
+  {n:'المقاول (د)',c:'ext',t:'تعبئة وصيانة الطفايات',g:'الأحمدي'},
+  {n:'المقاول (هـ)',c:'maint',t:'صيانة دورية لأنظمة الحريق',g:'الجهراء'},
+  {n:'المقاول (و)',c:'ext',t:'توريد معدات الإطفاء',g:'مبارك الكبير'}
 ];
 let offCat='all';
 $$('#offChips .chip').forEach(ch=>ch.addEventListener('click',()=>{ $$('#offChips .chip').forEach(x=>x.classList.remove('active')); ch.classList.add('active'); offCat=ch.dataset.c; renderOffices(); }));
@@ -996,11 +996,11 @@ function renderOffices(){
   const q=$('#offSearch').value.trim();
   const list=OFFICES.filter(o=>(offCat==='all'||o.c===offCat)&&(!q||(o.n+o.t+o.g).includes(q)));
   $('#offList').innerHTML=list.map(o=>`<div class="doc" data-i="${OFFICES.indexOf(o)}"><div class="ficon green">✓</div><div><b>${esc(o.n)}</b><small>${esc(o.t)} · ${esc(o.g)} · معتمد</small></div></div>`).join('')||'<div class="office-card"><p>لا توجد نتائج مطابقة.</p></div>';
-  $$('#offList .doc').forEach(el=>el.addEventListener('click',()=>{ const o=OFFICES[el.dataset.i]; openSheet(`<h2>${esc(o.n)}</h2><div class="review"><div><span>التخصص</span><b>${esc(o.t)}</b></div><div><span>المحافظة</span><b>${esc(o.g)}</b></div><div><span>الحالة</span><b>معتمد لدى قوة الإطفاء العام</b></div></div><div class="field">تأكد دائماً من اعتماد المكتب قبل التعاقد. بيانات التواصل تظهر هنا عند الربط بالقائمة الرسمية.</div><button class="primary" onclick="closeSheet()">تم</button>`); }));
+  $$('#offList .doc').forEach(el=>el.addEventListener('click',()=>{ const o=OFFICES[el.dataset.i]; openSheet(`<h2>${esc(o.n)}</h2><div class="review"><div><span>التخصص</span><b>${esc(o.t)}</b></div><div><span>المحافظة</span><b>${esc(o.g)}</b></div><div><span>الحالة</span><b>معتمد لدى قوة الإطفاء العام</b></div></div><div class="field">تأكد دائماً من اعتماد المقاول قبل التعاقد. بيانات التواصل تظهر هنا عند الربط بالقائمة الرسمية.</div><button class="primary" onclick="closeSheet()">تم</button>`); }));
 }
 const TIPS=[
   ['صمّم حسب كود قوة الإطفاء العام من البداية','تعديل المخطط بعد رفضه ياخذ وقت أطول من الالتزام بالكود من أول مرة. الكتب الستة متاحة في تبويب «الكود والمستندات».'],
-  ['اختر مكتباً هندسياً معتمداً','تأكد إن المكتب معتمد لدى قوة الإطفاء العام قبل ما تتعاقد معه على التصميم أو الإشراف.'],
+  ['اختر مقاولاً معتمداً','تأكد إن المقاول معتمد لدى قوة الإطفاء العام قبل ما تتعاقد معه على تركيب أو صيانة أنظمة الحريق.'],
   ['أبواب مخارج الطوارئ','حسب كود المتطلبات المعمارية وسبل الهروب: صافي عرض الدرفة من 85 سم إلى 1.2 م، والارتفاع لا يقل عن 2 م، والعتبة لا تزيد عن 1.2 سم.'],
   ['أبواب الطوارئ تبقى مغلقة وفيها رداد','أبواب مخارج الطوارئ مغلقة بصورة دائمة وتحتوي على رداد يغلقها تلقائياً، حسب الكود.'],
   ['ارجع للدليل الموحد حسب نوع مبناك','الدليل الموحد للاشتراطات الوقائية مقسّم حسب نوع المبنى: سكني، تجاري، إداري، صناعي، مستودعات وغيرها.'],
@@ -1046,8 +1046,8 @@ const FAQ=[
   ['وش دور قطاع الوقاية؟','القطاع مسؤول عن التفتيش والرقابة على اشتراطات السلامة، دراسة المشاريع، إصدار الموافقات الوقائية، ونشر التوعية. دوره يبدأ قبل وقوع الحادث.'],
   ['هل يظهر اسمي لصاحب المنشأة إذا بلغت؟','لا، تقدر ترسل البلاغ مع إخفاء الهوية، ويتعامل معه فريق التفتيش فقط.'],
   ['كيف أعرف حالة بلاغي؟','من خدمة البلاغات ← بلاغاتي، أو من تبويب طلباتي. ويوصلك إشعار مع كل تحديث.'],
-  ['وين ألقى اشتراطات المباني؟','في المستندات والاشتراطات، أو تبويب المكاتب الهندسية مع نصائح الاعتماد.'],
-  ['هل أقدر أقدم معاملة من التطبيق؟','لا، تقديم المعاملات يتم عبر الأنظمة الرسمية لقطاع الوقاية. التطبيق يعرّفك بالمكاتب المعتمدة والمستندات ونصائح الاعتماد.']
+  ['وين ألقى اشتراطات المباني؟','في المستندات والاشتراطات، أو تبويب المقاولين المعتمدين مع نصائح الاعتماد.'],
+  ['هل أقدر أقدم معاملة من التطبيق؟','لا، تقديم المعاملات يتم عبر الأنظمة الرسمية لقطاع الوقاية. التطبيق يعرّفك بالمقاولين المعتمدين والمستندات ونصائح الاعتماد.']
 ];
 $('#faqBox').insertAdjacentHTML('beforeend',FAQ.map(([q,a])=>`<div class="faq"><button type="button">${q}</button><div>${a}</div></div>`).join(''));
 $$('.faq button').forEach(b=>b.addEventListener('click',()=>b.parentElement.classList.toggle('open')));
@@ -1061,6 +1061,7 @@ const CK=[
   ['مخارج المنزل سالكة','الأبواب والممرات بدون عوائق'],
   ['خطة خروج يعرفها الجميع','نقطة تجمع متفق عليها خارج المنزل'],
   ['تخزين آمن للمواد القابلة للاشتعال','بعيداً عن الحرارة وعن متناول الأطفال'],
+  ['صيانة المصعد دورية','إذا في البيت مصعد: عقد صيانة ساري وفحص دوري من شركة معتمدة'],
   ['رقم الطوارئ 112 معروف','الكل في البيت يعرف متى وكيف يتصل']
 ];
 $('#ckList').innerHTML=CK.map(([t,s],i)=>`<div class="ck" data-i="${i}"><div class="box"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div><b>${t}</b><small>${s}</small></div></div>`).join('');
@@ -1114,7 +1115,7 @@ function aboutSheet(){ openSheet('<h2>عن قطاع الوقاية</h2><p>قطا
 const salemPage=$('#salemPage');
 function openSalem(){ closeAllPages(); setNav('salem'); salemPage.classList.add('show'); raLoad(); raGetSample(); const sc=$('#chatScroll'); sc.scrollTop=sc.scrollHeight; }
 function closeSalem(){ salemPage.classList.remove('show'); setNav('home'); }
-const ACTIONS={'البلاغات':openViol,'الفيديوهات التوعوية':()=>openPage('pgLecture'),'المستندات والاشتراطات':()=>openPage('pgDocs'),'المكاتب الهندسية':openOffice,'سلامة منزلك':()=>openPage('pgSafety'),'جدول المحتوى':()=>openPage('pgAware')};
+const ACTIONS={'البلاغات':openViol,'الفيديوهات التوعوية':()=>openPage('pgLecture'),'المستندات والاشتراطات':()=>openPage('pgDocs'),'المقاولين المعتمدين':openOffice,'سلامة منزلك':()=>openPage('pgSafety'),'جدول المحتوى':()=>openPage('pgAware')};
 const preparedAnswers=[
   {match:/محاضر|مدرس|مدارس|طلاب|توعية|زيارة/,answer:'في خدمة «الفيديوهات التوعوية» فيه فيديوهات مسجّلة للكل، لكل موضوع فيديو: الإخلاء، رقم الطوارئ 112، السلامة في المنزل والمخيمات ومكان العمل، الطفاية وغيرها. اختر الفئة (الأسرة، الأطفال، مكان العمل، المدارس) واطلب الفيديو وتعرضه على اللي تبيهم.',action:'الفيديوهات التوعوية'},
   {match:/زيت|قلاية|مقلاة/,answer:'حريق الزيت لا تطفيه بالماء أبداً، الماء يخلي النار تنتشر.\n• طفّ مصدر الحرارة إذا تقدر بأمان.\n• غطِّ القدر بغطاء أو بطانية حريق.\n• إذا كبرت النار اطلع واتصل 112.',action:'سلامة منزلك'},
@@ -1125,7 +1126,7 @@ const preparedAnswers=[
   {match:/باب|أبواب|ابواب|مخارج الطوارئ|مخرج الطوارئ|مخرج طوارئ/,answer:'حسب كود «المتطلبات المعمارية وسبل الهروب» 2020:\n• صافي عرض درفة الباب لا يقل عن 85 سم ولا يزيد عن 1.2 م.\n• ارتفاع الباب لا يقل عن 2 م.\n• عتبة الباب لا تزيد عن 1.2 سم.\n• أبواب مخارج الطوارئ تبقى مغلقة بصورة دائمة وفيها رداد يغلقها تلقائياً.\nللتفاصيل الكاملة ارجع للكتاب في مكتبة المستندات.',action:'المستندات والاشتراطات'},
   {match:/مبنى|مباني|اشتراط|كود|إنذار|انذار|رش|دخان|مصعد|مصاعد|غاز/,answer:'تختلف الاشتراطات حسب نوع المبنى واستخدامه. كودات قوة الإطفاء العام 2020 فيها ستة كتب: المتطلبات المعمارية وسبل الهروب، أنظمة مكافحة الحريق، أنظمة الإنذار وإنارة الطوارئ، المواد الخطرة، الخدمات الهندسية (المصاعد)، والدليل الموحد حسب نوع المبنى. كلها في مكتبة المستندات.',action:'المستندات والاشتراطات'},
   {match:/شهادة|السلامة|محل/,answer:'متطلبات شهادة السلامة تعتمد على نشاط المنشأة ونوع المبنى. ابدأ بـ«الدليل الموحد للاشتراطات الوقائية» (باب المباني التجارية مثلاً)، و«نموذج طلب شهادة السلامة» في المستندات.',action:'المستندات والاشتراطات'},
-  {match:/رسوم|إجراء|ترخيص|اعتماد|معامل|مخطط|مكتب/,answer:'تقديم المعاملات يتم عبر الأنظمة الرسمية لقطاع الوقاية. في تبويب «المكاتب الهندسية» تلقى قائمة المكاتب المعتمدة، وكتب الكود، ونصائح عشان يعتمد مخططك من أول مرة، مثل التقيد بالكود من مرحلة التصميم.',action:'المكاتب الهندسية'},
+  {match:/رسوم|إجراء|ترخيص|اعتماد|معامل|مخطط|مكتب|مقاول/,answer:'تقديم المعاملات يتم عبر الأنظمة الرسمية لقطاع الوقاية. في تبويب «المقاولين المعتمدين» تلقى قائمة المقاولين المعتمدين، وكتب الكود، ونصائح عشان يعتمد مخططك من أول مرة، مثل التقيد بالكود من مرحلة التصميم.',action:'المقاولين المعتمدين'},
   {match:/انستقرام|انستغرام|حساب|محتوى|منشور/,answer:'حساب القطاع على انستقرام ينشر محتوى يومي: توعية، خدمات، نشاطات ميدانية، اشتراطات، تفاعل، معلومات، وريلز. تقدر تشوف جدول الأسبوع داخل التطبيق.',action:'جدول المحتوى'}
 ];
 function appendChatMessage(message,who,action){
@@ -1176,7 +1177,7 @@ $('#chatMessages').addEventListener('click',e=>{ const b=e.target.closest('.cite
   openSheet('<h2>'+raEsc(raLabel(c))+'</h2><div class="src-text">'+(c.b<6?c.t.split('\n').map(l=>l.startsWith('## ')?'<b>'+raEsc(l.slice(3))+'</b>':raEsc(l)).join('\n').replace(/\(رقم غير واضح( [^)]*)?\)/g,'<span class="ra-unclear">(رقم غير واضح$1)</span>'):raEsc(c.t))+'</div>'+(c.m&&c.m.length?'<p style="font-size:13px"><b>أرقام من الرسم:</b> '+c.m.map(raEsc).join('، ')+'</p>':'')+'<p style="font-size:12px;color:#6e7888">النص مستخرج بالتعرف الضوئي (OCR) من كتب الكود 2020، وبعض الأرقام فيه ما انقرت بوضوح. راجع الكتاب الأصلي قبل الاعتماد.</p><button class="primary" onclick="closeSheet()">تم</button>'); });
 const RA_CODE=/رسوم|رخص|خدمة|مستند|ترخيص|اعتماد|موافقة|مقاول|اشتراط|كود|متطلب|مبنى|مباني|مخارج|مخرج|إنارة|انارة|مواد|نظام|شبكة|مرشات|رشاش|مصعد|مصاعد|كم |متى|شروط|مساحة|ارتفاع|عرض|سرداب|مستشف|مخزن|مستودع|تكسي|انذار|إنذار|كاشف|مضخ|خزان|فوهات|درج|ممر/;
 function raPrepared(q){ const hit=preparedAnswers.find(x=>raMatch(x.match,q)); if(!hit) return null;
-  if(['المستندات والاشتراطات','المكاتب الهندسية'].includes(hit.action)) return null; if(RA_CODE.test(q)) return null; return hit; }
+  if(['المستندات والاشتراطات','المقاولين المعتمدين'].includes(hit.action)) return null; if(RA_CODE.test(q)) return null; return hit; }
 /* بدون ذكاء اصطناعي: ننظف نص المسح الضوئي ونطلع الجملة اللي تجاوب السؤال، مع أرقام الرسم إذا موجودة */
 const RA_UNIT={cm:'سم',mm:'مم',m:'م'};
 function raMeasures(t){ const out=[],seen=new Set();
@@ -1199,7 +1200,7 @@ function raSnip(t,qs){
   return out; }
 function raMark(s,qs){ return raEsc(s).split(/(\s+)/).map(w=>{const k=toks(w)[0]; return k&&k.length>2&&qs.has(k)?'<mark>'+w+'</mark>':w;}).join(''); }
 function raSearchOnly(q,box){
-  if(window.Rashid&&Rashid.R.N){ const a=Rashid.answer(q); if(a.ok){ const hit=preparedAnswers.find(x=>raMatch(x.match,q)&&x.action!=='المستندات والاشتراطات'&&x.action!=='المكاتب الهندسية');
+  if(window.Rashid&&Rashid.R.N){ const a=Rashid.answer(q); if(a.ok){ const hit=preparedAnswers.find(x=>raMatch(x.match,q)&&x.action!=='المستندات والاشتراطات'&&x.action!=='المقاولين المعتمدين');
       box.innerHTML=(hit&&/باب|ابواب|أبواب/.test(q)?'<div class="ra-sum">'+raRender(hit.answer,[])+'</div>':'')+a.html+(a.ask&&a.ask.length?raChips('أسئلة قريبة:',a.ask):''); return; } }
   const qs=new Set(toks(q)), seen=new Set();
   const res=search(RA.ix,q,10), top0=res.length?res[0].s:0;
