@@ -543,6 +543,14 @@ h1,h2,h3{margin:0;font-family:var(--f-display);text-wrap:balance}
 
 .cig .donut::before{content:"";position:absolute;inset:-22px;border-radius:50%;z-index:-1;background:conic-gradient(transparent 0 75%,var(--exit) 75% 90%,transparent 90% 100%);filter:drop-shadow(0 0 14px rgba(23,168,98,.7))}
 .cig .donut{isolation:auto}
+.cig>div:last-child{justify-content:center}
+.cig .donut{width:420px;height:420px}
+.cig .donut::after{inset:85px}
+.donut .dl{position:absolute;transform:translate(-50%,-50%);z-index:2;text-align:center;line-height:1.05;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);white-space:nowrap;pointer-events:none}
+.donut .dl b{display:block;font:800 32px/1 var(--f-display)}
+.donut .dl span{display:block;font:700 16px/1.2 var(--f-display);margin-top:4px}
+.donut .dl.sm b{font-size:26px}.donut .dl.sm span{font-size:14px}
+
 .day.two{grid-template-columns:250px 640px 1fr;gap:40px}
 .posts2{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}
 .posts2 .post{width:auto}
@@ -760,15 +768,6 @@ add(2,'مرحلتان: نبدأ بانستقرام، ونبني عليه الت�
  <div class="bars"><div class="p1">انستقرام</div><div class="p2">تطبيق قطاع الوقاية</div></div><div class="mark6"></div></div>
  <div class="ph">${rv(3,'<b>المرحلة الأولى · 6 أشهر</b><h3>حساب انستقرام رسمي</h3><p>يديره القطاع بنفسه، ويصل للمجتمع وين ما هو موجود</p>')}${rv(4,'<b>المرحلة الثانية · سنة</b><h3>تطبيق «قطاع الوقاية»</h3><p>بلاغات، دليل المكاتب الهندسية، الكود، ومساعد ذكي</p>')}</div>
  <div class="ph-extra">${rv(5,'<b>نهاية الشهر 6</b>إعادة الاستبيان: نقيس التغيير قبل بدء التطبيق')}${rv(6,'<b>بعد التطبيق · اختياري</b>تطوير الموقع الإلكتروني الحالي')}</div></div>`);
-add(2,'الهيكل التنظيمي',`<div class="body">${rv(0,'الهيكل التنظيمي','div','eyebrow')}${rv(1,'قسم تابع لقطاع الوقاية، بهيكل وظيفي واضح','h2','h')}
- <div class="gov3"><div class="org rv" style="--i:2">
-   <div class="ob sec">قطاع الوقاية</div><div class="oln"></div>
-   <div class="ob top"><small>الإشراف والأمر المباشر</small>آمر قطاع الوقاية</div><div class="oln"></div>
-   <div class="ob ex"><small>التنفيذ</small>قسم الإعلام والتوعية والإنتاج الوقائي</div><div class="oln"></div>
-   <div class="ob two"><span>انستقرام</span><span>التطبيق</span></div>
-   <div class="ob co">تنسيق مع إدارة العلاقات العامة والإعلام المركزي بقوة الإطفاء العام</div>
- </div>
- <div><div class="rgt rv" style="--i:3">الهيكل الوظيفي للقسم</div><div class="rolesg">${rv(3.5,'<b>رئيس القسم</b><span>الإشراف واعتماد المحتوى قبل النشر</span>')}${rv(3.9,'<b>مسؤول المحتوى والنشر</b><span>خطة المحتوى الأسبوعية والنشر اليومي</span>')}${rv(4.3,'<b>مصوّر ومونتير</b><span>تصوير الجولات وإنتاج الريلز</span>')}${rv(4.7,'<b>منسق ميداني</b><span>التنسيق مع فرق التفتيش والإدارات الفنية</span>')}${rv(5.1,'<b>مسؤول البلاغات والتطبيق</b><span>متابعة البلاغات وتحديث محتوى التطبيق</span>')}${rv(5.5,'<b>مسؤول التواصل</b><span>الرد على الجمهور والتقرير الشهري</span>')}</div></div></div></div>`);
 
 
 /* chapter 3: instagram */
@@ -789,8 +788,7 @@ add(3,'الوضع الحالي: حساب قوة الإطفاء العام',`<div
  <div class="cig"><div>
   <ul class="pts" style="margin-top:6px">${rv(2,'<i>1</i><span>أغلب المحتوى مكافحة وعلاقات عامة: 75% من المنشورات</span>','li')}</ul>
   ${rv(6,'لهذا يحتاج قطاع الوقاية حساباً خاصاً يبرز شغله باسمه.','div','same')}</div>
-  <div>${rv(2,'<div class="donut" role="img" aria-label="توزيع محتوى حساب قوة الإطفاء العام: مكافحة 42%، علاقات عامة 33%، وقاية 15%، تنمية بشرية 10%"><div class="c"><b>15%</b><span>وقاية</span></div></div>')}
-  <div class="leg">${rv(3,'<i style="background:var(--fire)"></i>مكافحة<b>42%</b>')}${rv(3.5,'<i style="background:var(--uniform)"></i>علاقات عامة<b>33%</b>')}${rv(4,'<i style="background:var(--exit)"></i><span class="pv">وقاية</span><b class="pv">15%</b>')}${rv(4.5,'<i style="background:#55657f"></i>تنمية بشرية<b>10%</b>')}</div></div></div>
+  <div>${rv(2,'<div class="donut" role="img" aria-label="توزيع محتوى حساب قوة الإطفاء العام: مكافحة 42%، علاقات عامة 33%، وقاية 15%، تنمية بشرية 10%"><div class="c"><b>15%</b><span>وقاية</span></div><div class="dl" style="left:88.5%;top:40.1%"><b>42%</b><span>مكافحة</span></div><div class="dl" style="left:29.7%;top:84.3%"><b>33%</b><span>علاقات عامة</span></div><div class="dl" style="left:14.5%;top:31.9%"><b>15%</b><span>وقاية</span></div><div class="dl sm" style="left:37.7%;top:12.1%"><b>10%</b><span>تنمية بشرية</span></div></div>')}</div></div>
  <div class="src">المصدر: تحليل فريق المشروع لمنشورات حساب قوة الإطفاء العام على انستقرام (@kff_kw).</div></div>`);
 add(3,'نموذج نجاح: قطاع شؤون المرور والعمليات',`<div class="body tall"><div class="tm2"><div>
  ${rv(0,'وزارة الداخلية · نموذج نجاح','div','eyebrow')}${rv(1,'قطاع شؤون المرور والعمليات في وزارة الداخلية: حساب يديره القطاع بنفسه','h2','h')}
@@ -852,11 +850,6 @@ add(3,'مستهدفات مقترحة بعد 6 أشهر',`<div class="body">${rv(
  ${rv(5,'النتيجة: صورة مؤسسية أوضح، تواصل مباشر مع المستفيدين، ووعي وقائي يحد من الحوادث.','div','res2')}
  ${rv(6,'الأرقام مستهدفات مقترحة، وتُراجع بعد أول 3 أشهر حسب إحصائيات الحساب.','div','small')}</div>`);
 
-add(3,'إدارة انستقرام',`<div class="body">${rv(0,'الإدارة والتشغيل · المرحلة الأولى','div','eyebrow')}${rv(1,'من يدير حساب انستقرام','h2','h')}
- <div class="gsl"><div class="gtree rv" style="--i:2"><div class="gt-dep"><small>تحت أمر قطاع الوقاية</small>قسم الإعلام والتوعية والإنتاج الوقائي</div><div class="gt-ln xig"></div><div class="gt-br xig"><small>المسؤولية</small>حساب انستقرام</div></div>
- <div class="g-duties">${['خطة المحتوى الأسبوعية حسب الجدول','التصوير وإنتاج الفيديو','المونتاج وإنتاج الريلز','النشر اليومي في وقته','الرد على التعليقات والرسائل','تقرير شهري بالأرقام والمستهدفات'].map((x,j)=>rv(3+j*.4,`<i></i>${esc(x)}`)).join('')}
- ${rv(6,'<i></i>التنسيق مع فرق التفتيش لتصوير الجولات والنشاطات الميدانية','div','wide')}</div></div></div>`);
-
 /* chapter 4: app */
 cover(4,'04','تطبيق قطاع الوقاية','المرحلة الثانية · سنة: المجتمع يشارك في السلامة','vid/cover_AlSahab_Inspection.mp4','من الميدان: كشف مصنع السحاب للمصاعد');
 const chipsFor=cur=>`<div class="chips rv" style="--i:0">${FEATS.filter(f=>f.chip).map(f=>`<button data-go-feat="${f.scr}" class="${f.scr===cur?'cur':''}">${f.chip}</button>`).join('')}</div>`;
@@ -878,11 +871,6 @@ FEATS.forEach(f=>{
    ${phone(f.scr)}</div></div>`,{feat:f.scr});
 });
 
-add(4,'إدارة التطبيق',`<div class="body">${rv(0,'الإدارة والتشغيل · المرحلة الثانية','div','eyebrow')}${rv(1,'من يدير التطبيق','h2','h')}
- <div class="gsl"><div class="gtree rv" style="--i:2"><div class="gt-dep"><small>تحت أمر قطاع الوقاية</small>قسم الإعلام والتوعية والإنتاج الوقائي</div><div class="gt-ln xap"></div><div class="gt-br xap"><small>المسؤولية</small>تطبيق قطاع الوقاية</div></div>
- <div class="g-duties">${['متابعة البلاغات وتحويلها للتفتيش','تحديث الكودات والمستندات','تحديث دليل المكاتب الهندسية والنصائح','مكتبة الفيديوهات التوعوية','مراجعة إجابات النقيب راشد','التنسيق مع الشركة المطورة والدعم الفني'].map((x,j)=>rv(3+j*.4,`<i></i>${esc(x)}`)).join('')}
- ${rv(6,'<i></i>التنسيق مع إدارات التفتيش لاستلام البلاغات والرد على المبلّغ','div','wide')}</div></div></div>`);
-
 /* chapter 5: website */
 cover(5,'05','الموقع الإلكتروني','إضافة اختيارية بعد التطبيق: تطوير موقع القطاع الحالي','vid/cover_1003_1_.mp4','فحص فريق المشروع للموقع الحالي، أكتوبر 2026');
 const iss=[['ما يشتغل على الهاتف الذكي','ما فيه إعداد للهاتف، فيظهر بحجم الكمبيوتر مصغّراً ويحتاج تكبير وتمرير'],['صفحة القطاع ما لها رابط','كل الصفحات على نفس العنوان، فما تتشارك وزر الرجوع يرجّعك للرئيسية ومحركات البحث ما تلقاها'],['كل الخدمات في قائمة وحدة','ثلاثة عشر رابطاً للأفراد والمكاتب الهندسية والمقاولين والشركات معاً، بدون تصنيف أو بحث'],['تقنية قديمة وصعبة الوصول','مكتبات برمجية من سنة 2011 وتصميم بالجداول، وأغلب الصور (38 من 57) بدون وصف لقارئات الشاشة']];
@@ -901,6 +889,15 @@ add(5,'الموقع المقترح بحجم كامل',`<div class="body full">${
 
 /* chapter 6: governance, cost, end */
 cover(6,'06','التنفيذ','من يشرف، ومن ينفذ، وكم التكلفة','vid/cover_KFFm6a7in.mp4','فرق قطاع الوقاية في الميدان');
+add(6,'الهيكل التنظيمي',`<div class="body">${rv(0,'الهيكل التنظيمي','div','eyebrow')}${rv(1,'قسم تابع لقطاع الوقاية، بهيكل وظيفي واضح','h2','h')}
+ <div class="gov3"><div class="org rv" style="--i:2">
+   <div class="ob sec">قطاع الوقاية</div><div class="oln"></div>
+   <div class="ob top"><small>الإشراف والأمر المباشر</small>آمر قطاع الوقاية</div><div class="oln"></div>
+   <div class="ob ex"><small>التنفيذ</small>قسم الإعلام والتوعية والإنتاج الوقائي</div><div class="oln"></div>
+   <div class="ob two"><span>انستقرام</span><span>التطبيق</span></div>
+   <div class="ob co">تنسيق مع إدارة العلاقات العامة والإعلام المركزي بقوة الإطفاء العام</div>
+ </div>
+ <div><div class="rgt rv" style="--i:3">الهيكل الوظيفي للقسم</div><div class="rolesg">${rv(3.5,'<b>رئيس القسم</b><span>الإشراف واعتماد المحتوى قبل النشر</span>')}${rv(3.9,'<b>مسؤول المحتوى والنشر</b><span>خطة المحتوى الأسبوعية والنشر اليومي</span>')}${rv(4.3,'<b>مصوّر ومونتير</b><span>تصوير الجولات وإنتاج الريلز</span>')}${rv(4.7,'<b>منسق ميداني</b><span>التنسيق مع فرق التفتيش والإدارات الفنية</span>')}${rv(5.1,'<b>مسؤول البلاغات والتطبيق</b><span>متابعة البلاغات وتحديث محتوى التطبيق</span>')}${rv(5.5,'<b>مسؤول التواصل</b><span>الرد على الجمهور والتقرير الشهري</span>')}</div></div></div></div>`);
 add(6,'التكلفة',`<div class="body">${rv(0,'التكلفة','div','eyebrow')}${rv(1,'عرض السعر','h2','h')}
  <div class="cost">${rv(2,'<div class="r"><span>البند</span><span>المبلغ</span></div><div class="r"><span>المرحلة الأولى: انستقرام</span><span style="font-size:22px">إدارة داخلية</span></div><div class="r"><span>المرحلة الثانية: التطبيق</span><span>10,361 د.ك</span></div><div class="r"><span>إضافة اختيارية: الموقع الإلكتروني</span><span>10,499 د.ك</span></div><div class="r tot"><span>التطبيق والموقع معاً</span><span>15,777 د.ك</span></div>','div','tbl')}
  ${rv(3,'<b>توفير عند التعاقد على التطبيق والموقع معاً</b><div class="n">5,083 د.ك</div><p>15,777 د.ك بدل 20,860 د.ك لو تم التعاقد على كل واحد منفصل.</p>','div','save')}
