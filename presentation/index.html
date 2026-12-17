@@ -1,5 +1,12 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>الهوية الرقمية لقطاع الوقاية</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="عرض الوقاية">
+<meta name="theme-color" content="#060f1e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icon-180.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -929,7 +936,16 @@ host.addEventListener('click',e=>{
 
 /* fit */
 const stage=$('#stage');
-function fit(){ const w=innerWidth, h=innerHeight; const s=Math.min(w/1600,h/900)||.5; stage.style.transform='translate(-50%,-50%) scale('+s+')'; }
+const saP=document.createElement('div'); saP.style.cssText='position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)'; document.body.appendChild(saP);
+function fit(){ const vv=window.visualViewport, cs=getComputedStyle(saP);
+  const st=parseFloat(cs.paddingTop)||0, sr=parseFloat(cs.paddingRight)||0, sb=parseFloat(cs.paddingBottom)||0, sl=parseFloat(cs.paddingLeft)||0;
+  const W=vv?vv.width:innerWidth, H=vv?vv.height:innerHeight, w=Math.max(1,W-sl-sr), h=Math.max(1,H-st-sb), a=w/h;
+  /* fill the screen like a slideshow: the stage grows wider (up to 21:9) or taller (up to 4:3) to match the screen, so no empty bars */
+  let SW=1600, SH=900; if(a>16/9) SW=Math.min(2100,Math.round(900*a)); else if(a<16/9) SH=Math.min(1200,Math.round(1600/a));
+  stage.style.width=SW+'px'; stage.style.height=SH+'px';
+  const s=Math.min(w/SW,h/SH)||.5;
+  stage.style.left=(sl+w/2)+'px'; stage.style.top=(st+h/2)+'px';
+  stage.style.transform='translate(-50%,-50%) scale('+s+')'; }
 addEventListener('resize',fit); if(window.visualViewport) visualViewport.addEventListener('resize',fit); addEventListener('orientationchange',()=>setTimeout(fit,250)); fit(); setTimeout(fit,300);
 
 /* phones with the live app */
@@ -991,7 +1007,10 @@ function go(i){
 }
 const next=()=>go(cur+1), prev=()=>go(cur-1);
 $('#bNext').addEventListener('click',next); $('#bPrev').addEventListener('click',prev);
-function fs(){ const d=document.documentElement; if(!document.fullscreenElement){ if(d.requestFullscreen) d.requestFullscreen().catch(()=>{}); } else document.exitFullscreen().catch(()=>{}); }
+function fs(){ const d=document.documentElement, on=document.fullscreenElement||document.webkitFullscreenElement;
+  if(!on){ const f=d.requestFullscreen||d.webkitRequestFullscreen; if(f){ try{ const r=f.call(d); if(r&&r.catch) r.catch(()=>{}); }catch(_){} } }
+  else { const x=document.exitFullscreen||document.webkitExitFullscreen; if(x){ try{ const r=x.call(document); if(r&&r.catch) r.catch(()=>{}); }catch(_){} } } }
+document.addEventListener('fullscreenchange',()=>setTimeout(fit,60)); document.addEventListener('webkitfullscreenchange',()=>setTimeout(fit,60));
 $('#bFs').addEventListener('click',fs);
 addEventListener('keydown',e=>{
   if($('#big').classList.contains('show')){ if(e.key==='Escape') closeBig(); return; }
