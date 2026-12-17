@@ -95,6 +95,31 @@ body{display:flex;align-items:center;justify-content:center;min-height:100dvh}
 .hs-card .ring{flex:none;width:58px;height:58px;border-radius:50%;background:conic-gradient(var(--green) calc(var(--p,0)*1%),#d5ece2 0);display:grid;place-items:center}
 .hs-card .ring i{width:44px;height:44px;border-radius:50%;background:#ecf8f3;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px;color:#187655}
 .hs-card b{display:block;font-size:16px;color:#14583f}.hs-card span{font-size:13px;color:#3d7b63}
+.lift-card{margin-top:12px;background:#eef4fc;border-color:#d3e2f5}
+.lift-card .lift-ico{flex:none;width:58px;height:58px;border-radius:50%;background:#dbe8f8;display:grid;place-items:center;font-size:28px}
+.lift-card b{color:#0b3c78}.lift-card span{color:#40618c}
+.lift-in{display:flex;align-items:center;gap:12px;cursor:pointer}
+.lift-in i{flex:none;width:44px;height:44px;border-radius:14px;background:#e6effa;display:grid;place-items:center;font-style:normal;font-size:22px}
+.lift-in b{display:block;font-size:15px;color:var(--text)}.lift-in span{font-size:13px;color:var(--muted)}
+.lift-demo{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.lift-demo button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 10px;font-size:12px;color:var(--text);cursor:pointer;direction:ltr}
+.lift-res{margin-top:14px}
+.lift-st{border-radius:18px;padding:16px;display:flex;gap:12px;align-items:center}
+.lift-st .ic{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:22px;font-weight:800;color:#fff}
+.lift-st b{display:block;font-size:18px}.lift-st small{font-size:12px;opacity:.85;direction:ltr;display:inline-block}
+.lift-st.ok{background:#e8f7f0;color:#14583f}.lift-st.ok .ic{background:var(--green)}
+.lift-st.warn{background:#fff5e3;color:#7a4b00}.lift-st.warn .ic{background:var(--orange)}
+.lift-st.bad{background:#fdf0f2;color:#8f1d2c}.lift-st.bad .ic{background:var(--red)}
+.lift-rows{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:4px 14px}
+.lift-rows div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.lift-rows div:last-child{border-bottom:0}
+.lift-rows span{color:var(--muted);flex:none}.lift-rows b{color:var(--text);text-align:left;font-weight:600}
+.lift-rows b.r{color:#a3192b}.lift-rows b.w{color:#9a5b00}
+.lift-tip{margin-top:12px;font-size:13.5px;line-height:1.7;color:var(--text);background:#f6f8fb;border-radius:14px;padding:12px}
+.lift-ev{margin:8px 0 0;padding:0;list-style:none}
+.lift-ev li{font-size:13px;color:var(--text);padding:7px 0;border-bottom:1px dashed var(--line);line-height:1.6}
+.lift-ev li:last-child{border-bottom:0}.lift-ev li small{color:var(--muted);display:block}
+.lift-src{margin-top:12px;font-size:11.5px;color:#8a93a1;line-height:1.7}
 
 .notice{margin:16px 17px 0;background:var(--navy);border-radius:20px;color:#fff;padding:16px 18px;display:flex;align-items:center;gap:13px;cursor:pointer}
 .notice .emoji{font-size:26px}.notice b{display:block;font-size:15px;margin-bottom:3px}.notice small{color:#cfdaea;line-height:1.5}
@@ -479,6 +504,10 @@ textarea.form-control{min-height:90px;resize:vertical}
       <div class="ring" id="hsRing"><i id="hsPct">0%</i></div>
       <div><b>قيّم سلامة منزلك في دقيقة</b><span>9 أسئلة سريعة تعطيك تقييماً ونصائح عملية</span></div>
     </div>
+    <div class="hs-card lift-card" onclick="openLift()">
+      <div class="lift-ico">🛗</div>
+      <div><b>تحقق من المصعد</b><span>اكتب رقم المصعد أو الرقم الآلي، وتعرف إذا صالح للتشغيل</span></div>
+    </div>
 
     <section class="notice" onclick="openNotifs()">
       <div class="emoji">📢</div>
@@ -610,8 +639,30 @@ textarea.form-control{min-height:90px;resize:vertical}
     </header>
     <div class="office-body">
       <div class="score"><div class="bigring" id="bigRing"><i id="bigPct">0%</i></div><div><b id="scoreT">ابدأ التقييم</b><span id="scoreS">اضغط على كل بند متوفر في منزلك</span></div></div>
+      <div class="office-card lift-in" onclick="openLift()"><i>🛗</i><div><b>عندك مصعد في البيت؟ تحقق منه</b><span>شهادته وآخر صيانة، من نظام تتبع المصاعد</span></div></div>
       <div id="ckList"></div>
       <button class="primary" style="margin-top:14px" onclick="shareScore()">احفظ النتيجة وشارك النصائح</button>
+    </div>
+  </section>
+
+  <!-- ============ LIFT CHECK (data from KFF-elevators) ============ -->
+  <section class="office-page" id="pgLift">
+    <header class="office-head">
+      <div class="office-top"><button class="back" onclick="closePage('pgLift')" aria-label="رجوع">‹</button><span>قطاع الوقاية</span></div>
+      <h2>تحقق من المصعد</h2>
+      <p>تعرف إذا المصعد صالح للتشغيل، متى آخر صيانة، ولين متى شهادته سارية.</p>
+    </header>
+    <div class="office-body">
+      <div class="paci-card" style="margin:0">
+        <h3>🛗 رقم المصعد أو الرقم الآلي</h3>
+        <p>رقم المصعد مكتوب على ملصق QR داخل المصعد، والرقم الآلي على لوحة العنوان عند مدخل المبنى.</p>
+        <form class="paci-row" id="liftForm"><input id="liftInput" maxlength="16" placeholder="KFF-EL-004517" aria-label="رقم المصعد أو الرقم الآلي"><button type="submit">تحقق</button></form>
+        <div class="lift-demo" id="liftDemo"></div>
+      </div>
+      <div class="lift-res" id="liftRes"></div>
+      <div class="office-card"><h3>إذا علقت في المصعد</h3><p>• اضغط زر الجرس أو الاتصال داخل المصعد.<br>• لا تحاول تفتح الباب أو تطلع بنفسك.<br>• اتصل 112 وقول رقم المصعد والعنوان.</p></div>
+      <a class="primary" style="display:block;text-align:center;text-decoration:none;margin-top:14px" href="https://razoogkuw.github.io/KFF-elevators/" target="_blank" rel="noopener">افتح نظام تتبع المصاعد</a>
+      <p class="lift-src" id="liftSrc">البيانات من نظام تتبع المصاعد (مشروع المجموعة الثالثة). نسخة تجريبية، وكل البيانات أمثلة.</p>
     </div>
   </section>
 
@@ -876,6 +927,64 @@ $('#paciForm').addEventListener('submit',e=>{ e.preventDefault(); const n=paciNo
   if(n.length<6){ r.className='paci-res none'; r.textContent='اكتب الرقم الآلي كامل.'; return; }
   if(!(n in PACI_DEMO)){ r.className='paci-res none'; r.textContent='ما لقينا هالرقم في البيانات التجريبية.'; return; }
   r.className='paci-res '+(PACI_DEMO[n]?'ok':'bad'); r.textContent=PACI_DEMO[n]?'✓ رخصة الإطفاء فعالة':'✕ رخصة الإطفاء منتهية'; });
+/* ---------- lift check: data from razoogkuw/KFF-elevators ---------- */
+const LIFT_URL='https://razoogkuw.github.io/KFF-elevators/elevators.json';
+const LIFT_FALLBACK={"source":"razoogkuw/KFF-elevators","note":"بيانات تجريبية من نظام تتبع المصاعد. أي تاريخ مكتوب كرقم = عدد الأيام من اليوم (سالب = قبل اليوم).","elevators":[{"id":"KFF-EL-004517","paci":"18273645","area":"السالمية","blk":"10","bld":"24","lift":"B","stops":12,"load":"8 أشخاص · 630 كغ","maker":"مصنّع أ","year":2019,"co":"شركة أ","cert":91,"frozen":false,"drive":"traction","driveName":"كهربائي بغرفة محركات","ard":true,"ev":[{"d":"2019-06-10","t":"install","h":"تركيب وتشغيل المصعد","n":"تسجيل المصعد وربطه بالرقم الآلي 18273645."},{"d":-274,"t":"inspect","h":"الفحص السنوي — قطاع الوقاية","n":"مطابق للاشتراطات وتجديد الشهادة لسنة."},{"d":-208,"t":"parts","h":"استبدال بطارية الإنقاذ ARD","n":"انتهاء العمر الافتراضي.","p":"بطارية الإنقاذ ARD","pn":"P-EB-0415"},{"d":-72,"t":"fault","h":"توقف بين الطوابق","n":"تم تحرير الركاب واستبدال حساس الباب. مدة الاستجابة 25 دقيقة.","p":"حساس الباب","pn":"P-DS-2290"},{"d":-61,"t":"parts","h":"استبدال حبال الجر","n":"4 حبال جديدة بسبب التآكل.","p":"الحبال","pn":"P-TR-8812"},{"d":-12,"t":"maint","h":"صيانة دورية شهرية","n":"فحص المكابح والأبواب والإنارة — بدون ملاحظات.","tech":"فني الشركة"}]},{"id":"KFF-EL-002208","paci":"20481137","area":"الفروانية","blk":"2","bld":"7","lift":"A","stops":6,"load":"6 أشخاص · 450 كغ","maker":"مصنّع ب","year":2021,"co":"شركة ب","cert":200,"frozen":true,"drive":"mrl","driveName":"كهربائي بدون غرفة محركات (MRL)","ard":false,"ev":[{"d":"2021-02-14","t":"install","h":"تركيب وتشغيل المصعد","n":"تسجيل المصعد وربطه بالرقم الآلي 20481137."},{"d":-165,"t":"inspect","h":"الفحص السنوي — قطاع الوقاية","n":"مطابق للاشتراطات."},{"d":-17,"t":"maint","h":"صيانة دورية شهرية","n":"بدون ملاحظات."}]},{"id":"KFF-EL-007745","paci":"15590218","area":"حولي","blk":"5","bld":"61","lift":"A","stops":9,"load":"8 أشخاص · 630 كغ","maker":"مصنّع أ","year":2017,"co":"شركة أ","cert":150,"frozen":false,"drive":"traction","driveName":"كهربائي بغرفة محركات","ard":false,"ev":[{"d":"2017-09-03","t":"install","h":"تركيب وتشغيل المصعد","n":"تسجيل المصعد وربطه بالرقم الآلي 15590218."},{"d":-215,"t":"inspect","h":"الفحص السنوي — قطاع الوقاية","n":"مطابق للاشتراطات."},{"d":-104,"t":"maint","h":"صيانة دورية","n":"تنظيف وتشحيم القضبان."}]},{"id":"KFF-EL-009931","paci":"31027764","area":"الجهراء","blk":"1","bld":"3","lift":"A","stops":4,"load":"4 أشخاص · 320 كغ","maker":"مصنّع ج","year":2022,"co":"شركة ج","cert":60,"frozen":false,"drive":"hydraulic","driveName":"هيدروليكي","ard":false,"ev":[{"d":"2022-11-20","t":"install","h":"تركيب وتشغيل المصعد","n":"تسجيل المصعد وربطه بالرقم الآلي 31027764."},{"d":-305,"t":"inspect","h":"الفحص السنوي — قطاع الوقاية","n":"مطابق للاشتراطات."},{"d":-15,"t":"maint","h":"صيانة دورية شهرية","n":"بدون ملاحظات."}]},{"id":"KFF-EL-011260","paci":"27718340","area":"الفحيحيل","blk":"9","bld":"12","lift":"A","stops":5,"load":"6 أشخاص · 450 كغ","maker":"مصنّع ب","year":2016,"co":"شركة ب","cert":-20,"frozen":false,"drive":"mrl","driveName":"كهربائي بدون غرفة محركات (MRL)","ard":false,"ev":[{"d":"2016-04-02","t":"install","h":"تركيب وتشغيل المصعد","n":"تسجيل المصعد وربطه بالرقم الآلي 27718340."},{"d":-385,"t":"inspect","h":"الفحص السنوي — قطاع الوقاية","n":"مطابق للاشتراطات."},{"d":-183,"t":"maint","h":"صيانة دورية","n":"بدون ملاحظات."}]}]};
+const LIFT_DR={traction:'كهربائي بغرفة محركات',mrl:'كهربائي بدون غرفة محركات (MRL)',hydraulic:'هيدروليكي'};
+const LIFT_TY={install:'تشغيل',inspect:'فحص سنوي',maint:'صيانة',parts:'تغيير قطع',fault:'بلاغ عطل'};
+const LIFT_MO=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const liftToday=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const liftIso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const liftDate=v=>{if(typeof v==='number'){const d=liftToday();d.setDate(d.getDate()+v);return liftIso(d)}return String(v||'')};
+const liftParse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const liftFmt=s=>{const d=liftParse(s);return `${d.getDate()} ${LIFT_MO[d.getMonth()]} ${d.getFullYear()}`};
+const liftAgo=s=>Math.round((liftToday()-liftParse(s))/864e5);
+const liftFix=list=>list.map(e=>Object.assign({},e,{cert:liftDate(e.cert),ev:(e.ev||[]).map(v=>Object.assign({},v,{d:liftDate(v.d)}))}));
+let LIFTS=null, liftSrc='';
+async function loadLifts(){
+  if(LIFTS) return LIFTS;
+  try{ const S=JSON.parse(localStorage.getItem('kff-lift-v1')||'null'); if(S&&S.els&&S.els.length){ LIFTS=liftFix(S.els); liftSrc='device'; return LIFTS; } }catch(e){}
+  try{ const r=await fetch(LIFT_URL,{cache:'no-store'}); if(r.ok){ const j=await r.json(); if(j.elevators&&j.elevators.length){ LIFTS=liftFix(j.elevators); liftSrc='live'; return LIFTS; } } }catch(e){}
+  LIFTS=liftFix(LIFT_FALLBACK.elevators); liftSrc='copy'; return LIFTS;
+}
+const liftLastM=e=>e.ev.filter(v=>['maint','parts','fault','install'].includes(v.t)).map(v=>v.d).sort().pop();
+const liftStatus=e=>{
+  if(e.frozen) return ['bad','مجمّد للكشف','!','المصعد موقوف لين يخلص كشف قطاع الوقاية. لا تستخدمه.'];
+  if(e.cert<liftIso(liftToday())) return ['bad','موقوف: الشهادة منتهية','✕','لا تستخدم المصعد لين تتجدد شهادته. بلّغ القطاع إذا كان شغّال.'];
+  if(liftAgo(liftLastM(e))>35) return ['warn','صيانة متأخرة','!','آخر صيانة صار لها أكثر من شهر. كلّم شركة الصيانة أو صاحب المبنى.'];
+  return ['ok','صالح للتشغيل','✓','الشهادة سارية والصيانة الشهرية منتظمة.'];
+};
+const liftEsc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function liftShow(e){
+  const r=$('#liftRes');
+  if(!e){ r.innerHTML='<div class="paci-res none">ما لقينا هالرقم في نظام تتبع المصاعد. تأكد من الرقم المكتوب على الملصق.</div>'; return; }
+  const [k,t,ic,tip]=liftStatus(e), lm=liftLastM(e), nm=(()=>{const d=liftParse(lm);d.setDate(d.getDate()+30);return liftIso(d)})();
+  const certOk=e.cert>=liftIso(liftToday()), late=liftAgo(lm)>35;
+  const ev=[...e.ev].sort((a,b)=>a.d<b.d?1:-1).slice(0,3).map(v=>`<li>${liftEsc(v.h)}<small>${LIFT_TY[v.t]||''} · ${liftFmt(v.d)}</small></li>`).join('');
+  r.innerHTML=`<div class="lift-st ${k}"><div class="ic">${ic}</div><div><b>${t}</b><small>${liftEsc(e.id)}</small></div></div>
+  <div class="lift-rows">
+    <div><span>العنوان</span><b>${liftEsc(e.area)} · قطعة ${liftEsc(e.blk)} · مبنى ${liftEsc(e.bld)}${e.lift?' · مصعد '+liftEsc(e.lift):''}</b></div>
+    <div><span>شهادة التشغيل</span><b class="${certOk?'':'r'}">${certOk?'سارية لين '+liftFmt(e.cert):'منتهية من '+liftFmt(e.cert)}</b></div>
+    <div><span>آخر صيانة</span><b class="${late?'w':''}">${liftFmt(lm)} (قبل ${liftAgo(lm)} يوم)</b></div>
+    <div><span>الصيانة الجاية</span><b class="${late?'w':''}">${late?'متأخرة':liftFmt(nm)}</b></div>
+    <div><span>شركة الصيانة</span><b>${liftEsc(e.co)}</b></div>
+    <div><span>النوع والحمولة</span><b>${liftEsc(LIFT_DR[e.drive]||e.driveName||'—')} · ${liftEsc(e.load)}</b></div>
+  </div>
+  <div class="lift-tip">${tip}${k!=='ok'?' <a onclick="openViol()" style="color:var(--red);font-weight:700;cursor:pointer">قدّم بلاغ</a>':''}</div>
+  <div class="office-card"><h3>آخر السجل</h3><ul class="lift-ev">${ev}</ul></div>`;
+}
+async function liftFind(v){
+  const L=await loadLifts(); const q=String(v||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).trim().toUpperCase(); const n=q.replace(/\D/g,'');
+  if(!n){ $('#liftRes').innerHTML='<div class="paci-res none">اكتب رقم المصعد أو الرقم الآلي.</div>'; return; }
+  liftShow(L.find(e=>e.id===q||e.paci===n||e.id.replace(/\D/g,'')===n.padStart(6,'0')));
+}
+async function openLift(){
+  openPage('pgLift'); const L=await loadLifts();
+  $('#liftDemo').innerHTML='<span style="font-size:12px;color:var(--muted);width:100%">جرّب رقم من الأمثلة:</span>'+L.slice(0,5).map(e=>`<button type="button" data-lift="${liftEsc(e.id)}">${liftEsc(e.id)}</button>`).join('');
+  $('#liftSrc').textContent=(liftSrc==='device'?'البيانات من نظام تتبع المصاعد على هذا الجهاز. ':'البيانات من نظام تتبع المصاعد (مشروع المجموعة الثالثة). ')+'نسخة تجريبية، وكل البيانات أمثلة.';
+}
+$('#liftForm').addEventListener('submit',e=>{e.preventDefault(); liftFind($('#liftInput').value);});
+$('#liftDemo').addEventListener('click',e=>{const b=e.target.closest('[data-lift]'); if(!b)return; $('#liftInput').value=b.dataset.lift; liftFind(b.dataset.lift);});
 let wz=1; const draft={paci:'',group:'',type:'',gov:'',place:'',located:false,photos:[],desc:'',anon:true};
 const VGROUPS=[
   {k:'exits',i:'🚪',n:'مخارج الطوارئ والهروب',c:[
@@ -1115,7 +1224,7 @@ function aboutSheet(){ openSheet('<h2>عن قطاع الوقاية</h2><p>قطا
 const salemPage=$('#salemPage');
 function openSalem(){ closeAllPages(); setNav('salem'); salemPage.classList.add('show'); raLoad(); raGetSample(); const sc=$('#chatScroll'); sc.scrollTop=sc.scrollHeight; }
 function closeSalem(){ salemPage.classList.remove('show'); setNav('home'); }
-const ACTIONS={'البلاغات':openViol,'الفيديوهات التوعوية':()=>openPage('pgLecture'),'المستندات والاشتراطات':()=>openPage('pgDocs'),'المقاولين المعتمدين':openOffice,'سلامة منزلك':()=>openPage('pgSafety'),'جدول المحتوى':()=>openPage('pgAware')};
+const ACTIONS={'البلاغات':openViol,'الفيديوهات التوعوية':()=>openPage('pgLecture'),'المستندات والاشتراطات':()=>openPage('pgDocs'),'المقاولين المعتمدين':openOffice,'سلامة منزلك':()=>openPage('pgSafety'),'تحقق من المصعد':()=>openLift(),'جدول المحتوى':()=>openPage('pgAware')};
 const preparedAnswers=[
   {match:/محاضر|مدرس|مدارس|طلاب|توعية|زيارة/,answer:'في خدمة «الفيديوهات التوعوية» فيه فيديوهات مسجّلة للكل، لكل موضوع فيديو: الإخلاء، رقم الطوارئ 112، السلامة في المنزل والمخيمات ومكان العمل، الطفاية وغيرها. اختر الفئة (الأسرة، الأطفال، مكان العمل، المدارس) واطلب الفيديو وتعرضه على اللي تبيهم.',action:'الفيديوهات التوعوية'},
   {match:/زيت|قلاية|مقلاة/,answer:'حريق الزيت لا تطفيه بالماء أبداً، الماء يخلي النار تنتشر.\n• طفّ مصدر الحرارة إذا تقدر بأمان.\n• غطِّ القدر بغطاء أو بطانية حريق.\n• إذا كبرت النار اطلع واتصل 112.',action:'سلامة منزلك'},
@@ -1124,6 +1233,7 @@ const preparedAnswers=[
   {match:/بلاغ|مخالف|خطر|مغلق/,answer:'تقدر تقدم البلاغ من خدمة «البلاغات»:\n١. اختر نوع البلاغ وبعدها البند اللي شفته بالضبط، ويطلع لك ليش هو خطر.\n٢. حدد الموقع أو استخدم موقعك الحالي.\n٣. أرفق الصور واكتب وصفاً مختصراً.\n٤. راجع وأرسل، ويوصلك رقم البلاغ وإشعار مع كل تحديث.',action:'البلاغات'},
   {match:/منزل|بيت|البيت|أهلي|اطفال|أطفال/,answer:'أهم 3 خطوات لسلامة منزلك:\n• كاشف دخان في الممر وقرب غرف النوم.\n• طفاية حريق صالحة قرب المطبخ.\n• خطة خروج ونقطة تجمع يعرفها الكل.\nجرّب تقييم «سلامة منزلك» وتعرف نسبتك في دقيقة.',action:'سلامة منزلك'},
   {match:/باب|أبواب|ابواب|مخارج الطوارئ|مخرج الطوارئ|مخرج طوارئ/,answer:'حسب كود «المتطلبات المعمارية وسبل الهروب» 2020:\n• صافي عرض درفة الباب لا يقل عن 85 سم ولا يزيد عن 1.2 م.\n• ارتفاع الباب لا يقل عن 2 م.\n• عتبة الباب لا تزيد عن 1.2 سم.\n• أبواب مخارج الطوارئ تبقى مغلقة بصورة دائمة وفيها رداد يغلقها تلقائياً.\nللتفاصيل الكاملة ارجع للكتاب في مكتبة المستندات.',action:'المستندات والاشتراطات'},
+  {match:/(مصعد|مصاعد|اصنصير)[^]*(صالح|صيانة|شهادة|عالق|علق|تحقق|يشتغل|آمن|امن)|(صالح|صيانة|شهادة|عالق|علق|تحقق|آمن|امن)[^]*(مصعد|اصنصير)/,answer:'تقدر تتحقق من أي مصعد مسجّل في نظام تتبع المصاعد:\n• اكتب رقم المصعد المكتوب على ملصق QR داخله، أو الرقم الآلي للعنوان.\n• يطلع لك إذا صالح للتشغيل، ولين متى شهادته، ومتى آخر صيانة.\nوإذا علقت في مصعد: اضغط زر الجرس، لا تفتح الباب بنفسك، واتصل 112.',action:'تحقق من المصعد'},
   {match:/مبنى|مباني|اشتراط|كود|إنذار|انذار|رش|دخان|مصعد|مصاعد|غاز/,answer:'تختلف الاشتراطات حسب نوع المبنى واستخدامه. كودات قوة الإطفاء العام 2020 فيها ستة كتب: المتطلبات المعمارية وسبل الهروب، أنظمة مكافحة الحريق، أنظمة الإنذار وإنارة الطوارئ، المواد الخطرة، الخدمات الهندسية (المصاعد)، والدليل الموحد حسب نوع المبنى. كلها في مكتبة المستندات.',action:'المستندات والاشتراطات'},
   {match:/شهادة|السلامة|محل/,answer:'متطلبات شهادة السلامة تعتمد على نشاط المنشأة ونوع المبنى. ابدأ بـ«الدليل الموحد للاشتراطات الوقائية» (باب المباني التجارية مثلاً)، و«نموذج طلب شهادة السلامة» في المستندات.',action:'المستندات والاشتراطات'},
   {match:/رسوم|إجراء|ترخيص|اعتماد|معامل|مخطط|مكتب|مقاول/,answer:'تقديم المعاملات يتم عبر الأنظمة الرسمية لقطاع الوقاية. في تبويب «المقاولين المعتمدين» تلقى قائمة المقاولين المعتمدين، وكتب الكود، ونصائح عشان يعتمد مخططك من أول مرة، مثل التقيد بالكود من مرحلة التصميم.',action:'المقاولين المعتمدين'},
@@ -1396,6 +1506,7 @@ showStep(1); renderDocs(); renderOffices(); updateBadges(); renderDay(today);
     lecture:()=>openPage('pgLecture'),
     office:()=>{ openOffice(); const b=$('[data-office-tab="tips"]'); if(b) b.click(); },
     safety:()=>openPage('pgSafety'),
+    lift:()=>openLift(),
     aware:()=>openPage('pgAware')
   }[scr];
   try{ go&&go(); }catch(e){ console.warn(e); }
