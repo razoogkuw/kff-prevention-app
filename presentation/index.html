@@ -1022,7 +1022,7 @@ function enter(i){
 }
 function leave(i){ const el=els[i]; if(!el) return; $$('video',el).forEach(v=>v.pause()); $$('[data-video]',el).forEach(m=>m.classList.remove('playing')); }
 /* presenter of each slide, by slide number (Dec 18, from the user) */
-const PRES=[[1,6,'ملازم/ عبدالرحمن الخليفي'],[7,11,'ملازم/ عمر وليد الوهيب'],[12,17,'ملازم/ عبدالرحمن العيدان'],[18,26,'ملازم/ عبدالرزاق العبدالرزاق'],[39,39,'ملازم/ حمد الملا'],[40,47,'ملازم/ فواز البصيري']];
+const PRES=[[1,6,'ملازم/ عبدالرحمن الخليفي'],[7,11,'ملازم/ عمر وليد الوهيب'],[12,17,'ملازم/ عبدالرحمن العيدان'],[18,26,'ملازم/ عبدالرزاق العبدالرزاق'],[27,39,'ملازم/ حمد الملا'],[40,47,'ملازم/ فواز البصيري']];
 const presFor=n=>(PRES.find(([a,b])=>n>=a&&n<=b)||[])[2]||'';
 function go(i){
   i=Math.max(0,Math.min(S.length-1,i)); if(i===cur) return;
