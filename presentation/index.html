@@ -695,9 +695,8 @@ h1,h2,h3{margin:0;font-family:var(--f-display);text-wrap:balance}
     <div id="rail">
       <div id="chaps"></div>
       <div id="ctl">
-        <span id="cnt"></span>
-        <button id="bPrev" aria-label="السابق" title="السابق">›</button>
-        <button id="bNext" aria-label="التالي" title="التالي">‹</button>
+        <button id="bNext" aria-label="التالي" title="التالي">›</button>
+        <button id="bPrev" aria-label="السابق" title="السابق">‹</button>
         <button id="bOv" aria-label="كل الشرائح" title="كل الشرائح (O)">☰</button>
         <button id="bFs" aria-label="ملء الشاشة" title="ملء الشاشة (F)">⛶</button>
       </div>
@@ -954,7 +953,7 @@ add(6,'التكلفة',`<div class="body">${rv(0,'التكلفة','div','eyebrow
  <div class="cost">${rv(2,'<div class="r"><span>البند</span><span>المبلغ</span></div><div class="r"><span>المرحلة الأولى: انستقرام</span><span style="font-size:22px">إدارة داخلية</span></div><div class="r"><span>المرحلة الثانية: التطبيق</span><span>10,361 د.ك</span></div><div class="r"><span>إضافة اختيارية: الموقع الإلكتروني</span><span>10,499 د.ك</span></div><div class="r tot"><span>التطبيق والموقع معاً</span><span>15,777 د.ك</span></div>','div','tbl')}
  ${rv(3,'<b>توفير عند التعاقد على التطبيق والموقع معاً</b><div class="n">5,083 د.ك</div><p>15,777 د.ك بدل 20,860 د.ك لو تم التعاقد على كل واحد منفصل.</p>','div','save')}
  ${rv(4,'العروض مقدمة من شركة Centrix Plus. حسب عرض السعر، لا تشمل المبالغ تكاليف التشغيل: اشتراك الذكاء الاصطناعي، الاستضافة، وبوابات الرسائل والإشعارات.','div','fine')}</div></div>`);
-add(6,'شكراً لحسن استماعكم',`<div class="wrap" id="s-end"><div>${rv(0,'شكراً لحسن استماعكم','h2')}${rv(1,'كل ما يخص المشروع في رابط واحد: العرض، التطبيق، الانستقرام، الاستبيان، والتقرير.','p')}${rv(2,'razoogkuw.github.io/kff-prevention-app/links','div','link')}</div>
+add(6,'شكراً لحسن استماعكم',`<div class="wrap" id="s-end"><div>${rv(0,'شكراً لحسن استماعكم','h2')}${rv(1,'كل ما يخص المشروع في مكان واحد: العرض، التطبيق، الانستقرام، الاستبيان، والتقرير.','p')}</div>
  <a class="qrcard rv" style="--i:2" href="${LINK}" target="_blank" rel="noopener"><img src="img/qr.png" alt="رمز QR لصفحة المشروع"><b>امسح الباركود</b><span>كل ملفات المشروع</span></a></div>`,{id:'s-end'});
 
 /* ================= render ================= */
@@ -1001,7 +1000,7 @@ $$('.phone[data-app]').forEach(p=>{
   p.querySelector('.expand').addEventListener('click',e=>{ e.stopPropagation(); const bf=$('#bigF'); bf.src=f.dataset.src; $('#big').classList.add('show'); fitBig(); });
   p.querySelector('.reset').addEventListener('click',e=>{ e.stopPropagation(); f.src='about:blank'; setTimeout(()=>{ f.src=f.dataset.src; },40); });
 });
-addEventListener('message',e=>{ const k=e.data&&e.data.deckKey; if(k==='ArrowLeft'||k==='PageDown') next(); else if(k==='ArrowRight'||k==='PageUp') prev(); });
+addEventListener('message',e=>{ const k=e.data&&e.data.deckKey; if(k==='ArrowRight'||k==='PageDown') next(); else if(k==='ArrowLeft'||k==='PageUp') prev(); });
 
 function fitBig(){ const ph=$('#bigP'), h=Math.min(innerHeight*0.92, 900), w=h*0.47; ph.style.height=h+'px'; ph.style.width=w+'px'; const k=(w-22)/390, bf=$('#bigF'); bf.style.transform='scale('+k+')'; bf.style.height=((h-22)/k)+'px'; }
 addEventListener('resize',()=>{ if($('#big').classList.contains('show')) fitBig(); });
@@ -1051,7 +1050,6 @@ function go(i){
   $('#chapName').textContent=i===0?'':CH[c];
   { const pn=presFor(i+1), pe=$('#presName'); pe.querySelector('b').textContent=pn?pn[2]:''; pe.querySelector('small').textContent=pn?pn[3]:''; pe.hidden=!pn; }
   $('#brand').classList.toggle('show',c===3);
-  $('#cnt').textContent=(i+1)+' / '+S.length;
   $$('#ovg button').forEach(b=>b.classList.toggle('cur',+b.dataset.i===i));
   try{ history.replaceState(null,'','#s'+(i+1)); }catch(_){}
 }
@@ -1067,8 +1065,8 @@ addEventListener('keydown',e=>{
   if($('#lb').classList.contains('show')){ $('#lb').classList.remove('show'); return; }
   if($('#blk').classList.contains('show')){ $('#blk').classList.remove('show'); return; }
   const k=e.key;
-  if(['ArrowLeft','PageDown',' '].includes(k)||(k==='Enter'&&!e.target.closest('button,a'))){ e.preventDefault(); next(); }
-  else if(['ArrowRight','PageUp','Backspace'].includes(k)){ e.preventDefault(); prev(); }
+  if(['ArrowRight','PageDown',' '].includes(k)||(k==='Enter'&&!e.target.closest('button,a'))){ e.preventDefault(); next(); }
+  else if(['ArrowLeft','PageUp','Backspace'].includes(k)){ e.preventDefault(); prev(); }
   else if(k==='Home') go(0); else if(k==='End') go(S.length-1);
   else if(k==='o'||k==='O') ov(); else if(k==='Escape') ov(false);
   else if(k==='f'||k==='F') fs(); else if(k==='b'||k==='B'||k==='.') $('#blk').classList.add('show');
