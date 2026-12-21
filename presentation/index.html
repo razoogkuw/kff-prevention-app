@@ -60,7 +60,8 @@ h1,h2,h3{margin:0;font-family:var(--f-display);text-wrap:balance}
 /* ---------- chrome ---------- */
 #top{position:absolute;top:0;left:0;right:0;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 72px;z-index:20;pointer-events:none}
 #brand{display:flex;align-items:center;gap:12px;font:600 17px var(--f-display);color:var(--ink)}
-#brand img{width:38px;height:38px;object-fit:contain}
+#brand img{width:54px;height:54px;object-fit:contain;display:none}
+#brand.show img{display:block}
 #brand span{color:var(--mute);font-weight:500}
 #chapName{position:absolute;left:50%;top:0;height:72px;transform:translateX(-50%);display:flex;align-items:center;font:800 34px var(--f-display);color:var(--ink);white-space:nowrap}
 #foot{position:absolute;left:50%;bottom:80px;transform:translateX(-50%);display:flex;align-items:center;gap:9px;z-index:19;pointer-events:none;font:500 15px var(--f-display);color:var(--mute);white-space:nowrap}
@@ -68,7 +69,9 @@ h1,h2,h3{margin:0;font-family:var(--f-display);text-wrap:balance}
 #foot .sep{width:1px;height:18px;background:var(--line);margin:0 5px}
 #foot .ikh{width:22px;height:18px;background:var(--ink);-webkit-mask:url(img/ikhtabir-mark.png) center/contain no-repeat;mask:url(img/ikhtabir-mark.png) center/contain no-repeat}
 #foot .id{font-weight:700;color:var(--ink)}
-#presName{display:flex;align-items:center;font:500 16px var(--f-display);color:var(--mute);white-space:nowrap}
+#presName{display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:2px;white-space:nowrap;line-height:1.25}
+#presName b{font:700 22px var(--f-display);color:var(--ink)}
+#presName small{font:500 16px var(--f-display);color:var(--mute)}
 #presName[hidden]{display:none}
 #rail{position:absolute;left:72px;right:72px;bottom:24px;height:44px;display:flex;align-items:center;gap:18px;z-index:20}
 #chaps{flex:1;display:flex;gap:6px;height:100%;align-items:stretch}
@@ -145,6 +148,7 @@ h1,h2,h3{margin:0;font-family:var(--f-display);text-wrap:balance}
 .pce .col.eff h3::before{background:var(--mute)}
 .pce ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:12px}
 .pce li{font-size:22px;line-height:1.6;padding-right:22px;position:relative}
+.pce li b{font-weight:800;color:var(--ink)}
 .pce li::before{content:"";position:absolute;right:0;top:15px;width:8px;height:8px;border-radius:50%;background:var(--line);box-shadow:inset 0 0 0 2px var(--mute)}
 
 /* ---------- solution ---------- */
@@ -675,7 +679,7 @@ h1,h2,h3{margin:0;font-family:var(--f-display);text-wrap:balance}
 
 <div id="vp">
   <div id="stage" dir="rtl" lang="ar">
-    <div id="top"><div id="brand"></div><div id="presName" hidden><span></span></div><div id="chapName"></div></div>
+    <div id="top"><div id="brand"><img src="img/logo.png" alt="شعار قطاع الوقاية"></div><div id="presName" hidden><b></b><small></small></div><div id="chapName"></div></div>
     <div id="scenes"></div>
     <div id="foot" aria-label="قوة الإطفاء العام، الهوية الرقمية"><img src="img/kff-badge.png" alt=""><span>قوة الإطفاء العام</span><i class="sep"></i><b class="ikh" aria-hidden="true"></b><span class="id">الهوية الرقمية</span></div>
     <div id="rail">
@@ -794,10 +798,11 @@ add(1,'الاستبيان: مصادر المعرفة',`<div class="body">${rv(0,
  ${rv(3,q('هل شاهدت حملات أو محتوى توعوي للقطاع؟',[['نادراً',44.3],['أبداً',27.8],['لا أتذكر',23.7]],'وأكثر من نصف المشاركين (57.7%) يرون أن القطاع يحتاج مزيداً من التوعية.'),'div','q')}</div>
  <div class="src">المصدر: استبيان قياس الوعي بقطاع الوقاية، 97 مشاركاً.</div></div>`);
 importanceSlides();
-add(1,'المشكلة وأسبابها وأثارها',`<div class="body">${rv(0,'المشكلة','div','eyebrow')}${rv(1,'المشكلة وأسبابها وأثارها','h2','h')}
+add(1,'المشكلة وأسبابها وأثارها',`<div class="body">${rv(0,'المشكلة · من الاستبيان','div','eyebrow')}${rv(1,'المشكلة وأسبابها وأثارها','h2','h')}
  <div class="pce">${rv(2,'<b>المشكلة</b><p>ضعف الحضور الإعلامي للقطاع، وعدم وضوح حملاته التوعوية للجمهور</p>','div','prob')}
- ${rv(3,'<h3>الأسباب</h3><ul><li>ضعف التعريف بقطاع الوقاية ودوره</li><li>قلة إبراز إنجازات القطاع إعلامياً</li><li>صعوبة التواصل المباشر وإبراز الحملات التوعوية ورسائلها</li></ul>','div','col')}
- ${rv(4,'<h3>الأثر</h3><ul><li>تعريض الأرواح والممتلكات للخطر بسبب ضعف الوعي الوقائي</li><li>جهل الناس بقوانين واشتراطات الإطفاء</li><li>عدم وضوح اختصاصات القطاع، فالمراجع ما يعرف لمن يتوجه</li></ul>','div','col eff')}</div></div>`);
+ ${rv(3,'<h3>الأسباب</h3><ul><li><b>67%</b> يقيّمون الحضور الإعلامي للقطاع ضعيفاً أو ضعيفاً جداً</li><li><b>72%</b> نادراً أو أبداً ما شاهدوا حملة أو محتوى توعوي للقطاع</li><li>المعلومة توصل من الأهل والأصدقاء (<b>29.9%</b>)، والتواصل والتلفزيون والصحف مجتمعة أقل من <b>10%</b></li></ul>','div','col')}
+ ${rv(4,'<h3>الأثر</h3><ul><li><b>9.2%</b> فقط يعرفون القطاع ودوره، و<b>45.4%</b> ما سمعوا عنه أبداً</li><li><b>46%</b> ما يعرفون دوره الصحيح: يحسبونه إنقاذ أشخاص (<b>28.9%</b>) أو ما يعرفون (<b>17.5%</b>)</li><li><b>57.7%</b> يرون أن القطاع يحتاج توعية أكثر</li></ul>','div','col eff')}</div>
+ <div class="src">المصدر: استبيان قياس الوعي بقطاع الوقاية، 97 مشاركاً.</div></div>`);
 
 /* chapter 2: solution */
 cover(2,'02','الحل','منصات رقمية تابعة للقطاع: انستقرام أولاً، ثم التطبيق','vid/cover_1029.mp4','زيارة الأطفال لقوة الإطفاء العام');
@@ -1027,8 +1032,8 @@ function enter(i){
 }
 function leave(i){ const el=els[i]; if(!el) return; $$('video',el).forEach(v=>v.pause()); $$('[data-video]',el).forEach(m=>m.classList.remove('playing')); }
 /* presenter of each slide, by slide number (Dec 18, from the user) */
-const PRES=[[1,6,'ملازم/ عبدالرحمن الخليفي'],[7,11,'ملازم/ عمر وليد الوهيب'],[12,17,'ملازم/ عبدالرحمن العيدان'],[18,26,'ملازم/ عبدالرزاق العبدالرزاق'],[27,39,'ملازم/ حمد الملا'],[40,47,'ملازم/ فواز البصيري']];
-const presFor=n=>(PRES.find(([a,b])=>n>=a&&n<=b)||[])[2]||'';
+const PRES=[[1,6,'ملازم/ عبدالرحمن الخليفي','هندسة معمارية'],[7,11,'ملازم/ عمر وليد الوهيب','هندسة مدنية'],[12,17,'ملازم/ عبدالرحمن العيدان','هندسة مدنية'],[18,26,'ملازم/ عبدالرزاق العبدالرزاق','هندسة كهربائية'],[27,39,'ملازم/ حمد الملا','هندسة مدنية'],[40,47,'ملازم/ فواز البصيري','هندسة مدنية']];
+const presFor=n=>PRES.find(([a,b])=>n>=a&&n<=b)||null;
 function go(i){
   i=Math.max(0,Math.min(S.length-1,i)); if(i===cur) return;
   leave(cur); if(els[cur]) els[cur].classList.remove('on');
@@ -1036,7 +1041,8 @@ function go(i){
   const c=S[i].ch;
   $$('.ch').forEach((b,k)=>{ b.classList.toggle('cur',k===c); b.classList.toggle('done',k<c); const bb=b.querySelector('b'); bb.style.width=k===c?(((i-chStart[k]+1)/chCount[k])*100)+'%':''; });
   $('#chapName').textContent=i===0?'':CH[c];
-  { const pn=presFor(i+1), pe=$('#presName'); pe.querySelector('span').textContent=pn; pe.hidden=!pn; }
+  { const pn=presFor(i+1), pe=$('#presName'); pe.querySelector('b').textContent=pn?pn[2]:''; pe.querySelector('small').textContent=pn?pn[3]:''; pe.hidden=!pn; }
+  $('#brand').classList.toggle('show',c===3);
   $('#cnt').textContent=(i+1)+' / '+S.length;
   $$('#ovg button').forEach(b=>b.classList.toggle('cur',+b.dataset.i===i));
   try{ history.replaceState(null,'','#s'+(i+1)); }catch(_){}
