@@ -685,18 +685,6 @@ h1,h2,h3{margin:0;font-family:var(--f-display);text-wrap:balance}
 .qrcard,.post,.acct,.igq div{border:1px solid var(--line)}
 .qrcard,.post,.shot,.browser{box-shadow:0 18px 48px rgba(12,29,56,.16)}
 .phone{box-shadow:0 0 0 2px #1d2533,0 28px 64px rgba(12,29,56,.28)}
-
-/* ---------- بداية كل موضوع: الفيديو داخل إطار جانبي ولا يغطي الشاشة ولا النص (22 ديسمبر) ---------- */
-.cover{background:#0f2459}
-.cover::before{content:"";position:absolute;width:1300px;height:1300px;border-radius:50%;background:#16306f;left:-420px;top:-200px}
-.cover::after{width:820px;height:820px;inset:auto;border-radius:50%;background:#1b3980;left:-180px;top:40px}
-.cover .in{max-width:640px;right:110px}
-.cover h2{font-size:88px;margin-bottom:34px}
-.cover .k{color:#ffb3ba}
-.cvid{position:absolute;left:96px;top:50%;width:680px;height:383px;margin:-205px 0 0;z-index:2}
-.cvid .fr{width:680px;height:383px;border-radius:22px;overflow:hidden;background:#0c1d38;box-shadow:0 24px 60px rgba(4,10,28,.45)}
-.cover .cvid video{position:static;display:block;width:100%;height:100%;object-fit:cover}
-.cover .cvid .tag{position:static;margin-top:20px;font-size:18px}
 </style>
 
 <div id="vp">
@@ -773,8 +761,9 @@ const add=(ch,title,html,opt)=>S.push(Object.assign({ch,title,html},opt||{}));
 const rv=(i,html,tag='div',cls='')=>`<${tag} class="rv ${cls}" style="--i:${i}">${html}</${tag}>`;
 
 function cover(ch,k,title,sub,video,tag){
-  add(ch,title,`<div class="in">${rv(0,`<b>${k}</b> ${esc(CH[ch])}`,'div','k')}${rv(1,esc(title),'h2')}${rv(2,esc(sub),'p')}</div>
-  <figure class="cvid rv" style="--i:2"><div class="fr"><video muted loop playsinline preload="none" data-src="${video}"></video></div><figcaption class="tag">${esc(tag)}</figcaption></figure>`,{cls:'cover'});
+  add(ch,title,`<video muted loop playsinline preload="none" data-src="${video}"></video>
+  <div class="in">${rv(0,`<b>${k}</b> ${esc(CH[ch])}`,'div','k')}${rv(1,esc(title),'h2')}${rv(2,esc(sub),'p')}</div>
+  <div class="tag">${esc(tag)}</div>`,{cls:'cover'});
 }
 
 /* 0 opening */
