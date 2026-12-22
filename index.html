@@ -1222,7 +1222,7 @@ function aboutSheet(){ openSheet('<h2>عن قطاع الوقاية</h2><p>قطا
 
 /* ---------- Salem ---------- */
 const salemPage=$('#salemPage');
-function openSalem(){ closeAllPages(); setNav('salem'); salemPage.classList.add('show'); raLoad(); raGetSample(); const sc=$('#chatScroll'); sc.scrollTop=sc.scrollHeight; }
+function openSalem(){ closeAllPages(); setNav('salem'); salemPage.classList.add('show'); raGetSample(); /* الكودات تنحمّل مع أول سؤال، عشان ما تعلّق الصفحة */ const sc=$('#chatScroll'); sc.scrollTop=sc.scrollHeight; }
 function closeSalem(){ salemPage.classList.remove('show'); setNav('home'); }
 const ACTIONS={'البلاغات':openViol,'الفيديوهات التوعوية':()=>openPage('pgLecture'),'المستندات والاشتراطات':()=>openPage('pgDocs'),'المقاولين المعتمدين':openOffice,'سلامة منزلك':()=>openPage('pgSafety'),'تحقق من المصعد':()=>openLift(),'جدول المحتوى':()=>openPage('pgAware')};
 const preparedAnswers=[

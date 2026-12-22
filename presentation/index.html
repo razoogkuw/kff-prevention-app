@@ -413,8 +413,8 @@ h1,h2,h3{margin:0;font-family:var(--f-display);text-wrap:balance}
 .tbl .r.tot{background:var(--navy2)}
 .tbl .r.tot span:last-child{color:var(--exit);font-size:30px}
 .save{background:var(--exit);border-radius:20px;padding:30px;color:var(--ink)}
-.save b{font:600 19px var(--f-display);display:block}
-.save .n{font:800 84px/1.1 var(--f-display);margin-top:10px;font-variant-numeric:tabular-nums}
+.save b{font:600 19px/1.5 var(--f-display);display:block;text-wrap:balance}
+.save .n{font:800 72px/1.1 var(--f-display);margin-top:10px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .save p{margin:12px 0 0;font-size:20px;line-height:1.6}
 .cost .fine{grid-column:1/-1;font-size:17px;color:var(--mute);line-height:1.7;max-width:1250px}
 
@@ -844,7 +844,7 @@ add(3,'الوضع الحالي: حساب قوة الإطفاء العام',`<div
  <div class="cig"><div>
   <ul class="pts" style="margin-top:6px">${rv(2,'<i>1</i><span>أغلب المحتوى مكافحة وعلاقات عامة: 75% من المنشورات</span>','li')}</ul>
   ${rv(6,'لهذا يحتاج قطاع الوقاية حساباً خاصاً يبرز شغله باسمه.','div','same')}</div>
-  <div>${rv(2,'<div class="donut" role="img" aria-label="توزيع محتوى حساب قوة الإطفاء العام: مكافحة 42%، علاقات عامة 33%، وقاية 15%، تنمية بشرية 10%"><div class="c"><b>15%</b><span>وقاية</span></div><div class="dl" style="left:88.5%;top:40.1%"><b>42%</b><span>مكافحة</span></div><div class="dl" style="left:29.7%;top:84.3%"><b>33%</b><span>علاقات عامة</span></div><div class="dl" style="left:14.5%;top:31.9%"><b>15%</b><span>وقاية</span></div><div class="dl sm" style="left:37.7%;top:12.1%"><b>10%</b><span>تنمية بشرية</span></div></div>')}</div></div>
+  <div>${rv(2,'<div class="donut" role="img" aria-label="توزيع محتوى حساب قوة الإطفاء العام: مكافحة 42%، علاقات عامة 33%، وقاية 15%، تنمية بشرية 10%"><div class="c"><b>15%</b><span>وقاية</span></div><div class="dl" style="left:88.5%;top:40.1%"><b>42%</b><span>مكافحة</span></div><div class="dl" style="left:36.3%;top:87.6%"><b>33%</b><span>علاقات عامة</span></div><div class="dl" style="left:14.5%;top:31.9%"><b>15%</b><span>وقاية</span></div><div class="dl sm" style="left:37.7%;top:12.1%"><b>10%</b><span>تنمية بشرية</span></div></div>')}</div></div>
  <div class="src">المصدر: تحليل فريق المشروع لمنشورات حساب قوة الإطفاء العام على انستقرام (@kff_kw).</div></div>`);
 add(3,'نموذج نجاح: قطاع شؤون المرور والعمليات',`<div class="body tall"><div class="tm2"><div>
  ${rv(0,'وزارة الداخلية · نموذج نجاح','div','eyebrow')}${rv(1,'قطاع شؤون المرور والعمليات في وزارة الداخلية: حساب يديره القطاع بنفسه','h2','h')}
